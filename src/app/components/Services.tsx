@@ -10,15 +10,15 @@ const services: { icon: typeof Layers; title: string; description: string; link:
     icon: Layers,
     title: "SaaS Products",
     description: "End-to-end UX for SaaS platforms: onboarding, dashboards, roles, billing and admin flows that stay clear as the product grows.",
-    link: "https://mariamparvez.github.io/leadcard/",
-    linkText: "See LeadCard"
+    link: "#contact",
+    linkText: "Discuss a project"
   },
   {
     icon: RadioTower,
     title: "CPaaS & Complex Systems",
     description: "Messaging, voice and enterprise platforms, where dense technical workflows become interfaces teams can run with confidence.",
-    link: "#case-studies",
-    linkText: "Case studies"
+    link: "#contact",
+    linkText: "Discuss a project"
   },
   {
     icon: HeartPulse,
@@ -31,8 +31,8 @@ const services: { icon: typeof Layers; title: string; description: string; link:
     icon: ShoppingBag,
     title: "E-commerce",
     description: "Storefronts, product pages and checkout flows designed for conversion, from first visit to repeat purchase.",
-    link: "https://desniosense.com",
-    linkText: "See Desnio Sense"
+    link: "#contact",
+    linkText: "Discuss a project"
   }
 ];
 
