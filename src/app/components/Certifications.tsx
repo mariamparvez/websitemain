@@ -1,5 +1,5 @@
 import { motion, MotionConfig, AnimatePresence, type PanInfo } from "motion/react";
-import { Award, ChevronLeft, ChevronRight, Infinity as InfinityIcon, Maximize2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Infinity as InfinityIcon, Maximize2 } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { CertificateModal } from "./CertificateModal";
 import { ParticlesBackground } from "./ParticlesBackground";
@@ -232,10 +232,6 @@ export function Certifications() {
             {/* Details */}
             <div className="flex shrink-0 flex-col md:h-full md:min-h-0 md:justify-center">
               <div className="mb-3 shrink-0 md:mb-5 md:pl-2">
-                <div className="mb-2 hidden items-center gap-2 rounded-full border-2 border-[#3d38f5]/20 px-3 py-1 md:inline-flex">
-                  <Award className="h-3.5 w-3.5 text-[#9a96ff]" aria-hidden />
-                  <span className="text-xs font-bold text-[#9a96ff]">Credentials</span>
-                </div>
                 <h2 className="text-xl font-black text-[#fdfdfd] md:text-4xl">My Certifications</h2>
               </div>
               {/* Mobile: active certificate only */}
