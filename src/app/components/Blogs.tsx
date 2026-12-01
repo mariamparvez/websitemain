@@ -42,7 +42,7 @@ export function Blogs() {
           <p className="mx-auto max-w-2xl text-base text-[#b8b8b8]">Thoughts on design, creativity, and the process</p>
         </motion.div>
 
-        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {posts.map((post, i) => (
             <motion.a
               key={post.title}
@@ -53,15 +53,14 @@ export function Blogs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-lg border border-[#fdfdfd]/15 bg-[#121212] transition-colors duration-200 hover:border-[#3d38f5] md:w-auto"
+              className={`group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-lg border border-[#fdfdfd]/15 bg-[#121212] transition-colors duration-200 hover:border-[#3d38f5] md:w-auto md:flex-row ${i === 0 ? "md:col-span-2" : ""}`}
             >
-              <div className="h-36 shrink-0 overflow-hidden md:h-44">
+              <div className={`h-36 shrink-0 overflow-hidden ${i === 0 ? "md:h-[260px] md:w-[55%]" : "md:h-44 md:w-[38%]"}`}>
                 <img src={post.image} alt={post.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
-              <div className="flex flex-1 flex-col p-4 md:p-5">
-                <span className="mb-2 w-fit rounded-full border border-[#3d38f5]/50 px-2.5 py-0.5 text-xs font-semibold text-[#fdfdfd]">{post.tag}</span>
-                <h3 className="mb-2 text-lg font-bold leading-snug text-[#fdfdfd] md:text-xl">{post.title}</h3>
-                <p className="mb-3 line-clamp-2 flex-1 text-[#b8b8b8]">{post.excerpt}</p>
+              <div className={`flex flex-1 flex-col justify-center p-4 ${i === 0 ? "md:p-8" : "md:p-5"}`}>
+                <h3 className={`mb-2 text-lg font-bold leading-snug text-[#fdfdfd] ${i === 0 ? "md:text-2xl lg:text-3xl" : "md:text-xl"}`}>{post.title}</h3>
+                <p className="mb-3 line-clamp-2 flex-1 text-[#b8b8b8] md:flex-none">{post.excerpt}</p>
                 <span className="inline-flex items-center text-sm font-semibold text-[#fdfdfd]">
                   Continue reading
                   <ArrowRight className="ml-2 h-4 w-4 text-[#fdfdfd] transition-transform duration-200 group-hover:translate-x-1" />
