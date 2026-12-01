@@ -37,7 +37,22 @@ type Chapter = {
   /** Background colour for logo artwork that comes on its own coloured panel. */
   logoFill?: string;
   cta?: { label: string; href: string };
+  /** Still working here. */
+  current?: boolean;
 };
+
+function monthsSince(year: number, month: number, now: Date = new Date()) {
+  return Math.max(1, (now.getFullYear() - year) * 12 + (now.getMonth() - month) + 1);
+}
+
+function formatDuration(months: number) {
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  const parts = [];
+  if (y) parts.push(`${y} year${y > 1 ? "s" : ""}`);
+  if (m) parts.push(`${m} month${m > 1 ? "s" : ""}`);
+  return parts.join(" ");
+}
 
 const chapters: Chapter[] = [
   {
@@ -109,24 +124,13 @@ const chapters: Chapter[] = [
   {
     company: "Prodapt",
     logo: prodaptLogo,
-    range: "Mar 2025 – Jun 2026",
+    range: "Mar 2025 – Present",
+    current: true,
     year: 2025,
     month: 2,
-    months: 15,
-    duration: "1 year 3 months",
-    roles: [{ title: "Lead UI/UX Designer, Developer & Product Designer", dates: "Mar 2025 – Jun 2026" }],
-  },
-  {
-    company: "Your team?",
-    range: "From 2026",
-    year: 2026,
-    month: 6,
-    months: 6,
-    duration: "Open to lead design roles",
-    roles: [
-      { title: "Design Lead · Product Designer · Product Owner", dates: "Full-time, starting now" },
-    ],
-    cta: { label: "Start a conversation", href: "#contact" },
+    months: monthsSince(2025, 2),
+    duration: formatDuration(monthsSince(2025, 2)),
+    roles: [{ title: "Lead UI/UX Designer, Developer & Product Designer", dates: "Mar 2025 – Present" }],
   },
 ];
 
@@ -135,6 +139,7 @@ const endYear = (c: Chapter) => {
   return Number(years[years.length - 1]);
 };
 const yearSpan = (c: Chapter, short = false) => {
+  if (c.current) return short ? `${c.year}–now` : `${c.year}–Present`;
   const end = endYear(c);
   if (end === c.year) return String(c.year);
   return `${c.year}–${short ? String(end).slice(2) : end}`;
@@ -174,16 +179,7 @@ function Scene({ chapter }: { chapter: Chapter }) {
   if (chapter.image) {
     return <img src={chapter.image} alt="" className="h-full w-full object-cover" draggable={false} />;
   }
-  // Empty frame, like the "logo here" spot on a printed desk calendar
-  return (
-    <div className="grid h-full w-full place-items-center bg-white text-center">
-      <span className="text-[22px] font-black leading-tight text-[#b8b8c0]">
-        Your logo
-        <br />
-        here
-      </span>
-    </div>
-  );
+  return <div className="h-full w-full bg-white" />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -274,7 +270,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
     return (
       <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[10px]" style={{ background: PAPER }}>
         <div className="relative flex flex-col items-center gap-4 px-8 pb-7 pt-10" style={{ background: PAPER_DEEP }}>
-          <span className="absolute left-5 top-8 text-[64px] font-black leading-none text-[#3D38F5]/15" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{yearSpan(chapter)}</span>
+          <span className={`absolute left-5 top-8 whitespace-nowrap font-black leading-none text-[#3D38F5]/15 ${chapter.current ? "text-[44px]" : "text-[64px]"}`} style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{yearSpan(chapter)}</span>
           <div className="w-[250px]">{art}</div>
           {caption}
         </div>
@@ -288,7 +284,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
       {/* Vertical year, like the printed desk calendar */}
       <div className="flex w-[132px] shrink-0 items-center justify-center">
         <span
-          className="select-none text-[84px] font-black leading-none tracking-tight"
+          className={`select-none font-black leading-none tracking-tight ${chapter.current ? "text-[66px]" : "text-[84px]"}`}
           style={{ color: BLUE_SOFT, writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
           {yearSpan(chapter)}
@@ -522,14 +518,14 @@ export function ExperienceTimeline() {
                         style={{ background: isActive ? "#9a96ff" : isPast ? "rgba(143,176,255,.45)" : "rgba(255,255,255,.14)" }}
                       />
                       <span
-                        className={`text-[10px] font-bold transition-colors duration-150 sm:text-xs ${
+                        className={`whitespace-nowrap text-[10px] font-bold transition-colors duration-150 sm:text-xs ${
                           isActive ? "text-[#fdfdfd]" : "text-[#fdfdfd]/40 group-hover:text-[#fdfdfd]/70"
                         }`}
                       >
-                        {i === chapters.length - 1 ? "Next" : yearSpan(c, true)}
+                        {yearSpan(c, true)}
                       </span>
                       <span className="hidden max-w-full truncate text-[10px] text-[#fdfdfd]/40 sm:block">
-                        {i === chapters.length - 1 ? "Your team" : c.company.split(" ")[0]}
+                        {c.company.split(" ")[0]}
                       </span>
                     </button>
                   </li>
