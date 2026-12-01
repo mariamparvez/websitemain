@@ -27,12 +27,12 @@ export function Footer() {
           <h3 className="mb-2 text-2xl font-bold text-[#5b58f7] md:text-3xl">Mariam Parvez</h3>
           <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">Web Designer · UI/UX Expert · Graphic Designer · Artist · Coach</p>
           <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#b8b8b8]">
-            <span>© {currentYear} Mariam Parvez</span><Heart className="h-3 w-3 fill-red-400 text-red-400" aria-label="Made with care" />
+            <span>© {currentYear} Mariam Parvez</span><Heart className="h-3 w-3 fill-[#9a96ff] text-[#9a96ff]" aria-label="Made with care" />
           </div>
 
           <nav aria-label="Social links" className="mt-5 flex justify-center gap-2">
             {socials.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="grid h-8 w-8 place-items-center rounded-[4px] border border-[#fdfdfd]/20 text-[#d7d5ff] transition hover:border-[#8e87ff] hover:bg-[#3d38f5] hover:text-white">
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="grid h-8 w-8 place-items-center rounded-[4px] border border-[#fdfdfd]/20 text-[#d7d5ff] transition hover:border-[#9a96ff] hover:bg-[#3d38f5] hover:text-white">
                 <span className="[&>svg]:h-4 [&>svg]:w-4">{social.icon}</span>
               </a>
             ))}

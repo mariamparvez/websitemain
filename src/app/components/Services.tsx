@@ -64,7 +64,7 @@ export function Services() {
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-[#fdfdfd]">
             What I{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] via-[#3d38f5] to-indigo-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3d38f5] via-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
               Offer
             </span>
           </h2>

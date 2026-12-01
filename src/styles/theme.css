@@ -24,10 +24,10 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --chart-1: #3d38f5;
-  --chart-2: #8b5cf6;
-  --chart-3: #06b6d4;
-  --chart-4: #f59e0b;
-  --chart-5: #ef4444;
+  --chart-2: #6b63f7;
+  --chart-3: #9a96ff;
+  --chart-4: #c9c7ff;
+  --chart-5: #2d28d5;
   --radius: 0.625rem;
   --sidebar: #1b1b1b;
   --sidebar-foreground: #fdfdfd;
@@ -40,40 +40,40 @@
 }
 
 .dark {
-  --background: #020818;
+  --background: #121212;
   --foreground: #ffffff;
-  --card: #050d20;
+  --card: #1b1b1b;
   --card-foreground: #ffffff;
-  --popover: #050d20;
+  --popover: #1b1b1b;
   --popover-foreground: #ffffff;
-  --primary: #3b82f6;
+  --primary: #3d38f5;
   --primary-foreground: #ffffff;
-  --secondary: #1e3a8a;
+  --secondary: #2d28d5;
   --secondary-foreground: #ffffff;
-  --muted: #081028;
-  --muted-foreground: #94a3b8;
-  --accent: #0ea5e9;
+  --muted: #232323;
+  --muted-foreground: #a3a3a3;
+  --accent: #9a96ff;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(59, 130, 246, 0.2);
+  --border: rgba(61, 56, 245, 0.2);
   --input: transparent;
-  --ring: #3b82f6;
+  --ring: #3d38f5;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --chart-1: #3b82f6;
-  --chart-2: #0ea5e9;
-  --chart-3: #06b6d4;
-  --chart-4: #8b5cf6;
-  --chart-5: #6366f1;
-  --sidebar: #0f1729;
+  --chart-1: #3d38f5;
+  --chart-2: #9a96ff;
+  --chart-3: #9a96ff;
+  --chart-4: #6b63f7;
+  --chart-5: #6b63f7;
+  --sidebar: #1b1b1b;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #3b82f6;
+  --sidebar-primary: #3d38f5;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a1f3a;
+  --sidebar-accent: #232323;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(59, 130, 246, 0.2);
-  --sidebar-ring: #3b82f6;
+  --sidebar-border: rgba(61, 56, 245, 0.2);
+  --sidebar-ring: #3d38f5;
 }
 
 @theme inline {
@@ -181,8 +181,10 @@
   }
 
   /* Prevent horizontal scrolling */
+  /* `clip` (not `hidden`) so the window stays the scroll container:
+     sticky sections and window scroll listeners keep working. */
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
   }
 

@@ -141,23 +141,9 @@ export function Certifications() {
       >
         <ParticlesBackground />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col px-4 py-5 sm:px-6 md:py-8 lg:px-8">
-          {/* Header */}
-          <div className="flex shrink-0 items-end justify-between gap-4">
-            <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border-2 border-[#3d38f5]/20 px-3 py-1">
-                <Award className="h-3.5 w-3.5 text-[#9a96ff]" aria-hidden />
-                <span className="text-xs font-bold text-[#9a96ff]">Credentials</span>
-              </div>
-              <h2 className="text-2xl font-black text-[#fdfdfd] md:text-4xl">My Certifications</h2>
-            </div>
-            <p className="hidden pb-1 text-xs text-[#b8b8b8] md:block">
-              Drag the top certificate to flick through the stack
-            </p>
-          </div>
-
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col px-4 py-4 sm:px-6 md:py-8 lg:px-8">
           {/* Body: stack on top (mobile) / left (desktop), details below / right */}
-          <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 md:mt-6 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:gap-10">
+          <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center md:gap-12">
             {/* Stack */}
             <div className="relative min-h-0 flex-1 md:h-full [container-type:size]">
               <div
@@ -166,7 +152,7 @@ export function Certifications() {
                 aria-label={`Certificate ${pad(active)} of ${certifications.length}: ${current.title}. Use left and right arrow keys to browse, Enter to open.`}
                 tabIndex={0}
                 onKeyDown={onKeyDown}
-                className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(86cqw,105cqh)] -translate-x-[46%] -translate-y-[46%] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
+                className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(92cqw,118cqh)] -translate-x-[47%] -translate-y-[47%] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
               >
                 {order
                   .slice(0, VISIBLE_DEPTH)
@@ -245,6 +231,13 @@ export function Certifications() {
 
             {/* Details */}
             <div className="flex shrink-0 flex-col md:h-full md:min-h-0 md:justify-center">
+              <div className="mb-3 shrink-0 md:mb-5 md:pl-2">
+                <div className="mb-2 hidden items-center gap-2 rounded-full border-2 border-[#3d38f5]/20 px-3 py-1 md:inline-flex">
+                  <Award className="h-3.5 w-3.5 text-[#9a96ff]" aria-hidden />
+                  <span className="text-xs font-bold text-[#9a96ff]">Credentials</span>
+                </div>
+                <h2 className="text-xl font-black text-[#fdfdfd] md:text-4xl">My Certifications</h2>
+              </div>
               {/* Mobile: active certificate only */}
               <div className="md:hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -257,7 +250,7 @@ export function Certifications() {
                   >
                     <p className="mb-1 flex items-center justify-between font-mono text-[11px] text-[#9a96ff]">
                       <span>{pad(active)} / {pad(certifications.length - 1)}</span>
-                      <span className="font-sans text-[#8f8f8f]">Swipe the card to browse</span>
+                      
                     </p>
                     <h3 className="text-lg font-black leading-tight text-[#fdfdfd]">{current.title}</h3>
                     <p className="mt-1 text-sm text-[#b8b8b8]">{current.subtitle}</p>

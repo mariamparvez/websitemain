@@ -14,18 +14,18 @@ export function FloatingShapes({ density = "medium" }: FloatingShapesProps) {
     const types = ["circle", "triangle", "hexagon", "square"];
     const sizes = [40, 60, 80, 100, 120];
     const colors = [
-      "bg-blue-100/40",
-      "bg-sky-100/40",
-      "bg-indigo-100/40",
-      "bg-cyan-100/40",
-      "bg-blue-50/50",
+      "bg-[#f0efff]/40",
+      "bg-[#f0efff]/40",
+      "bg-[#f0efff]/40",
+      "bg-[#f0efff]/40",
+      "bg-[#f0efff]/50",
     ];
     const svgColors = [
       "#dbeafe",
       "#e0f2fe",
       "#e0e7ff",
       "#cffafe",
-      "#eff6ff",
+      "#f0efff",
     ];
     const positions = [
       { top: "10%", left: "5%" },
