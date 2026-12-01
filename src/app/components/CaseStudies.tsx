@@ -26,16 +26,16 @@ const caseStudies = [
 
 export function CaseStudies() {
   return (
-    <section id="case-studies" className="relative py-10 overflow-hidden bg-[#1b1b1b] border-t-2 border-[#fdfdfd]/15">
+    <section id="case-studies" className="relative py-8 md:py-10 overflow-hidden bg-[#1b1b1b] border-t-2 border-[#fdfdfd]/15">
       <ParticlesBackground />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-8"
+          className="text-center mb-5 md:mb-8"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-[#fdfdfd]">
+          <h2 className="text-3xl md:text-4xl font-bold mb-2 md:mb-3 text-[#fdfdfd]">
             Case Studies
           </h2>
           <p className="text-[#b8b8b8] text-base max-w-2xl mx-auto">
@@ -43,28 +43,28 @@ export function CaseStudies() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:grid-cols-3 md:gap-6">
           {caseStudies.map((study, index) => (
             <motion.a
               key={index}
               href={study.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block h-full"
+              className="group block h-auto w-[82%] shrink-0 snap-start md:h-full md:w-auto"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <div className="flex h-full flex-col bg-[#121212] rounded-2xl overflow-hidden transition-all duration-300 border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] hover:scale-105">
-                <div className="relative h-56 shrink-0 overflow-hidden">
+              <div className="flex h-full flex-col bg-[#121212] rounded-2xl overflow-hidden transition-all duration-300 border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] md:hover:scale-105">
+                <div className="relative h-40 shrink-0 overflow-hidden md:h-56">
                   <img
                     src={study.bgImage}
                     alt={study.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-4 md:p-6">
                   <h3 className="text-xl font-bold text-[#fdfdfd] mb-2">{study.title}</h3>
                   <p className="text-[#b8b8b8] text-sm mb-4">{study.description}</p>
                   <div className="mt-auto inline-flex items-center gap-2 text-[#3d38f5] font-semibold group-hover:gap-3 transition-all">
@@ -77,7 +77,7 @@ export function CaseStudies() {
         </div>
 
         <motion.div
-          className="text-center mt-12"
+          className="text-center mt-6 md:mt-12"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -86,7 +86,7 @@ export function CaseStudies() {
             href="https://www.behance.net/themariamparvez"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
+            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-6 py-3 md:px-8 md:py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
           >
             View All Projects <ArrowRight className="w-5 h-5" />
           </a>

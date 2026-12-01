@@ -3,178 +3,70 @@ import { Mail, MapPin, Send } from "lucide-react";
 import { ParticlesBackground } from "./ParticlesBackground";
 
 export function Contact() {
+  const field = "w-full rounded-lg border-2 border-[#fdfdfd]/15 bg-[#121212] px-4 py-2.5 text-[#fdfdfd] transition-colors focus:border-[#3d38f5] focus:outline-none";
   return (
-    <section id="contact" className="py-10 relative overflow-hidden bg-[#1b1b1b] border-t-2 border-[#fdfdfd]/15">
+    <section id="contact" className="relative overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#1b1b1b] py-8 md:py-10">
       <ParticlesBackground />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center md:text-center mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-center text-[#fdfdfd]">
-            Let's{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
-              Connect
-            </span>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-5 text-center md:mb-8">
+          <h2 className="mb-2 text-3xl font-bold text-[#fdfdfd] md:text-4xl lg:text-5xl">
+            Let&apos;s <span className="text-[#3d38f5]">Connect</span>
           </h2>
-          <p className="text-[#b8b8b8] text-base md:text-lg max-w-2xl mx-auto text-center">
-            Have a project in mind? Let's work together to bring your ideas to life
-          </p>
+          <p className="mx-auto max-w-2xl text-base text-[#b8b8b8]">Have a project in mind? Let&apos;s work together to bring your ideas to life.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-12">
+          {/* Contact details */}
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-5">
+            <li className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#3d38f5]"><Mail className="h-5 w-5 text-[#fdfdfd]" /></span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#b8b8b8]">Email</span>
+                <a href="mailto:designwithmariam@gmail.com" className="break-all text-[13px] font-semibold text-[#fdfdfd] underline sm:text-[15px] decoration-[#3d38f5] underline-offset-4">designwithmariam@gmail.com</a>
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#3d38f5]"><MapPin className="h-5 w-5 text-[#fdfdfd]" /></span>
+              <span>
+                <span className="block text-xs text-[#b8b8b8]">Location</span>
+                <span className="text-[15px] font-semibold text-[#fdfdfd]">Tamil Nadu, India</span>
+              </span>
+            </li>
+          </ul>
+
+          {/* Form */}
+          <motion.form
+            action="https://formsubmit.co/designwithmariam@gmail.com"
+            method="POST"
+            className="grid gap-3 rounded-xl border-2 border-[#fdfdfd]/15 bg-[#121212] p-4 sm:grid-cols-2 md:p-5"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
+            transition={{ duration: 0.5 }}
           >
-            <div className="bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-2xl p-6 h-full flex flex-col">
-              <h3 className="text-xl font-bold mb-4 text-[#fdfdfd]">Get in Touch</h3>
+            <input type="text" name="_honey" style={{ display: "none" }} />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value={window.location.href} />
+            <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio!" />
 
-              <div className="space-y-4">
-                <motion.div
-                  whileHover={{ x: 10 }}
-                  className="flex items-start gap-4"
-                >
-                  <div className="w-12 h-12 bg-[#3d38f5] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-[#fdfdfd]" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[#b8b8b8] mb-1">Email</p>
-                    <a
-                      href="mailto:designwithmariam@gmail.com"
-                      className="text-[14px] text-[#3d38f5] hover:text-[#3d38f5] transition-colors break-all"
-                    >
-                      designwithmariam@gmail.com
-                    </a>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ x: 10 }}
-                  className="flex items-start gap-4"
-                >
-                  <div className="w-12 h-12 bg-[#3d38f5] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-[#fdfdfd]" />
-                  </div>
-                  <div>
-                    <p className="text-[#b8b8b8] mb-1">Location</p>
-                    <p className="text-lg text-[#fdfdfd]">Tamil Nadu, India</p>
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Social Links */}
-              <div className="mt-8 pt-8 border-t border-[#fdfdfd]/15">
-                <p className="text-[#b8b8b8] mb-4 font-medium">Follow me on</p>
-                <div className="flex flex-wrap gap-3">
-                  {[
-                    { name: "LinkedIn", url: "https://www.linkedin.com/in/themariamparvez/" },
-                    { name: "Behance", url: "https://www.behance.net/themariamparvez" },
-                    { name: "Dribbble", url: "https://dribbble.com/themariamparvez" },
-                    { name: "Instagram", url: "https://www.instagram.com/themimpact/" },
-                    { name: "Medium", url: "https://medium.com/@themariamparvez" }
-                  ].map((social) => (
-                    <motion.a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="px-4 py-2 bg-[#232323] hover:bg-[#3d38f5] text-[#d6d6d6] hover:text-[#fdfdfd] border border-[#fdfdfd]/15 hover:border-[#3d38f5] rounded-full text-sm transition-all"
-                    >
-                      {social.name}
-                    </motion.a>
-                  ))}
-                </div>
-              </div>
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-[#fdfdfd]">Name</span>
+              <input type="text" name="name" className={field} placeholder="Your name" autoComplete="name" required />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-[#fdfdfd]">Email</span>
+              <input type="email" name="email" className={field} placeholder="your@email.com" autoComplete="email" required />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="mb-1.5 block text-sm font-medium text-[#fdfdfd]">Message</span>
+              <textarea name="message" rows={3} className={`${field} resize-none`} placeholder="Tell me about your project..." required />
+            </label>
+            <div className="sm:col-span-2 flex justify-end">
+              <button type="submit" className="inline-flex items-center gap-2 rounded bg-[#3d38f5] px-5 py-2.5 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]">
+                Send Message <Send className="h-4 w-4" />
+              </button>
             </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <form
-              action="https://formsubmit.co/designwithmariam@gmail.com"
-              method="POST"
-              className="bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-2xl p-6 space-y-4 h-full flex flex-col"
-            >
-              {/* Honeypot */}
-              <input type="text" name="_honey" style={{ display: 'none' }} />
-
-              {/* Disable Captcha */}
-              <input type="hidden" name="_captcha" value="false" />
-
-              {/* Success Page */}
-              <input type="hidden" name="_next" value={window.location.href} />
-
-              {/* Subject */}
-              <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio!" />
-
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2 text-[#fdfdfd]">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="w-full px-4 py-3 bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-xl focus:border-[#3d38f5] focus:outline-none transition-all text-[#fdfdfd]"
-                  placeholder="Your name"
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2 text-[#fdfdfd]">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="w-full px-4 py-3 bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-xl focus:border-[#3d38f5] focus:outline-none transition-all text-[#fdfdfd]"
-                  placeholder="your@email.com"
-                  required
-                />
-              </div>
-
-              <div className="flex-1">
-                <label htmlFor="message" className="block text-sm font-medium mb-2 text-[#fdfdfd]">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={3}
-                  className="w-full px-4 py-3 bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-xl focus:border-[#3d38f5] focus:outline-none transition-all resize-none text-[#fdfdfd]"
-                  placeholder="Tell me about your project..."
-                  required
-                />
-              </div>
-
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="self-end flex items-center justify-center gap-2 px-4 py-2 bg-[#3d38f5] text-[#fdfdfd] rounded font-bold text-sm hover:bg-[#3d38f5]/85 transition-all"
-              >
-                <span>Send Message</span>
-                <Send className="w-5 h-5" />
-              </motion.button>
-            </form>
-          </motion.div>
+          </motion.form>
         </div>
       </div>
     </section>
