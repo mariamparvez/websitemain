@@ -398,7 +398,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
-const STEP_VH = 22;
+const STEP_VH = 15;
 
 export function ExperienceTimeline() {
   const sectionRef = useRef<HTMLElement>(null);

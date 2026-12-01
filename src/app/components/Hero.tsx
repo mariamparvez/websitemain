@@ -31,7 +31,7 @@ const GAP = 3; // px between tiles
 function PhotoMosaic() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto aspect-[4/3] w-full max-w-[420px] sm:max-w-[520px] lg:mx-0 lg:max-w-none" role="img" aria-label="Mariam Parvez">
+    <div className="relative aspect-[4/3] w-full" role="img" aria-label="Mariam Parvez">
       {TILES.map((t, i) => {
         const w = t.w ?? 1;
         const h = t.h ?? 1;
@@ -73,13 +73,15 @@ function PhotoMosaic() {
 export function Hero() {
   return (
     <>
-      <section id="home" className="relative overflow-hidden bg-[#121212] pb-16 pt-24 sm:pb-20 sm:pt-28 lg:flex lg:min-h-[100svh] lg:items-center lg:py-28">
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
-          {/* Photo mosaic */}
+      <section id="home" className="relative flex h-[100svh] min-h-[540px] items-center overflow-hidden bg-[#121212] pt-16 lg:pt-20">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-[3svh] px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          {/* Photo mosaic + scroll button */}
           <div className="lg:col-span-5">
-            <PhotoMosaic />
+            <div className="w-[min(100%,42svh)] sm:w-[min(100%,50svh)] lg:w-[min(100%,70svh)]">
+              <PhotoMosaic />
+            </div>
             {/* Scroll button with an offset outline, as in the reference */}
-            <a href="#recent-projects" aria-label="Scroll to recent projects" className="group relative ml-[10px] mt-10 hidden h-16 w-16 lg:block">
+            <a href="#recent-projects" aria-label="Scroll to recent projects" className="group relative ml-[10px] mt-[5svh] hidden h-14 w-14 lg:block">
               <span className="absolute inset-0 -translate-x-[10px] translate-y-[10px] bg-[#3d38f5]" />
               <span className="absolute inset-0 grid place-items-center border-2 border-[#fdfdfd] text-[#fdfdfd] transition-transform duration-200 group-hover:translate-y-1">
                 <ArrowDown className="h-5 w-5" strokeWidth={1.6} />
@@ -89,11 +91,11 @@ export function Hero() {
 
           {/* Copy */}
           <div className="lg:col-span-7">
-            <motion.p className="!text-base text-[#b8b8b8] sm:!text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+            <motion.p className="!text-[min(4.4vw,2.2svh)] text-[#b8b8b8] sm:!text-[min(2.4vw,2.6svh)] lg:!text-[min(1.5vw,2.6svh)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
               Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, and I..
             </motion.p>
             <motion.h1
-              className="mt-3 font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#fdfdfd] text-[clamp(2.4rem,4.9vw,5.4rem)] lg:whitespace-nowrap"
+              className="mt-[1.2svh] whitespace-nowrap font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#fdfdfd] text-[min(10.2vw,6svh)] sm:text-[min(7.4vw,7.5svh)] lg:text-[min(5vw,9svh)]"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
@@ -102,25 +104,24 @@ export function Hero() {
               <span className="block pl-[8%] text-[#3d38f5]">complex apps</span>
             </motion.h1>
 
-            <motion.div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-[1.15fr_1fr] sm:gap-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
-              <div className="text-[22px] font-medium leading-snug text-[#fdfdfd] sm:text-[26px]">
+            <motion.div className="mt-[2.5svh] grid gap-6 sm:grid-cols-[1.15fr_1fr] sm:gap-10 lg:mt-[4svh] lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
+              <div className="font-medium leading-snug text-[#fdfdfd] text-[min(5vw,2.6svh)] sm:text-[min(2.8vw,3svh)] lg:text-[min(1.8vw,3.2svh)]">
                 that feel easy to use, for the people who use them every day.
               </div>
-              <div>
-                <div className="text-[15px] leading-relaxed text-[#b8b8b8]">
+              <div className="hidden sm:block">
+                <div className="leading-relaxed text-[#b8b8b8] text-[min(1.9vw,2svh)] lg:text-[min(1.05vw,2svh)]">
                   UI/UX designer and developer with {getYearsOfExperience()}+ years of experience. Lead Developer Designer at Prodapt, and a mentor to designers through{" "}
                   <a href="https://muxion.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#3d38f5] underline decoration-[#3d38f5]/40 underline-offset-4 hover:decoration-[#3d38f5]">Muxion Academy</a>.
                 </div>
-                <a href="#experience" className="mt-4 inline-block text-[15px] font-bold text-[#fdfdfd] underline decoration-[#fdfdfd]/40 underline-offset-4 hover:decoration-[#fdfdfd]">See my experience</a>
+                <a href="#experience" className="mt-[1.5svh] inline-block font-bold text-[#fdfdfd] underline decoration-[#fdfdfd]/40 underline-offset-4 hover:decoration-[#fdfdfd] text-[min(1.9vw,2svh)] lg:text-[min(1.05vw,2svh)]">See my experience</a>
               </div>
             </motion.div>
 
-            <motion.div className="mt-8 sm:mt-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
-              <a href="#contact" className="inline-block bg-[#3d38f5] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]">Discuss a project</a>
+            <motion.div className="mt-[3svh] lg:mt-[4.5svh] lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
+              <a href="#contact" className="inline-block bg-[#3d38f5] px-7 py-[1.6svh] text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]">Discuss a project</a>
             </motion.div>
           </div>
         </div>
-
       </section>
 
       <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-12 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
