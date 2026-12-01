@@ -30,6 +30,8 @@ type Chapter = {
   months: number; // length of the role in months (for the month strip)
   duration: string;
   roles: Role[];
+  /** One-line summary of the work, from the resume. */
+  highlight?: string;
   /** Optional photo for the round frame. */
   image?: string;
   /** Company logo, shown on a white disc in the round frame. */
@@ -57,6 +59,7 @@ function formatDuration(months: number) {
 const chapters: Chapter[] = [
   {
     company: "Deloitte Digital",
+    highlight: "Branding and campaign assets for international clients including Macy’s and News Corp. Picked from 400 applicants for the internship.",
     logo: deloitteLogo,
     note: "formerly 2adpro",
     range: "Sep 2018 – Sep 2020",
@@ -71,6 +74,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "Netaxis IT Solutions",
+    highlight: "Built responsive web experiences with HTML, CSS and JavaScript.",
     logo: netaxisLogo,
     range: "Sep 2020 – Nov 2021",
     year: 2020,
@@ -81,6 +85,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "YOCO Labs",
+    highlight: "Designed CCTV software interfaces for usability, workflow efficiency and adoption.",
     logo: yocoLogo,
     note: "Private Limited",
     range: "Nov 2021 – Sep 2022",
@@ -92,6 +97,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "InSoft.com",
+    highlight: "Led responsive redesigns for US and Belgium clients and mentored junior designers.",
     logo: insoftLogo,
     range: "Sep 2022 – Jul 2024",
     year: 2022,
@@ -102,6 +108,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "ACTE Technologies",
+    highlight: "Mentored designers and developers through UI/UX and frontend programmes, with AI-assisted workflows.",
     logo: acteLogo,
     range: "Jul 2024 – Jan 2025",
     year: 2024,
@@ -112,6 +119,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "Catalyst Media FZE",
+    highlight: "Designed and built the company website for this Sharjah, UAE agency, for international clients.",
     logo: catalystLogo,
     logoFill: "#5271FD",
     range: "Jan 2025 – Mar 2025",
@@ -123,6 +131,7 @@ const chapters: Chapter[] = [
   },
   {
     company: "Prodapt",
+    highlight: "Leading enterprise UX for BT SRIMS: complex, stakeholder-driven product workflows.",
     logo: prodaptLogo,
     range: "Mar 2025 – Present",
     current: true,
@@ -145,8 +154,25 @@ const yearSpan = (c: Chapter, short = false) => {
   return `${c.year}–${short ? String(end).slice(2) : end}`;
 };
 
+const fullRange = (c: Chapter) => {
+  const [from, to] = c.range.split("–").map((x) => x.trim());
+  const expand = (v: string) => {
+    const m = v.match(/^(\w{3}) (\d{4})$/);
+    if (!m) return v;
+    const i = MONTHS.findIndex((name) => name.startsWith(m[1]));
+    return i >= 0 ? `${MONTHS[i]} ${m[2]}` : v;
+  };
+  return (
+    <>
+      {expand(from)}
+      <br />
+      <span className="text-[24px] font-bold text-[#5c5c66]">to </span>
+      {expand(to)}
+    </>
+  );
+};
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const MONTH_INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
 const INK = "#121212";
 const BLUE = "#3D38F5"; // site primary
@@ -186,31 +212,6 @@ function Scene({ chapter }: { chapter: Chapter }) {
 /* One calendar page                                                   */
 /* ------------------------------------------------------------------ */
 
-function MonthStrip({ chapter }: { chapter: Chapter }) {
-  const lastInYear = Math.min(11, chapter.month + chapter.months - 1);
-  return (
-    <div className="flex gap-[5px]" aria-hidden>
-      {MONTH_INITIALS.map((m, i) => {
-        const isStart = i === chapter.month;
-        const inRange = i > chapter.month && i <= lastInYear;
-        return (
-          <span
-            key={i}
-            className="grid h-[33px] w-[33px] place-items-center rounded-[7px] text-[15px] font-bold"
-            style={{
-              background: isStart ? BLUE : inRange ? "#D9D8F7" : "transparent",
-              color: isStart ? "#fff" : inRange ? BLUE : "#999999",
-              boxShadow: isStart || inRange ? "none" : "inset 0 0 0 1px #C8C8CF",
-            }}
-          >
-            {m}
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
 function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; index: number; total: number; portrait: boolean }) {
   const number = String(index + 1).padStart(2, "0");
   const art = (
@@ -233,14 +234,15 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
 
   const details = (
     <div className="flex min-w-0 flex-col">
-      <div className="flex items-end gap-3">
-        <div className="text-[46px] font-black leading-none" style={{ color: BLUE_SOFT }}>{MONTHS[chapter.month]}</div>
-        <span className="mb-[4px] rounded-[8px] px-2.5 py-[3px] text-[28px] font-black leading-none text-white" style={{ background: BLUE }}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="text-[34px] font-black leading-[1.05]" style={{ color: BLUE_SOFT }}>
+          {fullRange(chapter)}
+        </div>
+        <span className="mt-1 shrink-0 rounded-[8px] px-2.5 py-[3px] text-[24px] font-black leading-none text-white" style={{ background: BLUE }}>
           {number}
         </span>
       </div>
-      <div className="mt-4"><MonthStrip chapter={chapter} /></div>
-      <div className="mt-8 space-y-5">
+      <div className="mt-7 space-y-5">
         {chapter.roles.map((r) => (
           <div key={r.title} className="border-l-[4px] pl-4" style={{ borderColor: BLUE }}>
             <div className="text-[27px] font-extrabold leading-tight" style={{ color: INK }}>{r.title}</div>
@@ -248,21 +250,9 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
           </div>
         ))}
       </div>
-      <div className="mt-8 flex items-center justify-between gap-3">
-        <div className="text-[20px] font-bold" style={{ color: INK }}>{chapter.duration}</div>
-        {chapter.cta ? (
-          <a
-            href={chapter.cta.href}
-            tabIndex={-1}
-            className="pointer-events-auto rounded-full px-4 py-2 text-[18px] font-bold text-white"
-            style={{ background: BLUE }}
-          >
-            {chapter.cta.label}
-          </a>
-        ) : (
-          <div className="text-[16px] text-[#999999]">{number} of {String(total).padStart(2, "0")}</div>
-        )}
-      </div>
+      {chapter.highlight && (
+        <div className="mt-6 text-[18px] leading-snug text-[#4a4a55]">{chapter.highlight}</div>
+      )}
     </div>
   );
 
@@ -415,7 +405,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
-const STEP_VH = 55;
+const STEP_VH = 22;
 
 export function ExperienceTimeline() {
   const sectionRef = useRef<HTMLElement>(null);

@@ -11,8 +11,8 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Mariam Parvez - Expert UI/UX Designer, Web Designer & Graphic Designer | India & Pakistan",
-  description = "Mariam Parvez is a leading UI/UX Designer, Web Designer, and Graphic Designer specializing in creating exceptional digital experiences. Based in India & Pakistan, offering expert design services, UI/UX coaching, and stunning art. Transform your digital presence with award-winning design solutions.",
+  title = "Mariam Parvez | UI/UX Design Lead for SaaS, CPaaS, Healthcare & E-commerce Products",
+  description = "Mariam Parvez is a UI/UX Design Lead with 8+ years designing SaaS platforms, CPaaS and enterprise systems, healthcare and e-commerce products. Based in Chennai, India.",
   keywords = "Mariam Parvez, Mariam, UI UX Designer, UI/UX Designer India, UI/UX Designer Pakistan, Web Designer, Graphic Designer, UX Designer, UI Designer, Product Designer, Design Coach, Art by Mariam, Mariam Designer, themimpact, The M Impact, UI Design Expert, User Experience Designer, Interface Designer, Digital Designer India, Web Design Services, Graphic Design Portfolio, Design Coaching India, Best UI Designer, Top UX Designer India, Female UI Designer, Professional Web Designer, Creative Designer Pakistan",
   canonicalUrl = "https://mariamparvez.in",
   ogImage = "https://mariamparvez.in/og-image.jpg",
@@ -74,21 +74,21 @@ export function SEO({
           url: "https://mariamparvez.in",
           image: "https://mariamparvez.in/mariam-parvez-profile.jpg",
           jobTitle: [
-            "UI/UX Designer",
-            "Web Designer",
-            "Graphic Designer",
+            "UI/UX Design Lead",
             "Product Designer",
-            "Design Coach",
-            "Artist"
+            "UX Strategist"
           ],
-          description: "Expert UI/UX Designer, Web Designer, and Graphic Designer specializing in creating exceptional digital experiences and teaching design.",
+          description: "UI/UX Design Lead designing SaaS, CPaaS and enterprise, healthcare and e-commerce products.",
           knowsAbout: [
             "UI Design",
             "UX Design",
             "User Interface",
             "User Experience",
-            "Web Design",
-            "Graphic Design",
+            "SaaS Product Design",
+            "CPaaS",
+            "Enterprise UX",
+            "Healthcare UX",
+            "E-commerce UX",
             "Product Design",
             "Design Systems",
             "Wireframing",

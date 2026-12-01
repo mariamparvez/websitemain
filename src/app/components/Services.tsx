@@ -1,39 +1,38 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { Globe, Palette, Paintbrush, GraduationCap, ArrowRight } from "lucide-react";
+import { Layers, RadioTower, HeartPulse, ShoppingBag, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router";
 import parallaxBg from 'figma:asset/089d4811ef31488112e1cf08c729f30084a51a92.png';
 import { ParticlesBackground } from "./ParticlesBackground";
 
-const services = [
+const services: { icon: typeof Layers; title: string; description: string; link: string; linkText: string; isRoute?: boolean }[] = [
   {
-    icon: Globe,
-    title: "Web Design",
-    description: "Skilled in creating responsive, user-centric websites using HTML, CSS, and JavaScript. Over 5 years of delivering top-quality web and mobile designs.",
-    link: "https://www.behance.net/themariamparvez",
-    linkText: "Latest Work"
+    icon: Layers,
+    title: "SaaS Products",
+    description: "End-to-end UX for SaaS platforms: onboarding, dashboards, roles, billing and admin flows that stay clear as the product grows.",
+    link: "https://mariamparvez.github.io/leadcard/",
+    linkText: "See LeadCard"
   },
   {
-    icon: Palette,
-    title: "Graphic Design",
-    description: "5+ years of experience creating impactful logos, branding, and marketing materials using Adobe Creative Suite.",
-    link: "https://dribbble.com/themariamparvez",
-    linkText: "View Designs"
+    icon: RadioTower,
+    title: "CPaaS & Complex Systems",
+    description: "Messaging, voice and enterprise platforms, where dense technical workflows become interfaces teams can run with confidence.",
+    link: "#case-studies",
+    linkText: "Case studies"
   },
   {
-    icon: Paintbrush,
-    title: "Art",
-    description: "Creating unique Acrylic, Watercolor, Mandala, and Abstract Art pieces. Commissions available to bring your ideas to life.",
-    link: "/art",
-    linkText: "Explore Art",
-    isRoute: true
+    icon: HeartPulse,
+    title: "Healthcare",
+    description: "Patient- and clinician-facing products where accuracy, accessibility and trust come first, with data-heavy screens kept calm and readable.",
+    link: "#contact",
+    linkText: "Discuss a project"
   },
   {
-    icon: GraduationCap,
-    title: "Coach",
-    description: "Experienced UI/UX and Graphic Design coach, loved by students for practical and engaging learning.",
-    link: "https://muxion.in",
-    linkText: "Go To Course"
+    icon: ShoppingBag,
+    title: "E-commerce",
+    description: "Storefronts, product pages and checkout flows designed for conversion, from first visit to repeat purchase.",
+    link: "https://desniosense.com",
+    linkText: "See Desnio Sense"
   }
 ];
 
@@ -63,13 +62,10 @@ export function Services() {
           className="text-center mb-8"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-[#fdfdfd]">
-            What I{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] via-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
-              Offer
-            </span>
+            What I design
           </h2>
           <p className="text-[#b8b8b8] text-base md:text-lg max-w-2xl mx-auto">
-            Bringing creativity and expertise to every project
+            Products with real workflows, real data and real stakes.
           </p>
         </motion.div>
 
@@ -121,8 +117,8 @@ export function Services() {
                     >
                       <motion.a
                         href={service.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={service.link.startsWith("#") ? undefined : "_blank"}
+                        rel={service.link.startsWith("#") ? undefined : "noopener noreferrer"}
                         className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#2d28d5] transition-all group/btn text-xs"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
