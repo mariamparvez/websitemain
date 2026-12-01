@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ParticlesBackground } from "./ParticlesBackground";
 import TechText from "./TechText";
@@ -13,6 +13,33 @@ const projects = [
   { name: "LEADCARD", index: "03", tag: "SaaS use case", copy: "Turn the business cards you collect at events into leads, in about ten seconds a person.", chips: ["SaaS", "Android", "Google Sheets"], domain: "mariamparvez.github.io/leadcard", href: "https://mariamparvez.github.io/leadcard/", cta: "View use case", bg: leadcardBg },
 ];
 
+const TANGLED = "M0 24 C 170 -40, -40 90, 120 24 C 300 -44, 60 96, 240 24 C 420 -40, 180 92, 360 24 C 540 -44, 300 96, 480 24 C 650 -40, 420 92, 600 24";
+const STRAIGHT = "M0 24 C 40 24, 80 24, 120 24 C 160 24, 200 24, 240 24 C 280 24, 320 24, 360 24 C 400 24, 440 24, 480 24 C 520 24, 560 24, 600 24";
+
+/** Complexity in, clarity out: a tangled line that straightens itself. */
+function Untangle() {
+  const reduce = useReducedMotion();
+  return (
+    <svg viewBox="-20 -30 640 110" className="mt-2 h-8 w-[min(78%,560px)] sm:mt-3 sm:h-12" aria-hidden="true">
+      <defs>
+        <linearGradient id="untangle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+          <stop offset="0" stopColor="#3d38f5" />
+          <stop offset="1" stopColor="#9a96ff" />
+        </linearGradient>
+      </defs>
+      <motion.path
+        fill="none"
+        stroke="url(#untangle)"
+        strokeWidth={4}
+        strokeLinecap="round"
+        initial={reduce ? { d: STRAIGHT, pathLength: 1 } : { d: TANGLED, pathLength: 0 }}
+        animate={reduce ? { d: STRAIGHT, pathLength: 1 } : { d: [TANGLED, TANGLED, STRAIGHT], pathLength: [0, 1, 1] }}
+        transition={reduce ? { duration: 0 } : { duration: 2.6, times: [0, 0.4, 1], ease: [0.2, 0, 0, 1], delay: 0.6 }}
+      />
+    </svg>
+  );
+}
+
 export function Hero() {
   return (
     <>
@@ -21,11 +48,23 @@ export function Hero() {
         <div className="absolute inset-0 bg-[#010104]/48" />
         <ParticlesBackground />
         <div className="relative z-10 w-full max-w-6xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="space-y-2 sm:space-y-5">
-            <motion.h4 className="text-lg sm:text-xl md:text-2xl leading-tight text-[#b8b8b8] font-normal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>Hi, there! I&apos;m Mariam, and I..</motion.h4>
-            <motion.div className="mx-auto w-full max-w-7xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} role="heading" aria-level={1} aria-label="design products people don't want to leave."><div className="h-[3.2rem] sm:h-[clamp(4.3rem,8vw,7.5rem)]"><TechText text="design products people" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div><div className="h-[3.2rem] sm:h-[clamp(4.3rem,8vw,7.5rem)]"><TechText text="don't want to leave." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#3d38f5" accentColor="#c4c1ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div></motion.div>
-            <motion.p className="text-[#b8b8b8] text-base sm:text-lg md:text-xl leading-tight max-w-2xl mx-auto italic" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }}>and I now help others do the same.</motion.p>
-            <motion.a href="#recent-projects" aria-label="Scroll to recent projects" className="scroll-cue mx-auto mt-3 sm:mt-7 grid place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }}><span /><i /></motion.a>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
+            <motion.p className="!text-sm sm:!text-base text-[#b8b8b8]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
+              Hi, I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, a product design lead.
+            </motion.p>
+            <motion.div className="mt-3 w-full max-w-7xl sm:mt-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} role="heading" aria-level={1} aria-label="AI made products smarter. I make them effortless.">
+              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="AI made products smarter." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="I make them effortless." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#c4c1ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+            </motion.div>
+            <Untangle />
+            <motion.p className="mt-4 max-w-2xl !text-[15px] leading-relaxed text-[#b8b8b8] sm:mt-6 sm:!text-lg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
+              I turn complex SaaS, CPaaS, fintech, healthcare and e-commerce work into products people find easy from the first click.
+            </motion.p>
+            <motion.div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
+              <a href="#contact" className="rounded-full bg-[#3d38f5] px-6 py-3 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96]">Discuss a project</a>
+              <a href="#recent-projects" className="rounded-full border border-[#fdfdfd]/30 px-6 py-3 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#fdfdfd]/10 active:scale-[0.96]">See recent projects</a>
+            </motion.div>
+            <motion.a href="#recent-projects" aria-label="Scroll to recent projects" className="scroll-cue mx-auto mt-6 hidden place-items-center sm:mt-10 sm:grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}><span /><i /></motion.a>
           </motion.div>
         </div>
       </section>

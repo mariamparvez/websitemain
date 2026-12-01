@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { Layers, RadioTower, HeartPulse, ShoppingBag, ArrowRight } from "lucide-react";
+import { Layers, RadioTower, HeartPulse, ShoppingBag, Landmark, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router";
 import parallaxBg from 'figma:asset/089d4811ef31488112e1cf08c729f30084a51a92.png';
@@ -9,28 +9,35 @@ const services: { icon: typeof Layers; title: string; description: string; link:
   {
     icon: Layers,
     title: "SaaS Products",
-    description: "End-to-end UX for SaaS platforms: onboarding, dashboards, roles, billing and admin flows that stay clear as the product grows.",
+    description: "Onboarding, dashboards, roles and billing that stay clear as the product grows.",
     link: "#contact",
     linkText: "Discuss a project"
   },
   {
     icon: RadioTower,
     title: "CPaaS & Complex Systems",
-    description: "Messaging, voice and enterprise platforms, where dense technical workflows become interfaces teams can run with confidence.",
+    description: "Messaging, voice and enterprise platforms where dense workflows become easy to run.",
+    link: "#contact",
+    linkText: "Discuss a project"
+  },
+  {
+    icon: Landmark,
+    title: "Fintech",
+    description: "Payments, banking and money tools where numbers stay clear and every action feels safe.",
     link: "#contact",
     linkText: "Discuss a project"
   },
   {
     icon: HeartPulse,
     title: "Healthcare",
-    description: "Patient- and clinician-facing products where accuracy, accessibility and trust come first, with data-heavy screens kept calm and readable.",
+    description: "Patient and clinician tools where accuracy, accessibility and trust come first.",
     link: "#contact",
     linkText: "Discuss a project"
   },
   {
     icon: ShoppingBag,
     title: "E-commerce",
-    description: "Storefronts, product pages and checkout flows designed for conversion, from first visit to repeat purchase.",
+    description: "Storefronts and checkouts designed for conversion, from first visit to repeat purchase.",
     link: "#contact",
     linkText: "Discuss a project"
   }
@@ -65,11 +72,11 @@ export function Services() {
             What I design
           </h2>
           <p className="text-[#b8b8b8] text-base md:text-lg max-w-2xl mx-auto">
-            Products with real workflows, real data and real stakes.
+            Whatever the industry, I make complicated work easy to use.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-0 mb-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 pb-0 mb-0">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
