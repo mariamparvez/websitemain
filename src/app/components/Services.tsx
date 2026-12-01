@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from "motion/react";
+import { BUTTON, BUTTON_ICON } from "./button";
 import { Layers, RadioTower, HeartPulse, ShoppingBag, Landmark, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router";
@@ -105,17 +106,13 @@ export function Services() {
 
                   {/* Link */}
                   {service.isRoute ? (
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="mt-auto flex justify-end"
-                    >
+                    <motion.div className="mt-auto flex justify-end">
                       <Link
                         to={service.link}
-                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#3d38f5]/85 transition-all group/btn text-xs"
+                        className={BUTTON}
                       >
                         {service.linkText}
-                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                        <ArrowRight className={BUTTON_ICON} />
                       </Link>
                     </motion.div>
                   ) : (
@@ -126,12 +123,10 @@ export function Services() {
                         href={service.link}
                         target={service.link.startsWith("#") ? undefined : "_blank"}
                         rel={service.link.startsWith("#") ? undefined : "noopener noreferrer"}
-                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#3d38f5]/85 transition-all group/btn text-xs"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        className={BUTTON}
                       >
                         {service.linkText}
-                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                        <ArrowRight className={BUTTON_ICON} />
                       </motion.a>
                     </motion.div>
                   )}

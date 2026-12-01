@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { BUTTON, BUTTON_ICON } from "./button";
 import { getYearsOfExperience } from "../utils/experience";
 import heroPhoto from "../../imports/hero/mariam.webp";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -118,7 +119,7 @@ export function Hero() {
             </motion.div>
 
             <motion.div className="mt-[3svh] lg:mt-[4.5svh] lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
-              <a href="#contact" className="inline-block bg-[#3d38f5] px-7 py-[1.6svh] text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]">Discuss a project</a>
+              <a href="#contact" className={BUTTON}>Discuss a project</a>
             </motion.div>
           </div>
         </div>

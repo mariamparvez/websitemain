@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { BUTTON, BUTTON_ICON } from "./button";
 import { ArrowRight } from 'lucide-react';
 import iceCreamImg from 'figma:asset/8b3157e759eca02cd2111025c32e6995424dbe84.png';
 import { ParticlesBackground } from './ParticlesBackground';
@@ -86,9 +87,9 @@ export function CaseStudies() {
             href="https://www.behance.net/themariamparvez"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-6 py-3 md:px-8 md:py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
+            className={BUTTON}
           >
-            View All Projects <ArrowRight className="w-5 h-5" />
+            View All Projects <ArrowRight className={BUTTON_ICON} />
           </a>
         </motion.div>
       </div>

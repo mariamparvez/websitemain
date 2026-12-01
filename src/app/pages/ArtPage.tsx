@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { BUTTON, BUTTON_ICON } from "../components/button";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
@@ -158,7 +159,7 @@ export function ArtPage() {
                 href="https://www.instagram.com/themimpact/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
+                className={BUTTON}
               >
                 Follow @themimpact →
               </a>

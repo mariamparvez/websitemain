@@ -502,7 +502,7 @@ export function ExperienceTimeline() {
                           initial={{ opacity: 0, scale: 0.96 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="whitespace-nowrap rounded-full bg-[#3d38f5] px-3 py-1 text-xs font-bold text-[#fdfdfd] sm:text-sm"
+                          className="whitespace-nowrap px-1 text-xs font-bold text-[#fdfdfd] sm:text-sm"
                         >
                           {yearSpan(c, true)}
                         </motion.span>

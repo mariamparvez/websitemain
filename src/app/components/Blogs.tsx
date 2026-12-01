@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { BUTTON, BUTTON_ICON } from "./button";
 import { ArrowRight } from "lucide-react";
 import blogHeroImg from "../../imports/1-3.jpg";
 
@@ -71,8 +72,8 @@ export function Blogs() {
         </div>
 
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mt-6 text-center md:mt-10">
-          <a href="https://medium.com/@themariamparvez" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#3d38f5] px-5 py-2.5 font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]" style={{ borderRadius: 4 }}>
-            View All Articles <ArrowRight className="h-5 w-5" />
+          <a href="https://medium.com/@themariamparvez" target="_blank" rel="noopener noreferrer" className={BUTTON}>
+            View All Articles <ArrowRight className={BUTTON_ICON} />
           </a>
         </motion.div>
       </div>

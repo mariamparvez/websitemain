@@ -11,11 +11,11 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Mariam Parvez | UI/UX Design Lead for SaaS, CPaaS, Healthcare & E-commerce Products",
-  description = "Mariam Parvez is a UI/UX Design Lead with 8+ years designing SaaS platforms, CPaaS and enterprise systems, healthcare and e-commerce products. Based in Chennai, India.",
+  title = "Mariam Parvez | Product Design Lead – UI/UX for SaaS, CPaaS & Fintech",
+  description = "Hi, I'm Mariam. I design and build complex apps that feel easy to use. Product Design Lead with 8+ years across SaaS, CPaaS, fintech, healthcare and e-commerce. Chennai, India.",
   keywords = "Mariam Parvez, Mariam, UI UX Designer, UI/UX Designer India, UI/UX Designer Pakistan, Web Designer, Graphic Designer, UX Designer, UI Designer, Product Designer, Design Coach, Art by Mariam, Mariam Designer, themimpact, The M Impact, UI Design Expert, User Experience Designer, Interface Designer, Digital Designer India, Web Design Services, Graphic Design Portfolio, Design Coaching India, Best UI Designer, Top UX Designer India, Female UI Designer, Professional Web Designer, Creative Designer Pakistan",
   canonicalUrl = "https://mariamparvez.in",
-  ogImage = "https://mariamparvez.in/og-image.jpg",
+  ogImage = "https://mariamparvez.in/og-image.png",
   ogType = "website",
   isArtPage = false,
 }: SEOProps) {
@@ -45,7 +45,7 @@ export function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:alt" content="Mariam Parvez - UI/UX Designer Portfolio" />
+      <meta property="og:image:alt" content="Mariam Parvez — I design and build complex apps that feel easy to use." />
       <meta property="og:site_name" content="Mariam Parvez Portfolio" />
       <meta property="og:locale" content="en_US" />
       <meta property="og:locale:alternate" content="en_IN" />

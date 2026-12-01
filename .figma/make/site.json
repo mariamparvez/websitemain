@@ -1,11 +1,18 @@
 {
-  "title": "Mariam's Portfolio",
-  "description": "This modern web application offers a sleek, minimalistic design with a dark blue theme, enhancing user experience and accessibility for all visitors.",
+  "title": "Mariam Parvez | Product Design Lead – UI/UX for SaaS, CPaaS & Fintech",
+  "description": "Hi, I'm Mariam. I design and build complex apps that feel easy to use. Product Design Lead with 8+ years across SaaS, CPaaS, fintech, healthcare and e-commerce. Chennai, India.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "language": "en",
+  "openGraph": {
+    "image": "https://mariamparvez.in/og-image.png"
+  },
+  "customScripts": {
+    "headEnd": "<link rel=\"canonical\" href=\"https://mariamparvez.in/\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\" />\n    <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:url\" content=\"https://mariamparvez.in/\" />\n    <meta property=\"og:site_name\" content=\"Mariam Parvez\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Mariam Parvez — I design and build complex apps that feel easy to use.\" />\n    <meta name=\"twitter:title\" content=\"Mariam Parvez | Product Design Lead\" />\n    <meta name=\"twitter:description\" content=\"I design and build complex apps that feel easy to use. 8+ years across SaaS, CPaaS, fintech, healthcare and e-commerce.\" />\n    <meta name=\"author\" content=\"Mariam Parvez\" />\n    <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Mariam Parvez\",\"url\":\"https://mariamparvez.in/\",\"image\":\"https://mariamparvez.in/og-image.png\",\"jobTitle\":\"Product Design Lead\",\"description\":\"Designs and builds complex apps that feel easy to use, across SaaS, CPaaS, fintech, healthcare and e-commerce.\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Chennai\",\"addressRegion\":\"Tamil Nadu\",\"addressCountry\":\"IN\"},\"sameAs\":[\"https://www.linkedin.com/in/themariamparvez/\",\"https://www.behance.net/themariamparvez\",\"https://dribbble.com/themariamparvez\",\"https://medium.com/@themariamparvez\",\"https://www.instagram.com/themimpact/\"]}</script>"
   }
 }
