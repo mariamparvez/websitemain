@@ -11,9 +11,9 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Mariam Parvez | Product Design Lead – UI/UX for SaaS, CPaaS & Fintech",
-  description = "Hi, I'm Mariam. I design and build complex apps that feel easy to use. Product Design Lead with 8+ years across SaaS, CPaaS, fintech, healthcare and e-commerce. Chennai, India.",
-  keywords = "Mariam Parvez, Mariam, UI UX Designer, UI/UX Designer India, UI/UX Designer Pakistan, Web Designer, Graphic Designer, UX Designer, UI Designer, Product Designer, Design Coach, Art by Mariam, Mariam Designer, themimpact, The M Impact, UI Design Expert, User Experience Designer, Interface Designer, Digital Designer India, Web Design Services, Graphic Design Portfolio, Design Coaching India, Best UI Designer, Top UX Designer India, Female UI Designer, Professional Web Designer, Creative Designer Pakistan",
+  title = "Mariam Parvez – UI/UX Designer & Product Design Lead | SaaS, CPaaS, Fintech",
+  description = "Mariam Parvez is a UI/UX designer and product design lead in Chennai, India with 8+ years designing and building SaaS, CPaaS, fintech, healthcare and e-commerce apps, plus web and graphic design.",
+  keywords = "Mariam Parvez, Mariam Parvez UI UX designer, Mariam Parvez Chennai, UI UX designer, UI/UX designer Chennai, UX designer India, product designer, product design lead, graphic designer, web designer, SaaS product designer, CPaaS UX designer, fintech UX designer, healthcare UX designer, e-commerce UX designer, enterprise UX, design systems, Muxion",
   canonicalUrl = "https://mariamparvez.in",
   ogImage = "https://mariamparvez.in/og-image.png",
   ogType = "website",
@@ -34,10 +34,8 @@ export function SEO({
       
       {/* Language and Location */}
       <meta name="language" content="English" />
-      <meta name="geo.region" content="IN" />
-      <meta name="geo.region" content="PK" />
-      <meta name="geo.placename" content="India" />
-      <meta name="geo.placename" content="Pakistan" />
+      <meta name="geo.region" content="IN-TN" />
+      <meta name="geo.placename" content="Chennai" />
       
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
@@ -72,13 +70,13 @@ export function SEO({
           name: "Mariam Parvez",
           alternateName: ["Mariam", "The M Impact", "themimpact"],
           url: "https://mariamparvez.in",
-          image: "https://mariamparvez.in/mariam-parvez-profile.jpg",
+          image: "https://mariamparvez.in/og-image.png",
           jobTitle: [
             "UI/UX Design Lead",
             "Product Designer",
             "UX Strategist"
           ],
-          description: "UI/UX Design Lead designing SaaS, CPaaS and enterprise, healthcare and e-commerce products.",
+          description: "UI/UX designer and product design lead in Chennai who designs and builds complex SaaS, CPaaS, fintech, healthcare and e-commerce apps that feel easy to use.",
           knowsAbout: [
             "UI Design",
             "UX Design",
@@ -98,11 +96,10 @@ export function SEO({
             "HTML",
             "CSS",
             "JavaScript",
-            "Design Coaching",
-            "Art",
-            "Acrylic Painting",
-            "Watercolor",
-            "Digital Art"
+            "Fintech UX",
+            "Graphic Design",
+            "Web Design",
+            "Frontend Development"
           ],
           sameAs: [
             "https://www.instagram.com/themimpact/",
@@ -120,8 +117,9 @@ export function SEO({
           },
           address: {
             "@type": "PostalAddress",
-            addressCountry: ["IN", "PK"],
-            addressRegion: ["India", "Pakistan"]
+            addressLocality: "Chennai",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN"
           }
         })}
       </script>
@@ -133,34 +131,20 @@ export function SEO({
           "@type": "ProfessionalService",
           name: "Mariam Parvez Design Services",
           alternateName: "The M Impact",
-          image: "https://mariamparvez.in/logo.png",
+          image: "https://mariamparvez.in/og-image.png",
           url: "https://mariamparvez.in",
-          telephone: "",
           email: "designwithmariam@gmail.com",
           address: {
             "@type": "PostalAddress",
-            addressCountry: ["IN", "PK"]
+            addressLocality: "Chennai",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN"
           },
-          geo: [
-            {
-              "@type": "GeoCoordinates",
-              addressCountry: "IN"
-            },
-            {
-              "@type": "GeoCoordinates",
-              addressCountry: "PK"
-            }
-          ],
           priceRange: "$$",
-          servedCuisine: undefined,
           areaServed: [
             {
               "@type": "Country",
               name: "India"
-            },
-            {
-              "@type": "Country",
-              name: "Pakistan"
             },
             {
               "@type": "Place",
@@ -199,8 +183,40 @@ export function SEO({
                 "@type": "Offer",
                 itemOffered: {
                   "@type": "Service",
-                  name: "Design Coaching",
-                  description: "One-on-one design coaching and mentorship for aspiring designers"
+                  name: "SaaS Product Design",
+                  description: "UX for SaaS platforms: onboarding, dashboards, roles and billing."
+                }
+              },
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "CPaaS Systems UX",
+                  description: "Messaging, voice and enterprise platforms made easy to run."
+                }
+              },
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "Fintech UX Design",
+                  description: "Payments, banking and money tools that feel clear and safe."
+                }
+              },
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "Healthcare UX Design",
+                  description: "Patient and clinician tools where accuracy and trust come first."
+                }
+              },
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "E-commerce UX Design",
+                  description: "Storefronts and checkouts designed for conversion."
                 }
               }
             ]
@@ -216,18 +232,10 @@ export function SEO({
           name: "Mariam Parvez Portfolio",
           alternateName: "The M Impact",
           url: "https://mariamparvez.in",
-          description: "Official portfolio of Mariam Parvez - Expert UI/UX Designer, Web Designer, and Graphic Designer",
+          description: "Official website of Mariam Parvez, UI/UX designer and product design lead in Chennai, India.",
           author: {
             "@type": "Person",
             name: "Mariam Parvez"
-          },
-          potentialAction: {
-            "@type": "SearchAction",
-            target: {
-              "@type": "EntryPoint",
-              urlTemplate: "https://mariamparvez.in?s={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
           },
           inLanguage: "en-US"
         })}

@@ -32,7 +32,7 @@ const GAP = 3; // px between tiles
 function PhotoMosaic() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative aspect-[4/3] w-full" role="img" aria-label="Mariam Parvez">
+    <div className="relative aspect-[4/3] w-full" role="img" aria-label="Mariam Parvez, product designer and UI/UX design lead in Chennai">
       {TILES.map((t, i) => {
         const w = t.w ?? 1;
         const h = t.h ?? 1;
@@ -92,18 +92,21 @@ export function Hero() {
 
           {/* Copy */}
           <div className="lg:col-span-7">
-            <motion.p className="!text-[min(4.4vw,2.2svh)] text-[#b8b8b8] sm:!text-[min(2.4vw,2.6svh)] lg:!text-[min(1.5vw,2.6svh)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-              Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, and I..
-            </motion.p>
-            <motion.h1
-              className="mt-[1.2svh] whitespace-nowrap font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#fdfdfd] text-[min(10.2vw,6svh)] sm:text-[min(7.4vw,7.5svh)] lg:text-[min(5vw,9svh)]"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <span className="block">Design &amp; build</span>
-              <span className="block pl-[8%] text-[#3d38f5]">complex apps</span>
-            </motion.h1>
+            {/* One h1 that carries the name and the promise, for people and search engines */}
+            <h1>
+              <motion.span className="block font-normal text-[#b8b8b8] text-[min(4.4vw,2.2svh)] sm:text-[min(2.4vw,2.6svh)] lg:text-[min(1.5vw,2.6svh)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+                Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam Parvez</span>, and I..
+              </motion.span>
+              <motion.span
+                className="mt-[1.2svh] block whitespace-nowrap font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#fdfdfd] text-[min(10.2vw,6svh)] sm:text-[min(7.4vw,7.5svh)] lg:text-[min(5vw,9svh)]"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
+                <span className="block">Design &amp; build</span>
+                <span className="block pl-[8%] text-[#3d38f5]">complex apps</span>
+              </motion.span>
+            </h1>
 
             <motion.div className="mt-[2.5svh] grid gap-6 sm:grid-cols-[1.15fr_1fr] sm:gap-10 lg:mt-[4svh] lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
               <div className="font-medium leading-snug text-[#fdfdfd] text-[min(5vw,2.6svh)] sm:text-[min(2.8vw,3svh)] lg:text-[min(1.8vw,3.2svh)]">

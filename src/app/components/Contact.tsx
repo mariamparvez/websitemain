@@ -17,7 +17,7 @@ export function Contact() {
           <p className="mx-auto max-w-2xl text-base text-[#b8b8b8]">Have a project in mind? Let&apos;s work together to bring your ideas to life.</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-14">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-stretch lg:gap-14">
           {/* Form, with contact details at the top */}
           <motion.form
             action="https://formsubmit.co/designwithmariam@gmail.com"
@@ -71,7 +71,7 @@ export function Contact() {
 
           {/* Photo in an offset frame (same square motif as the hero) */}
           <motion.figure
-            className="relative mx-auto hidden w-full max-w-[400px] lg:block"
+            className="relative mr-4 hidden w-full max-w-[400px] justify-self-end lg:block"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -79,8 +79,8 @@ export function Contact() {
           >
             <span aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 bg-[#3d38f5]" />
             <span aria-hidden className="absolute -left-4 -top-4 h-14 w-14 border-2 border-[#fdfdfd]/60" />
-            <img src={stagePhoto} alt="Mariam Parvez speaking at an event" loading="lazy" className="relative aspect-[4/5] w-full border-2 border-[#fdfdfd] object-cover" />
-            <span aria-hidden className="absolute -bottom-9 -right-1 h-6 w-6 bg-[#fdfdfd]" />
+            <img src={stagePhoto} alt="Mariam Parvez speaking at an event" loading="lazy" className="absolute inset-0 h-full w-full border-2 border-[#fdfdfd] object-cover object-[50%_20%]" />
+            <span aria-hidden className="absolute -bottom-8 -right-4 h-4 w-4 bg-[#fdfdfd]" />
           </motion.figure>
         </div>
       </div>

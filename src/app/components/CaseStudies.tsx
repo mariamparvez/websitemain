@@ -68,8 +68,8 @@ export function CaseStudies() {
                 <div className="flex flex-1 flex-col p-4 md:p-6">
                   <h3 className="text-xl font-bold text-[#fdfdfd] mb-2">{study.title}</h3>
                   <p className="text-[#b8b8b8] text-sm mb-4">{study.description}</p>
-                  <div className="mt-auto inline-flex items-center gap-2 text-[#3d38f5] font-semibold group-hover:gap-3 transition-all">
-                    View Case Study <ArrowRight className="w-4 h-4" />
+                  <div className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#fdfdfd]">
+                    View Case Study <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                 </div>
               </div>
