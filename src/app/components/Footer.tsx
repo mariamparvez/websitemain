@@ -25,21 +25,21 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="text-center">
           <h3 className="mb-2 text-2xl font-bold text-[#3d38f5] md:text-3xl">Mariam Parvez</h3>
-          <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">UI/UX Design Lead for SaaS, CPaaS, Healthcare & E-commerce products</p>
+          <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">UI/UX Design Lead for SaaS, CPaaS, Fintech, Healthcare & E-commerce products</p>
           <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#b8b8b8]">
-            <span>© {currentYear} Mariam Parvez</span><Heart className="h-3 w-3 fill-[#9a96ff] text-[#9a96ff]" aria-label="Made with care" />
+            <span>© {currentYear} Mariam Parvez</span><Heart className="h-3 w-3 fill-[#3d38f5] text-[#3d38f5]" aria-label="Made with care" />
           </div>
 
           <nav aria-label="Social links" className="mt-5 flex justify-center gap-2">
             {socials.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="grid h-8 w-8 place-items-center rounded-[4px] border border-[#fdfdfd]/20 text-[#9a96ff] transition hover:border-[#9a96ff] hover:bg-[#3d38f5] hover:text-white">
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label} className="grid h-8 w-8 place-items-center rounded-[4px] border border-[#fdfdfd]/20 text-[#3d38f5] transition hover:border-[#3d38f5] hover:bg-[#3d38f5] hover:text-white">
                 <span className="[&>svg]:h-4 [&>svg]:w-4">{social.icon}</span>
               </a>
             ))}
           </nav>
 
           <nav aria-label="Legal links" className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-x-3 gap-y-2 text-[8px] font-medium leading-none text-[#8f8f8f] sm:text-[9px]">
-            {legal.map(([label, to]) => <Link key={to} to={to} className="transition hover:text-[#9a96ff]">{label}</Link>)}
+            {legal.map(([label, to]) => <Link key={to} to={to} className="transition hover:text-[#3d38f5]">{label}</Link>)}
           </nav>
         </motion.div>
       </div>

@@ -13,29 +13,47 @@ const projects = [
 ];
 
 /**
- * Photo split into a 4×4 grid of tiles, with a few tiles swapped for solid
- * primary squares (layout after the reference the client chose).
+ * Photo split into a 4×3 grid of tiles (matching the photo's 4:3 shape), with
+ * a few tiles swapped for solid primary squares. The face sits inside one
+ * large 2×2 tile so no seam ever crosses it.
  */
-const TILES: { c: number; r: number; kind: "photo" | "solid" | "inset" }[] = [
-  { c: 0, r: 0, kind: "photo" }, { c: 1, r: 0, kind: "photo" }, { c: 2, r: 0, kind: "photo" },
-  { c: 0, r: 1, kind: "inset" }, { c: 1, r: 1, kind: "photo" }, { c: 2, r: 1, kind: "photo" }, { c: 3, r: 1, kind: "photo" },
-  { c: 0, r: 2, kind: "solid" }, { c: 1, r: 2, kind: "photo" }, { c: 2, r: 2, kind: "photo" }, { c: 3, r: 2, kind: "photo" },
-  { c: 0, r: 3, kind: "photo" }, { c: 1, r: 3, kind: "photo" }, { c: 2, r: 3, kind: "photo" }, { c: 3, r: 3, kind: "inset" },
+type Tile = { c: number; r: number; w?: number; h?: number; kind: "photo" | "solid" | "inset" };
+const TILES: Tile[] = [
+  { c: 1, r: 0, kind: "inset" },
+  { c: 0, r: 1, kind: "solid" }, { c: 1, r: 1, w: 2, h: 2, kind: "photo" }, { c: 3, r: 1, kind: "photo" },
+  { c: 0, r: 2, kind: "photo" }, { c: 3, r: 2, kind: "inset" },
 ];
+const COLS = 4;
+const ROWS = 3;
+const PHOTO_ROWS = 2;
+const GAP = 3; // px between tiles
 
 function PhotoMosaic() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px] lg:mx-0 lg:max-w-none" role="img" aria-label="Mariam Parvez speaking at an event">
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-[420px] sm:max-w-[520px] lg:mx-0 lg:max-w-none" role="img" aria-label="Mariam Parvez">
       {TILES.map((t, i) => {
-        const style = { left: `${t.c * 25}%`, top: `${t.r * 25}%`, width: "25%", height: "25%" };
-        const delay = reduce ? 0 : 0.05 * i;
+        const w = t.w ?? 1;
+        const h = t.h ?? 1;
+        const style = {
+          left: `calc(${(t.c / COLS) * 100}% + ${GAP / 2}px)`,
+          top: `calc(${(t.r / ROWS) * 100}% + ${GAP / 2}px)`,
+          width: `calc(${(w / COLS) * 100}% - ${GAP}px)`,
+          height: `calc(${(h / ROWS) * 100}% - ${GAP}px)`,
+        };
+        const delay = reduce ? 0 : 0.06 * i;
         if (t.kind === "photo") {
           return (
             <motion.span
               key={i}
-              className="absolute border-[3px] border-[#121212]"
-              style={{ ...style, backgroundImage: `url(${heroPhoto})`, backgroundSize: "400% 400%", backgroundPosition: `${(t.c / 3) * 100}% ${(t.r / 3) * 100}%` }}
+              className="absolute"
+              style={{
+                ...style,
+                backgroundImage: `url(${heroPhoto})`,
+                // The photo covers rows 1–2 only (a 4×2 area); row 0 holds no photo.
+                backgroundSize: `${(COLS / w) * 100}% ${(PHOTO_ROWS / h) * 100}%`,
+                backgroundPosition: `${COLS - w ? (t.c / (COLS - w)) * 100 : 0}% ${PHOTO_ROWS - h ? ((t.r - 1) / (PHOTO_ROWS - h)) * 100 : 0}%`,
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay }}
@@ -44,7 +62,7 @@ function PhotoMosaic() {
         }
         return (
           <motion.span key={i} className="absolute grid place-items-center" style={style} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay }}>
-            <span className={t.kind === "solid" ? "h-[calc(100%-6px)] w-[calc(100%-6px)] bg-[#3d38f5]" : "h-[58%] w-[58%] bg-[#3d38f5]"} />
+            <span className={t.kind === "solid" ? "h-full w-full bg-[#3d38f5]" : "h-[58%] w-[58%] bg-[#3d38f5]"} />
           </motion.span>
         );
       })}
@@ -81,7 +99,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               <span className="block">Design &amp; build</span>
-              <span className="block pl-[8%] text-[#9a96ff]">complex apps</span>
+              <span className="block pl-[8%] text-[#3d38f5]">complex apps</span>
             </motion.h1>
 
             <motion.div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-[1.15fr_1fr] sm:gap-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
@@ -91,14 +109,14 @@ export function Hero() {
               <div>
                 <div className="text-[15px] leading-relaxed text-[#b8b8b8]">
                   UI/UX designer and developer with {getYearsOfExperience()}+ years of experience. Lead Developer Designer at Prodapt, and a mentor to designers through{" "}
-                  <a href="https://muxion.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9a96ff] underline decoration-[#9a96ff]/40 underline-offset-4 hover:decoration-[#9a96ff]">Muxion Academy</a>.
+                  <a href="https://muxion.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#3d38f5] underline decoration-[#3d38f5]/40 underline-offset-4 hover:decoration-[#3d38f5]">Muxion Academy</a>.
                 </div>
                 <a href="#experience" className="mt-4 inline-block text-[15px] font-bold text-[#fdfdfd] underline decoration-[#fdfdfd]/40 underline-offset-4 hover:decoration-[#fdfdfd]">See my experience</a>
               </div>
             </motion.div>
 
             <motion.div className="mt-8 sm:mt-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
-              <a href="#contact" className="inline-block bg-[#3d38f5] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96]">Discuss a project</a>
+              <a href="#contact" className="inline-block bg-[#3d38f5] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#3d38f5]/85 active:scale-[0.96]">Discuss a project</a>
             </motion.div>
           </div>
         </div>
@@ -107,16 +125,16 @@ export function Hero() {
 
       <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-12 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div className="mb-7 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="text-[#9a96ff] text-xs font-bold tracking-[0.2em] uppercase mb-2">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
+          <motion.div className="mb-7 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="text-[#3d38f5] text-xs font-bold tracking-[0.2em] uppercase mb-2">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative rounded-xl p-px bg-gradient-to-br from-[#9a96ff]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} — ${p.domain}`} className="relative isolate block h-full min-h-[230px] overflow-hidden rounded-[calc(0.75rem-1px)] bg-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a96ff] md:min-h-[270px]">
+            {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative rounded-xl p-px bg-gradient-to-br from-[#3d38f5]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} — ${p.domain}`} className="relative isolate block h-full min-h-[230px] overflow-hidden rounded-[calc(0.75rem-1px)] bg-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d38f5] md:min-h-[270px]">
                 {/* Project image at 20% so the type stays readable */}
                 <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20 grayscale transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-30" />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-[#3d38f5]/25" />
                 <span aria-hidden="true" className="absolute -bottom-6 -right-2 -z-10 text-[8rem] md:text-[10rem] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(253,253,253,0.12)]">{p.index}</span>
                 <div className="relative flex h-full min-h-[230px] flex-col gap-3 p-5 md:min-h-[270px] md:gap-4 md:p-6">
-                  <div className="flex items-center justify-between gap-2"><span className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-[#fdfdfd]/20 bg-[#121212]/50 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#fdfdfd] sm:text-xs"><span className="h-1.5 w-1.5 rounded-full bg-[#9a96ff]" />{p.tag}</span><span className="h-9 w-9 shrink-0 rounded-full border border-[#fdfdfd]/40 text-[#fdfdfd] flex items-center justify-center transition-[background-color,color,rotate] duration-300 group-hover:bg-[#fdfdfd] group-hover:text-[#121212] group-hover:rotate-45"><ArrowUpRight className="w-4 h-4" /></span></div>
+                  <div className="flex items-center justify-between gap-2"><span className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-[#fdfdfd]/20 bg-[#121212]/50 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#fdfdfd] sm:text-xs"><span className="h-1.5 w-1.5 rounded-full bg-[#3d38f5]" />{p.tag}</span><span className="h-9 w-9 shrink-0 rounded-full border border-[#fdfdfd]/40 text-[#fdfdfd] flex items-center justify-center transition-[background-color,color,rotate] duration-300 group-hover:bg-[#fdfdfd] group-hover:text-[#121212] group-hover:rotate-45"><ArrowUpRight className="w-4 h-4" /></span></div>
                   <div className="mt-auto"><h3 className="font-black text-[#fdfdfd] leading-[0.95] tracking-[-0.03em] text-[clamp(1.75rem,3.2vw,2.75rem)]">{p.name}</h3><p className="mt-3 text-base leading-snug text-[#fdfdfd]/80 max-w-[34ch]">{p.copy}</p><div className="flex flex-wrap gap-2 pt-4">{p.chips.map((c) => <span key={c} className="rounded-full border border-[#fdfdfd]/20 bg-[#121212]/40 px-3 py-1 text-xs font-semibold text-[#fdfdfd]/85">{c}</span>)}</div></div>
                   <div className="flex items-center justify-between gap-3 border-t border-[#fdfdfd]/15 pt-3"><span className="truncate text-xs md:text-sm font-semibold text-[#fdfdfd]/60">{p.domain}</span><span className="inline-flex shrink-0 items-center gap-1.5 text-xs md:text-sm font-bold text-[#fdfdfd]">{p.cta}<ArrowUpRight className="w-4 h-4" /></span></div>
                 </div>

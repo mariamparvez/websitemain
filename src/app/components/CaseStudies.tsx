@@ -67,7 +67,7 @@ export function CaseStudies() {
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-bold text-[#fdfdfd] mb-2">{study.title}</h3>
                   <p className="text-[#b8b8b8] text-sm mb-4">{study.description}</p>
-                  <div className="mt-auto inline-flex items-center gap-2 text-[#9a96ff] font-semibold group-hover:gap-3 transition-all">
+                  <div className="mt-auto inline-flex items-center gap-2 text-[#3d38f5] font-semibold group-hover:gap-3 transition-all">
                     View Case Study <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export function CaseStudies() {
             href="https://www.behance.net/themariamparvez"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#2d28d5] hover:scale-105 transition-all"
+            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
           >
             View All Projects <ArrowRight className="w-5 h-5" />
           </a>

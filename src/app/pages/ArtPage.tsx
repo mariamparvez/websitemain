@@ -69,7 +69,7 @@ export function ArtPage() {
                   href="https://www.instagram.com/themimpact/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#121212] text-[#9a96ff] px-8 py-4 rounded-full font-bold hover:scale-105 transition-all"
+                  className="inline-flex items-center gap-2 bg-[#121212] text-[#3d38f5] px-8 py-4 rounded-full font-bold hover:scale-105 transition-all"
                 >
                   @themimpact →
                 </a>
@@ -158,7 +158,7 @@ export function ArtPage() {
                 href="https://www.instagram.com/themimpact/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#2d28d5] hover:scale-105 transition-all"
+                className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-8 py-4 rounded-full font-bold hover:bg-[#3d38f5]/85 hover:scale-105 transition-all"
               >
                 Follow @themimpact →
               </a>

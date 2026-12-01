@@ -25,9 +25,9 @@
   --font-weight-normal: 400;
   --chart-1: #3d38f5;
   --chart-2: #3d38f5;
-  --chart-3: #9a96ff;
-  --chart-4: #9a96ff;
-  --chart-5: #2d28d5;
+  --chart-3: #3d38f5;
+  --chart-4: #3d38f5;
+  --chart-5: #3d38f5;
   --radius: 0.625rem;
   --sidebar: #1b1b1b;
   --sidebar-foreground: #fdfdfd;
@@ -48,11 +48,11 @@
   --popover-foreground: #fdfdfd;
   --primary: #3d38f5;
   --primary-foreground: #fdfdfd;
-  --secondary: #2d28d5;
+  --secondary: #3d38f5;
   --secondary-foreground: #fdfdfd;
   --muted: #232323;
   --muted-foreground: #b8b8b8;
-  --accent: #9a96ff;
+  --accent: #3d38f5;
   --accent-foreground: #fdfdfd;
   --destructive: #3d38f5;
   --destructive-foreground: #fdfdfd;
@@ -62,8 +62,8 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --chart-1: #3d38f5;
-  --chart-2: #9a96ff;
-  --chart-3: #9a96ff;
+  --chart-2: #3d38f5;
+  --chart-3: #3d38f5;
   --chart-4: #3d38f5;
   --chart-5: #3d38f5;
   --sidebar: #1b1b1b;

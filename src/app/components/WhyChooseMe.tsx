@@ -45,16 +45,16 @@ export function WhyChooseMe() {
 
             <p className="text-base md:text-lg text-[#d6d6d6] leading-relaxed text-justify">
               I'm a UI/UX designer and developer with{" "}
-              <span className="text-[#9a96ff] font-semibold">{getYearsOfExperience()}+ years of experience</span>{" "}
+              <span className="text-[#3d38f5] font-semibold">{getYearsOfExperience()}+ years of experience</span>{" "}
               creating high-retention digital products. As a{" "}
-              <span className="text-[#9a96ff] font-semibold">Lead Developer Designer at Prodapt</span>,
+              <span className="text-[#3d38f5] font-semibold">Lead Developer Designer at Prodapt</span>,
               I design intuitive, user-centered experiences that drive engagement and real impact,
               while mentoring aspiring designers through{" "}
               <a
                 href="https://muxion.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#9a96ff] font-semibold hover:text-[#3d38f5] underline decoration-[#3d38f5]/50 hover:decoration-[#3d38f5] transition-colors"
+                className="text-[#3d38f5] font-semibold hover:text-[#3d38f5] underline decoration-[#3d38f5]/50 hover:decoration-[#3d38f5] transition-colors"
               >
                 Muxion Academy
               </a>.

@@ -80,10 +80,10 @@ export function Blogs() {
                 />
               </div>
               <div className="p-5 flex flex-1 flex-col sm:p-6">
-                <span className="inline-block px-3 py-1 bg-[#3d38f5]/10 text-[#9a96ff] text-sm font-semibold rounded-full mb-3 w-fit">
+                <span className="inline-block px-3 py-1 bg-[#3d38f5]/10 text-[#3d38f5] text-sm font-semibold rounded-full mb-3 w-fit">
                   Rebranding
                 </span>
-                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#9a96ff] transition-colors">
+                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#3d38f5] transition-colors">
                   The Ice Cream Project
                 </h3>
                 <p className="text-[#b8b8b8] text-sm mb-2">Sep 26</p>
@@ -94,7 +94,7 @@ export function Blogs() {
                   href="https://themariamparvez.medium.com/most-wanted-the-ice-cream-project-adb3c1431972"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-[#9a96ff] font-semibold hover:gap-3 transition-all"
+                  className="inline-flex items-center text-[#3d38f5] font-semibold hover:gap-3 transition-all"
                 >
                   Continue reading
                   <ArrowRight className="ml-2 w-4 h-4" />
@@ -121,10 +121,10 @@ export function Blogs() {
                 />
               </div>
               <div className="p-5 flex flex-1 flex-col sm:p-6">
-                <span className="inline-block px-3 py-1 bg-[#3d38f5]/10 text-[#9a96ff] text-sm font-semibold rounded-full mb-3 w-fit">
+                <span className="inline-block px-3 py-1 bg-[#3d38f5]/10 text-[#3d38f5] text-sm font-semibold rounded-full mb-3 w-fit">
                   UX Design
                 </span>
-                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#9a96ff] transition-colors">
+                <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#3d38f5] transition-colors">
                   Simplicity is the Soul of Efficiency
                 </h3>
                 <p className="text-[#b8b8b8] text-sm mb-2">Oct 15</p>
@@ -135,7 +135,7 @@ export function Blogs() {
                   href="https://medium.com/@themariamparvez"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-[#9a96ff] font-semibold hover:gap-3 transition-all"
+                  className="inline-flex items-center text-[#3d38f5] font-semibold hover:gap-3 transition-all"
                 >
                   Continue reading
                   <ArrowRight className="ml-2 w-4 h-4" />
@@ -155,7 +155,7 @@ export function Blogs() {
             href="https://medium.com/@themariamparvez"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-5 py-2.5 font-bold hover:bg-[#2d28d5] hover:scale-[1.03] transition-all"
+            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] px-5 py-2.5 font-bold hover:bg-[#3d38f5]/85 hover:scale-[1.03] transition-all"
             style={{ borderRadius: 4 }}
           >
             View All Articles <ArrowRight className="w-5 h-5" />

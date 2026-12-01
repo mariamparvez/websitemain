@@ -22,12 +22,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3d38f5, #9a96ff);
+  background: linear-gradient(180deg, #3d38f5, #3d38f5);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #3d38f5, #9a96ff);
+  background: linear-gradient(180deg, #3d38f5, #3d38f5);
 }
 
 /* Selection */
@@ -38,19 +38,19 @@ body {
 
 /* Slick Carousel Dots Styling */
 .slick-dots li button:before {
-  color: rgba(154, 150, 255, 0.4) !important;
+  color: rgba(61, 56, 245, 0.4) !important;
   font-size: 10px !important;
   opacity: 1 !important;
 }
 
 .slick-dots li.slick-active button:before {
-  color: rgba(154, 150, 255, 0.9) !important;
+  color: rgba(61, 56, 245, 0.9) !important;
   opacity: 1 !important;
 }
 html { color-scheme: dark; background: #121212; }
 body { background: #121212; color: #fdfdfd; }
 
-:root { --ink: #121212; --paper: #fdfdfd; --blue: #3d38f5; --blue-deep: #2d28d5; --grey: #b8b8b8; }
+:root { --ink: #121212; --paper: #fdfdfd; --blue: #3d38f5; --blue-deep: #3d38f5; --grey: #b8b8b8; }
 section > .relative { transform: translateY(var(--parallax-offset, 0)); transition: transform 180ms linear; }
 .hero-slats { background: linear-gradient(115deg, rgba(61,56,245,.18), transparent 42%), repeating-linear-gradient(108deg, rgba(253,253,253,.045) 0 1px, transparent 1px 8px), linear-gradient(#121212, #121212); background-size: auto, 12px 12px, auto; animation: slats-drift 18s linear infinite; }
 @keyframes slats-drift { to { background-position: 0 0, 96px 96px, 0 0; } }
@@ -83,5 +83,5 @@ p { font-size: 12px !important; }
 .tech-text-line { position: relative; display: block; width: fit-content; margin-inline: auto; }
 .tech-text-line::after { content: attr(data-tech); position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1px rgba(253,253,253,.95); background: repeating-linear-gradient(90deg, rgba(253,253,253,.96) 0 5px, transparent 5px 10px); -webkit-background-clip: text; background-clip: text; clip-path: circle(0 at var(--tech-x) var(--tech-y)); transition: clip-path 140ms ease-out; pointer-events: none; }
 .tech-hero:hover .tech-text-line::after { clip-path: circle(150px at var(--tech-x) var(--tech-y)); }
-.tech-text-line--accent::after { -webkit-text-stroke-color: #9a96ff; background: repeating-linear-gradient(90deg, #9a96ff 0 5px, transparent 5px 10px); -webkit-background-clip: text; background-clip: text; }
+.tech-text-line--accent::after { -webkit-text-stroke-color: #3d38f5; background: repeating-linear-gradient(90deg, #3d38f5 0 5px, transparent 5px 10px); -webkit-background-clip: text; background-clip: text; }
 @media (prefers-reduced-motion: reduce) { .tech-text-line::after { display: none; } }

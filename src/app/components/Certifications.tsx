@@ -152,7 +152,7 @@ export function Certifications() {
                 aria-label={`Certificate ${pad(active)} of ${certifications.length}: ${current.title}. Use left and right arrow keys to browse, Enter to open.`}
                 tabIndex={0}
                 onKeyDown={onKeyDown}
-                className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(92cqw,118cqh)] -translate-x-[47%] -translate-y-[47%] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
+                className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(92cqw,118cqh)] -translate-x-[47%] -translate-y-[47%] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
               >
                 {order
                   .slice(0, VISIBLE_DEPTH)
@@ -244,7 +244,7 @@ export function Certifications() {
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
                   >
-                    <p className="mb-1 flex items-center justify-between font-mono text-[11px] text-[#9a96ff]">
+                    <p className="mb-1 flex items-center justify-between font-mono text-[11px] text-[#3d38f5]">
                       <span>{pad(active)} / {pad(certifications.length - 1)}</span>
                       
                     </p>
@@ -253,7 +253,7 @@ export function Certifications() {
                     <p className="mt-2 flex items-center gap-1.5 text-xs text-[#8f8f8f]">
                       {current.issued}
                       <span aria-hidden>·</span>
-                      <InfinityIcon className="h-3.5 w-3.5 text-[#9a96ff]" aria-hidden />
+                      <InfinityIcon className="h-3.5 w-3.5 text-[#3d38f5]" aria-hidden />
                       No expiry
                     </p>
                   </motion.div>
@@ -269,7 +269,7 @@ export function Certifications() {
                         aria-label={c.title}
                         onClick={() => bringToFront(i)}
                         className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                          i === active ? "w-5 bg-[#9a96ff]" : "w-1.5 bg-[#fdfdfd]/25"
+                          i === active ? "w-5 bg-[#3d38f5]" : "w-1.5 bg-[#fdfdfd]/25"
                         }`}
                       />
                     ))}
@@ -319,7 +319,7 @@ export function Certifications() {
                               <span className="mt-1 flex items-center gap-1.5 text-xs text-[#8f8f8f]">
                                 {cert.issued}
                                 <span aria-hidden>·</span>
-                                <InfinityIcon className="h-3.5 w-3.5 text-[#9a96ff]" aria-hidden />
+                                <InfinityIcon className="h-3.5 w-3.5 text-[#3d38f5]" aria-hidden />
                                 No expiry
                               </span>
                             </motion.span>

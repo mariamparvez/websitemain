@@ -49,7 +49,7 @@ export function Contact() {
                     <p className="text-[#b8b8b8] mb-1">Email</p>
                     <a
                       href="mailto:designwithmariam@gmail.com"
-                      className="text-[14px] text-[#9a96ff] hover:text-[#3d38f5] transition-colors break-all"
+                      className="text-[14px] text-[#3d38f5] hover:text-[#3d38f5] transition-colors break-all"
                     >
                       designwithmariam@gmail.com
                     </a>
@@ -168,7 +168,7 @@ export function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="self-end flex items-center justify-center gap-2 px-4 py-2 bg-[#3d38f5] text-[#fdfdfd] rounded font-bold text-sm hover:bg-[#2d28d5] transition-all"
+                className="self-end flex items-center justify-center gap-2 px-4 py-2 bg-[#3d38f5] text-[#fdfdfd] rounded font-bold text-sm hover:bg-[#3d38f5]/85 transition-all"
               >
                 <span>Send Message</span>
                 <Send className="w-5 h-5" />

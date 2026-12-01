@@ -65,7 +65,7 @@ export function Designs() {
         >
           <h2 className="mb-2 text-3xl font-black text-[#fdfdfd] md:text-5xl">
             Creative{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] via-[#9a96ff] to-[#3d38f5] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3d38f5] via-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
               Graphic Designs
             </span>
           </h2>
@@ -88,14 +88,14 @@ export function Designs() {
           transition={{ delay: 0.3 }}
           className="mt-3 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
         >
-          <div className="flex gap-2"><button onClick={() => selectDesign(activeIndex - 1)} aria-label="Previous design" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:border-[#3d38f5] hover:text-[#9a96ff]"><ChevronLeft className="h-4 w-4" /></button><button onClick={() => selectDesign(activeIndex + 1)} aria-label="Next design" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:border-[#3d38f5] hover:text-[#9a96ff]"><ChevronRight className="h-4 w-4" /></button></div>
+          <div className="flex gap-2"><button onClick={() => selectDesign(activeIndex - 1)} aria-label="Previous design" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:border-[#3d38f5] hover:text-[#3d38f5]"><ChevronLeft className="h-4 w-4" /></button><button onClick={() => selectDesign(activeIndex + 1)} aria-label="Next design" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:border-[#3d38f5] hover:text-[#3d38f5]"><ChevronRight className="h-4 w-4" /></button></div>
           <motion.a
             href="https://dribbble.com/themariamparvez"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] font-bold hover:bg-[#2d28d5] transition-all"
+            className="inline-flex items-center gap-2 bg-[#3d38f5] text-[#fdfdfd] font-bold hover:bg-[#3d38f5]/85 transition-all"
           >
             View More
           </motion.a>

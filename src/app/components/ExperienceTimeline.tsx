@@ -178,7 +178,7 @@ const BLUE = "#3D38F5"; // site primary
 const PAPER = "#e9e9e9"; // soft off-white, low glare on the dark page
 const PAPER_DEEP = "#dfdfdf";
 const BAND_TEXT = "#121212";
-const BLUE_SOFT = "rgba(61,56,245,.82)"; // large primary type, softened for comfort
+const BLUE_SOFT = BLUE; // large primary type, softened for comfort
 
 /* ------------------------------------------------------------------ */
 /* Contents of the round frame                                        */
@@ -226,7 +226,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
     <div className="text-center" style={{ color: BAND_TEXT }}>
       <div className="text-[30px] font-black leading-tight">{chapter.company}</div>
       {chapter.note && <div className="mt-1 text-[17px] text-[#5e5e5e]">{chapter.note}</div>}
-      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold" style={{ color: BLUE, background: "rgba(61,56,245,.08)" }}>{chapter.range}</div>
+      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold" style={{ color: "#fdfdfd", background: BLUE }}>{chapter.range}</div>
     </div>
   );
 
@@ -494,11 +494,11 @@ export function ExperienceTimeline() {
                       onClick={() => goTo(i)}
                       aria-current={isActive ? "step" : undefined}
                       aria-label={`${c.company}, ${c.range}`}
-                      className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff]"
+                      className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5]"
                     >
                       <span
                         className="h-[3px] w-full rounded-full transition-colors duration-300"
-                        style={{ background: isActive ? "#9a96ff" : isPast ? "rgba(154,150,255,.45)" : "rgba(255,255,255,.14)" }}
+                        style={{ background: isActive ? "#3d38f5" : isPast ? "#3d38f5" : "rgba(255,255,255,.14)" }}
                       />
                       <span
                         className={`whitespace-nowrap text-[10px] font-bold transition-colors duration-150 sm:text-xs ${

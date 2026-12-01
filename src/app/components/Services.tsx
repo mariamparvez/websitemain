@@ -92,7 +92,7 @@ export function Services() {
                 <div className="relative bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-2xl p-5 h-full overflow-hidden transition-all duration-300 hover:border-[#3d38f5] hover:scale-105 flex flex-col">
                   {/* Large Background Icon */}
                   <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
-                    <Icon className="w-40 h-40 lg:w-48 lg:h-48 text-[#9a96ff]" />
+                    <Icon className="w-40 h-40 lg:w-48 lg:h-48 text-[#3d38f5]" />
                   </div>
 
                   {/* Content */}
@@ -112,7 +112,7 @@ export function Services() {
                     >
                       <Link
                         to={service.link}
-                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#2d28d5] transition-all group/btn text-xs"
+                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#3d38f5]/85 transition-all group/btn text-xs"
                       >
                         {service.linkText}
                         <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
@@ -126,7 +126,7 @@ export function Services() {
                         href={service.link}
                         target={service.link.startsWith("#") ? undefined : "_blank"}
                         rel={service.link.startsWith("#") ? undefined : "noopener noreferrer"}
-                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#2d28d5] transition-all group/btn text-xs"
+                        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3d38f5] text-[#fdfdfd] rounded-full font-bold hover:bg-[#3d38f5]/85 transition-all group/btn text-xs"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >

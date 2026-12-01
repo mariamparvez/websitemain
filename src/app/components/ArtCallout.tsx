@@ -67,7 +67,7 @@ export function ArtCallout() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="group mt-5 inline-flex items-center gap-2 text-[#fdfdfd] font-semibold hover:text-[#9a96ff] transition-colors"
+              className="group mt-5 inline-flex items-center gap-2 text-[#fdfdfd] font-semibold hover:text-[#3d38f5] transition-colors"
             >
               <span>Ready for Art?</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
