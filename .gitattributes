@@ -150,3 +150,4 @@ src/imports/cert-previews/*.webp !filter !diff !merge binary
 
 src/imports/company-logos/*.webp !filter !diff !merge binary
 src/imports/project-bg/*.webp !filter !diff !merge binary
+src/imports/hero/*.webp !filter !diff !merge binary

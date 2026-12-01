@@ -1,6 +1,5 @@
 import { Hero } from "../components/Hero";
 import { Navigation } from "../components/Navigation";
-import { WhyChooseMe } from "../components/WhyChooseMe";
 import { Services } from "../components/Services";
 import { CaseStudies } from "../components/CaseStudies";
 import { Certifications } from "../components/Certifications";
@@ -23,7 +22,6 @@ export function HomePage() {
       <div className="relative bg-[#121212] min-h-screen text-[#fdfdfd] overflow-x-clip max-w-full" style={{ position: 'relative' }}>
         <Navigation />
         <Hero />
-        <WhyChooseMe />
         <Services />
         <CaseStudies />
         <Certifications />

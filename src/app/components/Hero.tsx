@@ -1,8 +1,7 @@
-import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { ParticlesBackground } from "./ParticlesBackground";
-import TechText from "./TechText";
-import { VantaWaves } from "./VantaWaves";
+import { motion, useReducedMotion } from "motion/react";
+import { getYearsOfExperience } from "../utils/experience";
+import heroPhoto from "../../imports/hero/mariam.webp";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import leadcardBg from "../../imports/project-bg/leadcard.webp";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
@@ -13,26 +12,97 @@ const projects = [
   { name: "LEADCARD", index: "03", tag: "SaaS use case", copy: "Turn the business cards you collect at events into leads, in about ten seconds a person.", chips: ["SaaS", "Android", "Google Sheets"], domain: "mariamparvez.github.io/leadcard", href: "https://mariamparvez.github.io/leadcard/", cta: "View use case", bg: leadcardBg },
 ];
 
+/**
+ * Photo split into a 4×4 grid of tiles, with a few tiles swapped for solid
+ * primary squares (layout after the reference the client chose).
+ */
+const TILES: { c: number; r: number; kind: "photo" | "solid" | "inset" }[] = [
+  { c: 0, r: 0, kind: "photo" }, { c: 1, r: 0, kind: "photo" }, { c: 2, r: 0, kind: "photo" },
+  { c: 0, r: 1, kind: "inset" }, { c: 1, r: 1, kind: "photo" }, { c: 2, r: 1, kind: "photo" }, { c: 3, r: 1, kind: "photo" },
+  { c: 0, r: 2, kind: "solid" }, { c: 1, r: 2, kind: "photo" }, { c: 2, r: 2, kind: "photo" }, { c: 3, r: 2, kind: "photo" },
+  { c: 0, r: 3, kind: "photo" }, { c: 1, r: 3, kind: "photo" }, { c: 2, r: 3, kind: "photo" }, { c: 3, r: 3, kind: "inset" },
+];
+
+function PhotoMosaic() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[440px] lg:mx-0 lg:max-w-none" role="img" aria-label="Mariam Parvez speaking at an event">
+      {TILES.map((t, i) => {
+        const style = { left: `${t.c * 25}%`, top: `${t.r * 25}%`, width: "25%", height: "25%" };
+        const delay = reduce ? 0 : 0.05 * i;
+        if (t.kind === "photo") {
+          return (
+            <motion.span
+              key={i}
+              className="absolute border-[3px] border-[#121212]"
+              style={{ ...style, backgroundImage: `url(${heroPhoto})`, backgroundSize: "400% 400%", backgroundPosition: `${(t.c / 3) * 100}% ${(t.r / 3) * 100}%` }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay }}
+            />
+          );
+        }
+        return (
+          <motion.span key={i} className="absolute grid place-items-center" style={style} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay }}>
+            <span className={t.kind === "solid" ? "h-[calc(100%-6px)] w-[calc(100%-6px)] bg-[#3d38f5]" : "h-[58%] w-[58%] bg-[#3d38f5]"} />
+          </motion.span>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Hero() {
   return (
     <>
-      <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden py-24 sm:py-28">
-        <VantaWaves />
-        <div className="absolute inset-0 bg-[#121212]/50" />
-        <ParticlesBackground />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.p className="!text-lg sm:!text-2xl text-[#b8b8b8]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
-            Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, and I..
-          </motion.p>
-          <motion.h1 aria-label="Hi, I'm Mariam, and I design and build complex apps that feel easy to use." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="mt-2 flex flex-col items-center sm:mt-4">
-            <div className="h-[2.6rem] w-full sm:h-[clamp(3.5rem,7vw,6.25rem)]"><TechText text="design and build complex apps" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-            <div className="-mt-1 h-[3.6rem] w-full sm:-mt-3 sm:h-[clamp(5.5rem,11.5vw,10.5rem)]"><TechText text="that feel easy to use." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#fdfdfd" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-          </motion.h1>
-          <motion.div className="mt-8 flex flex-nowrap items-center justify-center gap-2.5 sm:mt-10 sm:gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
-            <a href="#contact" className="whitespace-nowrap rounded-full bg-[#3d38f5] px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96] sm:text-base">Discuss a project</a>
-            <a href="#recent-projects" className="whitespace-nowrap rounded-full border border-[#fdfdfd]/30 px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#fdfdfd]/10 active:scale-[0.96] sm:text-base">See projects</a>
-          </motion.div>
+      <section id="home" className="relative overflow-hidden bg-[#121212] pb-16 pt-24 sm:pb-20 sm:pt-28 lg:flex lg:min-h-[100svh] lg:items-center lg:py-28">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
+          {/* Photo mosaic */}
+          <div className="lg:col-span-5">
+            <PhotoMosaic />
+            {/* Scroll button with an offset outline, as in the reference */}
+            <a href="#recent-projects" aria-label="Scroll to recent projects" className="group relative ml-[10px] mt-10 hidden h-16 w-16 lg:block">
+              <span className="absolute inset-0 -translate-x-[10px] translate-y-[10px] bg-[#3d38f5]" />
+              <span className="absolute inset-0 grid place-items-center border-2 border-[#fdfdfd] text-[#fdfdfd] transition-transform duration-200 group-hover:translate-y-1">
+                <ArrowDown className="h-5 w-5" strokeWidth={1.6} />
+              </span>
+            </a>
+          </div>
+
+          {/* Copy */}
+          <div className="lg:col-span-7">
+            <motion.p className="!text-base text-[#b8b8b8] sm:!text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+              Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, and I..
+            </motion.p>
+            <motion.h1
+              className="mt-3 font-black uppercase leading-[1.02] tracking-[-0.03em] text-[#fdfdfd] text-[clamp(2.4rem,4.9vw,5.4rem)] lg:whitespace-nowrap"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <span className="block">Design &amp; build</span>
+              <span className="block pl-[8%] text-[#9a96ff]">complex apps</span>
+            </motion.h1>
+
+            <motion.div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-[1.15fr_1fr] sm:gap-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
+              <div className="text-[22px] font-medium leading-snug text-[#fdfdfd] sm:text-[26px]">
+                that feel easy to use, for the people who use them every day.
+              </div>
+              <div>
+                <div className="text-[15px] leading-relaxed text-[#b8b8b8]">
+                  UI/UX designer and developer with {getYearsOfExperience()}+ years of experience. Lead Developer Designer at Prodapt, and a mentor to designers through{" "}
+                  <a href="https://muxion.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9a96ff] underline decoration-[#9a96ff]/40 underline-offset-4 hover:decoration-[#9a96ff]">Muxion Academy</a>.
+                </div>
+                <a href="#experience" className="mt-4 inline-block text-[15px] font-bold text-[#fdfdfd] underline decoration-[#fdfdfd]/40 underline-offset-4 hover:decoration-[#fdfdfd]">See my experience</a>
+              </div>
+            </motion.div>
+
+            <motion.div className="mt-8 sm:mt-10 lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
+              <a href="#contact" className="inline-block bg-[#3d38f5] px-8 py-4 text-sm font-bold uppercase tracking-[0.06em] text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96]">Discuss a project</a>
+            </motion.div>
+          </div>
         </div>
+
       </section>
 
       <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-12 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
