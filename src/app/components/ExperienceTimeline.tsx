@@ -18,6 +18,11 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getYearsOfExperience } from "../utils/experience";
+import deloitteLogo from "../../imports/company-logos/deloitte.webp";
+import netaxisLogo from "../../imports/company-logos/netaxis.webp";
+import yocoLogo from "../../imports/company-logos/yoco.webp";
+import insoftLogo from "../../imports/company-logos/insoft.webp";
+import prodaptLogo from "../../imports/company-logos/prodapt.webp";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -37,13 +42,22 @@ type Chapter = {
   icon: LucideIcon;
   /** Optional real photo for the round frame. Falls back to an illustrated scene. */
   image?: string;
+  /** Company logo, shown on a white disc in the round frame. */
+  logo?: string;
   scene: { sky: [string, string]; sun: string; hills: [string, string, string] };
   cta?: { label: string; href: string };
+};
+
+const PRIMARY_SCENE: Chapter["scene"] = {
+  sky: ["#E6E5FE", "#9A96FF"],
+  sun: "#FFFFFF",
+  hills: ["#6B63F7", "#3D38F5", "#2D28D5"],
 };
 
 const chapters: Chapter[] = [
   {
     company: "Deloitte Digital",
+    logo: deloitteLogo,
     note: "formerly 2adpro",
     range: "Sep 2018 – Sep 2020",
     year: 2018,
@@ -55,10 +69,11 @@ const chapters: Chapter[] = [
       { title: "Graphic Designer", dates: "Mar 2019 – Sep 2020" },
     ],
     icon: PenTool,
-    scene: { sky: ["#f7c873", "#e46f4c"], sun: "#fff3d1", hills: ["#2b4a7e", "#1d3560", "#132546"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "Netaxis IT Solutions",
+    logo: netaxisLogo,
     range: "Sep 2020 – Nov 2021",
     year: 2020,
     month: 8,
@@ -66,10 +81,11 @@ const chapters: Chapter[] = [
     duration: "1 year 2 months",
     roles: [{ title: "Web Designer", dates: "Sep 2020 – Nov 2021" }],
     icon: Monitor,
-    scene: { sky: ["#9fd3e8", "#4f8fc7"], sun: "#ffffff", hills: ["#3b7a6b", "#2a5e57", "#1b4242"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "YOCO Labs",
+    logo: yocoLogo,
     note: "Private Limited",
     range: "Nov 2021 – Sep 2022",
     year: 2021,
@@ -78,10 +94,11 @@ const chapters: Chapter[] = [
     duration: "10 months",
     roles: [{ title: "UI/UX Designer & Developer", dates: "Nov 2021 – Sep 2022" }],
     icon: Layers,
-    scene: { sky: ["#c8b6ff", "#7a6ad8"], sun: "#fff6e0", hills: ["#5a4bb0", "#40368a", "#2a2463"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "InSoft.com",
+    logo: insoftLogo,
     range: "Sep 2022 – Jul 2024",
     year: 2022,
     month: 8,
@@ -89,7 +106,7 @@ const chapters: Chapter[] = [
     duration: "1 year 10 months",
     roles: [{ title: "Senior UI/UX Designer & Developer", dates: "Sep 2022 – Jul 2024" }],
     icon: Code2,
-    scene: { sky: ["#ffd6a5", "#f28c6a"], sun: "#fffaf0", hills: ["#7a3e5d", "#5a2c47", "#3b1d31"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "ACTE Technologies",
@@ -100,7 +117,7 @@ const chapters: Chapter[] = [
     duration: "6 months",
     roles: [{ title: "UI/UX Designer Coach & Trainer", dates: "Jul 2024 – Jan 2025" }],
     icon: GraduationCap,
-    scene: { sky: ["#b9f0d7", "#5fbf9a"], sun: "#ffffff", hills: ["#2f7a62", "#215c4a", "#143d31"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "Catalyst Media FZE",
@@ -111,10 +128,11 @@ const chapters: Chapter[] = [
     duration: "2 months",
     roles: [{ title: "Primary Web & Graphic Designer", dates: "Jan 2025 – Mar 2025" }],
     icon: Megaphone,
-    scene: { sky: ["#ffe39a", "#f0a63c"], sun: "#fffbe8", hills: ["#a0522d", "#7a3d22", "#4f2716"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "Prodapt",
+    logo: prodaptLogo,
     range: "Mar 2025 – Jun 2026",
     year: 2025,
     month: 2,
@@ -122,7 +140,7 @@ const chapters: Chapter[] = [
     duration: "1 year 3 months",
     roles: [{ title: "Lead UI/UX Designer, Developer & Product Designer", dates: "Mar 2025 – Jun 2026" }],
     icon: Rocket,
-    scene: { sky: ["#9ec5ff", "#3d6fd6"], sun: "#ffffff", hills: ["#2350a8", "#183b80", "#0f2758"] },
+    scene: PRIMARY_SCENE,
   },
   {
     company: "Your team?",
@@ -135,17 +153,30 @@ const chapters: Chapter[] = [
       { title: "Design Lead · Product Designer · Product Owner", dates: "Full-time, starting now" },
     ],
     icon: Sparkles,
-    scene: { sky: ["#ffd1e8", "#b86ad8"], sun: "#fff7fb", hills: ["#6b3fa0", "#4e2d7a", "#331d52"] },
+    scene: PRIMARY_SCENE,
     cta: { label: "Start a conversation", href: "#contact" },
   },
 ];
 
+const endYear = (c: Chapter) => {
+  const years = c.range.match(/\d{4}/g) ?? [String(c.year)];
+  return Number(years[years.length - 1]);
+};
+const yearSpan = (c: Chapter, short = false) => {
+  const end = endYear(c);
+  if (end === c.year) return String(c.year);
+  return `${c.year}–${short ? String(end).slice(2) : end}`;
+};
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MONTH_INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
-const INK = "#14213D";
-const BLUE = "#2350A8";
-const PAPER = "#EEF1F6";
+const INK = "#121212";
+const BLUE = "#3D38F5"; // site primary
+const PAPER = "#E9E9ED"; // soft off-white, low glare on the dark page
+const PAPER_DEEP = "#DEDEE4";
+const BAND_TEXT = "#121212";
+const BLUE_SOFT = "rgba(61,56,245,.82)"; // large primary type, softened for comfort
 
 /* ------------------------------------------------------------------ */
 /* Illustrated scene for the round frame                               */
@@ -154,6 +185,18 @@ const PAPER = "#EEF1F6";
 function Scene({ chapter, id }: { chapter: Chapter; id: string }) {
   const { sky, sun, hills } = chapter.scene;
   const Icon = chapter.icon;
+  if (chapter.logo) {
+    return (
+      <div className="grid h-full w-full place-items-center bg-white">
+        <img
+          src={chapter.logo}
+          alt={`${chapter.company} logo`}
+          className="max-h-[52%] w-[70%] object-contain"
+          draggable={false}
+        />
+      </div>
+    );
+  }
   if (chapter.image) {
     return <img src={chapter.image} alt="" className="h-full w-full object-cover" draggable={false} />;
   }
@@ -208,9 +251,9 @@ function MonthStrip({ chapter }: { chapter: Chapter }) {
             key={i}
             className="grid h-[33px] w-[33px] place-items-center rounded-[7px] text-[15px] font-bold"
             style={{
-              background: isStart ? BLUE : inRange ? "#D6E0F3" : "transparent",
-              color: isStart ? "#fff" : inRange ? BLUE : "#8A94A8",
-              boxShadow: isStart || inRange ? "none" : "inset 0 0 0 1px #D3D8E2",
+              background: isStart ? BLUE : inRange ? "#D9D8F7" : "transparent",
+              color: isStart ? "#fff" : inRange ? BLUE : "#999999",
+              boxShadow: isStart || inRange ? "none" : "inset 0 0 0 1px #C8C8CF",
             }}
           >
             {m}
@@ -224,8 +267,8 @@ function MonthStrip({ chapter }: { chapter: Chapter }) {
 function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; index: number; total: number; portrait: boolean }) {
   const number = String(index + 1).padStart(2, "0");
   const art = (
-    <div className="relative mx-auto aspect-square w-full" style={{ background: BLUE, borderRadius: "50%", padding: 8 }}>
-      <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted rgba(255,255,255,.9)" }}>
+    <div className="relative mx-auto aspect-square w-full" style={{ background: "#FFFFFF", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #E4E4E9" }}>
+      <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #CFCFD6" }}>
         <div className="h-full w-full overflow-hidden" style={{ borderRadius: "50%", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
           <Scene chapter={chapter} id={`p${index}`} />
         </div>
@@ -234,17 +277,17 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
   );
 
   const caption = (
-    <div className="text-center text-white">
+    <div className="text-center" style={{ color: BAND_TEXT }}>
       <div className="text-[30px] font-black leading-tight">{chapter.company}</div>
-      {chapter.note && <div className="mt-1 text-[17px] text-white/75">{chapter.note}</div>}
-      <div className="mt-3 inline-block rounded-full bg-white/15 px-4 py-1.5 text-[17px] font-semibold">{chapter.range}</div>
+      {chapter.note && <div className="mt-1 text-[17px] text-[#666666]">{chapter.note}</div>}
+      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold text-white" style={{ background: BLUE }}>{chapter.range}</div>
     </div>
   );
 
   const details = (
     <div className="flex min-w-0 flex-col">
       <div className="flex items-end gap-3">
-        <div className="text-[46px] font-black leading-none" style={{ color: BLUE }}>{MONTHS[chapter.month]}</div>
+        <div className="text-[46px] font-black leading-none" style={{ color: BLUE_SOFT }}>{MONTHS[chapter.month]}</div>
         <span className="mb-[4px] rounded-[8px] px-2.5 py-[3px] text-[28px] font-black leading-none text-white" style={{ background: BLUE }}>
           {number}
         </span>
@@ -254,7 +297,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
         {chapter.roles.map((r) => (
           <div key={r.title} className="border-l-[4px] pl-4" style={{ borderColor: BLUE }}>
             <div className="text-[27px] font-extrabold leading-tight" style={{ color: INK }}>{r.title}</div>
-            <div className="mt-1 text-[18px] font-medium text-[#5B6478]">{r.dates}</div>
+            <div className="mt-1 text-[18px] font-medium text-[#5c5c66]">{r.dates}</div>
           </div>
         ))}
       </div>
@@ -270,7 +313,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
             {chapter.cta.label}
           </a>
         ) : (
-          <div className="text-[16px] text-[#8A94A8]">{number} of {String(total).padStart(2, "0")}</div>
+          <div className="text-[16px] text-[#999999]">{number} of {String(total).padStart(2, "0")}</div>
         )}
       </div>
     </div>
@@ -279,8 +322,8 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
   if (portrait) {
     return (
       <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[10px]" style={{ background: PAPER }}>
-        <div className="relative flex flex-col items-center gap-4 px-8 pb-7 pt-10" style={{ background: `linear-gradient(160deg, ${BLUE}, #173a80)` }}>
-          <span className="absolute left-5 top-8 text-[76px] font-black leading-none text-white/20" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{chapter.year}</span>
+        <div className="relative flex flex-col items-center gap-4 px-8 pb-7 pt-10" style={{ background: PAPER_DEEP }}>
+          <span className="absolute left-5 top-8 text-[64px] font-black leading-none text-[#3D38F5]/15" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{yearSpan(chapter)}</span>
           <div className="w-[250px]">{art}</div>
           {caption}
         </div>
@@ -294,10 +337,10 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
       {/* Vertical year, like the printed desk calendar */}
       <div className="flex w-[132px] shrink-0 items-center justify-center">
         <span
-          className="select-none text-[124px] font-black leading-none tracking-tight"
-          style={{ color: BLUE, writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+          className="select-none text-[84px] font-black leading-none tracking-tight"
+          style={{ color: BLUE_SOFT, writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
-          {chapter.year}
+          {yearSpan(chapter)}
         </span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center py-12 pr-8">{details}</div>
@@ -305,7 +348,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
       <div
         className="relative flex w-[340px] shrink-0 flex-col items-center justify-center gap-5 px-8"
         style={{
-          background: `linear-gradient(160deg, ${BLUE}, #173a80)`,
+          background: PAPER_DEEP,
           clipPath: "polygon(16% 0, 100% 0, 100% 100%, 0 100%)",
           paddingLeft: 64,
         }}
@@ -346,7 +389,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         className="absolute inset-x-0 bottom-0 rounded-[12px]"
         style={{
           height: size.h,
-          background: "linear-gradient(180deg,#cfd4dd,#aab1be)",
+          background: "linear-gradient(180deg,#c4c4cb,#a2a2aa)",
           transformOrigin: "50% 100%",
           transform: `translateZ(-${Math.round(size.h * 2 * Math.sin((14 * Math.PI) / 180))}px) rotateX(-14deg)`,
         }}
@@ -358,7 +401,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         style={{
           bottom: -2,
           height: Math.round(size.h * 0.4),
-          background: "linear-gradient(180deg,#e4e7ed,#c7ccd6)",
+          background: "linear-gradient(180deg,#d6d6dc,#b9b9c0)",
           transformOrigin: "50% 100%",
           transform: "rotateX(90deg)",
           boxShadow: "0 0 80px 20px rgba(0,0,0,.55)",
@@ -372,10 +415,10 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         <div
           aria-hidden
           className="absolute inset-0 rounded-[12px]"
-          style={{ background: "#d9dde5", transform: "translateZ(-3px)", boxShadow: "0 40px 70px -20px rgba(0,0,0,.8)" }}
+          style={{ background: "#cfcfd5", transform: "translateZ(-3px)", boxShadow: "0 40px 70px -20px rgba(0,0,0,.8)" }}
         />
         {/* Page edges for thickness */}
-        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] rounded-b-[10px] bg-[#c3c8d2]" style={{ transform: "translateZ(-1px)" }} />
+        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] rounded-b-[10px] bg-[#bdbdc4]" style={{ transform: "translateZ(-1px)" }} />
 
         {chapters.map((chapter, i) => {
           const flipped = i < active;
@@ -400,7 +443,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
               <div
                 aria-hidden
                 className="absolute inset-0 rounded-[10px]"
-                style={{ background: "#e2e6ec", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
+                style={{ background: "#d8d8de", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
               />
             </motion.div>
           );
@@ -411,8 +454,8 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
           {Array.from({ length: ringCount }).map((_, i) => (
             <span
               key={i}
-              className="block h-[44px] w-[16px] rounded-full border-[4px] border-[#b8bec9]"
-              style={{ borderLeftColor: "#e6e9ee", borderBottomColor: "#8d94a1", boxShadow: "1px 2px 2px rgba(0,0,0,.35)" }}
+              className="block h-[44px] w-[16px] rounded-full border-[4px] border-[#a9a9b1]"
+              style={{ borderLeftColor: "#d4d4da", borderBottomColor: "#85858d", boxShadow: "1px 2px 2px rgba(0,0,0,.35)" }}
             />
           ))}
         </div>
@@ -479,7 +522,7 @@ export function ExperienceTimeline() {
         ref={sectionRef}
         id="experience"
         aria-label="Experience"
-        className="relative border-t border-white/10 bg-[#000104]"
+        className="relative border-t border-white/10 bg-[#121212]"
         style={{ height: `calc(100vh + ${(chapters.length - 1) * STEP_VH}vh)` }}
       >
         <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
@@ -487,12 +530,12 @@ export function ExperienceTimeline() {
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-[55%] h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, rgba(35,80,168,.45), transparent)" }}
+            style={{ background: "radial-gradient(closest-side, rgba(61,56,245,.35), transparent)" }}
           />
 
           <header className="relative z-10 shrink-0 px-4 pt-10 text-center sm:pt-14">
             <h2 className="text-3xl font-black tracking-tight text-[#fdfdfd] sm:text-5xl">My Experience Journey</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-[#aeb6c8] sm:text-base">
+            <p className="mx-auto mt-2 max-w-xl text-sm text-[#b8b8b8] sm:text-base">
               {years}+ years of design, one page at a time. Keep scrolling to turn the pages.
             </p>
           </header>
@@ -521,18 +564,18 @@ export function ExperienceTimeline() {
                       onClick={() => goTo(i)}
                       aria-current={isActive ? "step" : undefined}
                       aria-label={`${c.company}, ${c.range}`}
-                      className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#8fb0ff]"
+                      className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#9a96ff]"
                     >
                       <span
                         className="h-[3px] w-full rounded-full transition-colors duration-300"
-                        style={{ background: isActive ? "#8fb0ff" : isPast ? "rgba(143,176,255,.45)" : "rgba(255,255,255,.14)" }}
+                        style={{ background: isActive ? "#9a96ff" : isPast ? "rgba(143,176,255,.45)" : "rgba(255,255,255,.14)" }}
                       />
                       <span
                         className={`text-[10px] font-bold transition-colors duration-150 sm:text-xs ${
                           isActive ? "text-[#fdfdfd]" : "text-[#fdfdfd]/40 group-hover:text-[#fdfdfd]/70"
                         }`}
                       >
-                        {i === chapters.length - 1 ? "Next" : c.year}
+                        {i === chapters.length - 1 ? "Next" : yearSpan(c, true)}
                       </span>
                       <span className="hidden max-w-full truncate text-[10px] text-[#fdfdfd]/40 sm:block">
                         {i === chapters.length - 1 ? "Your team" : c.company.split(" ")[0]}

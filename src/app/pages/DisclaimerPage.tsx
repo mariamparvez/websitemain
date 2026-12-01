@@ -138,8 +138,8 @@ We will respond to your inquiry as soon as possible during business hours.`
       <div className="relative bg-[#121212] min-h-screen text-[#fdfdfd] overflow-x-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+          <div className="absolute top-20 left-10 w-96 h-96 bg-[#3d38f5]/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#3d38f5]/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 py-24">
@@ -149,7 +149,7 @@ We will respond to your inquiry as soon as possible during business hours.`
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
-            <Link to="/" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+            <Link to="/" className="inline-flex items-center gap-2 text-[#9a96ff] hover:text-[#9a96ff] transition-colors">
               <ArrowLeft className="w-5 h-5" />
               Back to Home
             </Link>
@@ -162,10 +162,10 @@ We will respond to your inquiry as soon as possible during business hours.`
             transition={{ delay: 0.1 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 mb-6">
-              <AlertTriangle className="w-10 h-10 text-amber-400" />
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#3d38f5]/20 to-orange-500/20 border border-[#3d38f5]/30 mb-6">
+              <AlertTriangle className="w-10 h-10 text-[#9a96ff]" />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-amber-400 via-orange-300 to-amber-500 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#9a96ff] via-orange-300 to-[#3d38f5] bg-clip-text text-transparent">
               Disclaimer
             </h1>
             <p className="text-[#999999] text-lg max-w-3xl mx-auto">
@@ -181,9 +181,9 @@ We will respond to your inquiry as soon as possible during business hours.`
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-12 p-6 md:p-8 bg-gradient-to-br from-amber-900/20 to-orange-900/20 backdrop-blur-sm border border-amber-500/20 rounded-2xl"
+            className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/20 to-orange-900/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
           >
-            <h2 className="text-2xl font-bold mb-4 text-amber-300">Important Notice</h2>
+            <h2 className="text-2xl font-bold mb-4 text-[#9a96ff]">Important Notice</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               This disclaimer governs your use of mariamparvez.in. By using this website, you accept this disclaimer in full. 
               If you disagree with any part of this disclaimer, you must not use this website.
@@ -203,14 +203,14 @@ We will respond to your inquiry as soon as possible during business hours.`
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * (index + 3) }}
-                className="p-6 md:p-8 bg-gradient-to-br from-blue-900/10 to-cyan-900/10 backdrop-blur-sm border border-blue-500/10 rounded-2xl hover:border-blue-500/30 transition-all duration-300"
+                className="p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/10 to-[#2d28d5]/10 backdrop-blur-sm border border-[#3d38f5]/10 rounded-2xl hover:border-[#3d38f5]/30 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 flex items-center justify-center">
-                    <section.icon className="w-6 h-6 text-blue-400" />
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 border border-[#3d38f5]/30 flex items-center justify-center">
+                    <section.icon className="w-6 h-6 text-[#9a96ff]" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl md:text-2xl font-bold mb-4 text-blue-300">{section.title}</h3>
+                    <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#9a96ff]">{section.title}</h3>
                     <p className="text-gray-300 leading-relaxed whitespace-pre-line">
                       {section.content}
                     </p>
@@ -225,7 +225,7 @@ We will respond to your inquiry as soon as possible during business hours.`
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="mt-16 p-8 md:p-12 bg-gradient-to-br from-blue-900/30 to-cyan-900/30 backdrop-blur-sm border border-blue-500/30 rounded-3xl text-center"
+            className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#2d28d5]/30 to-[#2d28d5]/30 backdrop-blur-sm border border-[#3d38f5]/30 rounded-3xl text-center"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Questions or Concerns?</h2>
             <p className="text-[#999999] mb-8 max-w-2xl mx-auto">
@@ -234,7 +234,7 @@ We will respond to your inquiry as soon as possible during business hours.`
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full font-medium hover:shadow-2xl hover:shadow-blue-500/30 transition-all"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] rounded-full font-medium hover:shadow-2xl hover:shadow-[#3d38f5]/30 transition-all"
               >
                 <Mail className="w-5 h-5" />
                 Contact Us

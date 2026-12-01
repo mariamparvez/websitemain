@@ -147,3 +147,5 @@
 
 # Small certificate previews are stored directly in git (not LFS)
 src/imports/cert-previews/*.webp !filter !diff !merge binary
+
+src/imports/company-logos/*.webp !filter !diff !merge binary
