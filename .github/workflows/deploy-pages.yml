@@ -35,6 +35,8 @@ jobs:
         run: pnpm install --no-frozen-lockfile
       - name: Build website
         run: pnpm build
+      - name: Give every page its own HTML (no 404s for search engines)
+        run: node scripts/prerender-routes.mjs
       - name: Include custom domain
         run: cp CNAME dist/CNAME
       - name: Upload Pages artifact

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { BUTTON, BUTTON_ICON } from "./button";
 import { ArrowRight } from "lucide-react";
-import blogHeroImg from "../../imports/1-3.jpg";
+import blogHeroImg from "../../imports/blog-colour.webp";
 
 import blog2Img from "figma:asset/8295654486b1ab4e4e84e9b32063d37890ee3303.png";
 import blog3Img from "figma:asset/5310a1d936833a9c8391005bd7219b7b7b79a6d7.png";
@@ -62,8 +62,8 @@ export function Blogs() {
               {featured ? (
                 <>
                   {/* Phone: image on top. Tablet/desktop: image pinned left on white, text over the white area */}
-                  <div className="h-36 shrink-0 overflow-hidden md:absolute md:inset-y-0 md:-left-24 md:aspect-[1080/607] md:h-full md:w-auto lg:left-0">
-                    <img src={post.image} alt={post.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="h-36 shrink-0 overflow-hidden md:absolute md:inset-0 md:h-full md:w-full">
+                    <img src={post.image} alt={post.alt} loading="lazy" className="h-full w-full object-cover object-left transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div className="relative flex flex-1 flex-col justify-center p-4 md:ml-auto md:w-[46%] md:flex-none md:py-8 md:pl-0 md:pr-8 lg:pr-10">
                     <h3 className="mb-2 text-lg font-bold leading-snug text-[#fdfdfd] md:text-2xl md:text-[#121212] lg:text-3xl">{post.title}</h3>

@@ -6,6 +6,7 @@ import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { DisclaimerPage } from "./pages/DisclaimerPage";
 import { CopyrightPage } from "./pages/CopyrightPage";
 import { CSRPage } from "./pages/CSRPage";
+import { PhotosPage } from "./pages/PhotosPage";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
   {
     path: "/copyright",
     Component: CopyrightPage,
+  },
+  {
+    path: "/photos",
+    Component: PhotosPage,
   },
   {
     path: "/csr",
