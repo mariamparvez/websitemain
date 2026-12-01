@@ -21,14 +21,14 @@ export function Hero() {
         <div className="absolute inset-0 bg-[#121212]/50" />
         <ParticlesBackground />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.h1 aria-label="I design and build complex apps that feel easy to use." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
-            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="I design and build complex apps" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="that feel easy to use." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#fdfdfd" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-          </motion.h1>
-          <motion.p className="mx-auto mt-6 max-w-xl !text-base leading-snug text-[#b8b8b8] sm:mt-8 sm:!text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-            I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>. For 8+ years I&apos;ve designed and developed a wide range of difficult products, and made every one of them simple for the people who use it.
+          <motion.p className="!text-lg sm:!text-2xl text-[#b8b8b8]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
+            Hi, there! I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, and I..
           </motion.p>
-          <motion.div className="mt-7 flex flex-nowrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
+          <motion.h1 aria-label="Hi, I'm Mariam, and I design and build complex apps that feel easy to use." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="mt-2 flex flex-col items-center sm:mt-4">
+            <div className="h-[2.6rem] w-full sm:h-[clamp(3.5rem,7vw,6.25rem)]"><TechText text="design and build complex apps" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+            <div className="-mt-1 h-[3.6rem] w-full sm:-mt-3 sm:h-[clamp(5.5rem,11.5vw,10.5rem)]"><TechText text="that feel easy to use." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#fdfdfd" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+          </motion.h1>
+          <motion.div className="mt-8 flex flex-nowrap items-center justify-center gap-2.5 sm:mt-10 sm:gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
             <a href="#contact" className="whitespace-nowrap rounded-full bg-[#3d38f5] px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96] sm:text-base">Discuss a project</a>
             <a href="#recent-projects" className="whitespace-nowrap rounded-full border border-[#fdfdfd]/30 px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#fdfdfd]/10 active:scale-[0.96] sm:text-base">See projects</a>
           </motion.div>
