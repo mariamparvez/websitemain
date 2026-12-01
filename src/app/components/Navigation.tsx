@@ -43,7 +43,6 @@ export function Navigation() {
     { label: "Home", href: "#home" },
     { label: "Services", href: "#services" },
     { label: "Case Studies", href: "#case-studies" },
-    { label: "Art", href: "/art", isRoute: true },
     { label: "Designs", href: "#designs" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "Blogs", href: "#blogs" },
