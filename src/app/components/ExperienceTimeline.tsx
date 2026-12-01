@@ -188,14 +188,14 @@ function Scene({ chapter }: { chapter: Chapter }) {
   if (chapter.logo) {
     return chapter.logoFill ? (
       <div className="grid h-full w-full place-items-center" style={{ background: chapter.logoFill }}>
-        <img src={chapter.logo} alt={`${chapter.company} logo`} className="w-[84%] object-contain grayscale" draggable={false} />
+        <img src={chapter.logo} alt={`${chapter.company} logo`} className="w-[84%] object-contain" draggable={false} />
       </div>
     ) : (
       <div className="grid h-full w-full place-items-center bg-white">
         <img
           src={chapter.logo}
           alt={`${chapter.company} logo`}
-          className="max-h-[52%] w-[70%] object-contain grayscale"
+          className="max-h-[52%] w-[70%] object-contain"
           draggable={false}
         />
       </div>
