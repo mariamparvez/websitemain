@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Dribbble, Heart, Instagram, Linkedin } from "lucide-react";
+import { Dribbble, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router";
 
 const socials = [
@@ -27,7 +27,7 @@ export function Footer() {
           <h3 className="mb-2 text-2xl font-bold text-[#3d38f5] md:text-3xl">Mariam Parvez</h3>
           <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">UI/UX Design Lead for SaaS, CPaaS, Fintech, Healthcare & E-commerce products</p>
           <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#b8b8b8]">
-            <span>© {currentYear} Mariam Parvez</span><Heart className="h-3 w-3 fill-[#3d38f5] text-[#3d38f5]" aria-label="Made with care" />
+            <span>© {currentYear} Mariam Parvez</span>
           </div>
 
           <nav aria-label="Social links" className="mt-5 flex justify-center gap-2">
