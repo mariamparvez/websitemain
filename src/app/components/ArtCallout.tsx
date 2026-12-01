@@ -35,7 +35,7 @@ export function ArtCallout() {
       />
 
       {/* Dark Blue Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#050914]/78 via-[#0c1735]/74 to-[#14224a]/76" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#121212]/78 via-[#121212]/74 to-[#121212]/76" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start">

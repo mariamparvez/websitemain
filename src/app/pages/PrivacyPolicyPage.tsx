@@ -184,10 +184,10 @@ We will make every effort to respond to your inquiry within 48 hours during busi
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#9a96ff] via-[#9a96ff] to-[#3d38f5] bg-clip-text text-transparent">
               Privacy Policy
             </h1>
-            <p className="text-[#999999] text-lg max-w-3xl mx-auto">
+            <p className="text-[#8f8f8f] text-lg max-w-3xl mx-auto">
               Your privacy is important to us. This policy explains how we collect, use, and protect your information.
             </p>
-            <p className="text-[#a3a3a3] text-sm mt-4">
+            <p className="text-[#b8b8b8] text-sm mt-4">
               Last Updated: April 6, 2026
             </p>
           </motion.div>
@@ -200,12 +200,12 @@ We will make every effort to respond to your inquiry within 48 hours during busi
             className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/20 to-[#2d28d5]/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
           >
             <h2 className="text-2xl font-bold mb-4 text-[#9a96ff]">Our Commitment to Your Privacy</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
+            <p className="text-[#d6d6d6] leading-relaxed mb-4">
               Mariam Parvez ("we", "our", or "us") operates mariamparvez.in (the "Website"). This Privacy Policy informs you 
               of our policies regarding the collection, use, and disclosure of personal information when you use our Website 
               and the choices you have associated with that data.
             </p>
-            <p className="text-gray-300 leading-relaxed">
+            <p className="text-[#d6d6d6] leading-relaxed">
               We use your data to provide and improve our services. By using the Website, you agree to the collection and 
               use of information in accordance with this policy. Unless otherwise defined in this Privacy Policy, terms used 
               have the same meanings as in our Terms and Conditions.
@@ -228,7 +228,7 @@ We will make every effort to respond to your inquiry within 48 hours during busi
                   </div>
                   <div className="flex-1">
                     <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#9a96ff]">{section.title}</h3>
-                    <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+                    <p className="text-[#d6d6d6] leading-relaxed whitespace-pre-line">
                       {section.content}
                     </p>
                   </div>
@@ -245,7 +245,7 @@ We will make every effort to respond to your inquiry within 48 hours during busi
             className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#2d28d5]/30 to-[#2d28d5]/30 backdrop-blur-sm border border-[#3d38f5]/30 rounded-3xl text-center"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Questions About Your Privacy?</h2>
-            <p className="text-[#999999] mb-8 max-w-2xl mx-auto">
+            <p className="text-[#8f8f8f] mb-8 max-w-2xl mx-auto">
               If you have any questions or concerns about this Privacy Policy or how we handle your data, please contact us.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

@@ -13,10 +13,10 @@
   --secondary: #232323;
   --secondary-foreground: #fdfdfd;
   --muted: #232323;
-  --muted-foreground: #a3a3a3;
+  --muted-foreground: #b8b8b8;
   --accent: #3d38f5;
   --accent-foreground: #fdfdfd;
-  --destructive: #ef4444;
+  --destructive: #3d38f5;
   --destructive-foreground: #fdfdfd;
   --border: rgba(253,253,253,0.15);
   --input: #1b1b1b;
@@ -24,9 +24,9 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --chart-1: #3d38f5;
-  --chart-2: #6b63f7;
+  --chart-2: #3d38f5;
   --chart-3: #9a96ff;
-  --chart-4: #c9c7ff;
+  --chart-4: #9a96ff;
   --chart-5: #2d28d5;
   --radius: 0.625rem;
   --sidebar: #1b1b1b;
@@ -41,21 +41,21 @@
 
 .dark {
   --background: #121212;
-  --foreground: #ffffff;
+  --foreground: #fdfdfd;
   --card: #1b1b1b;
-  --card-foreground: #ffffff;
+  --card-foreground: #fdfdfd;
   --popover: #1b1b1b;
-  --popover-foreground: #ffffff;
+  --popover-foreground: #fdfdfd;
   --primary: #3d38f5;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #fdfdfd;
   --secondary: #2d28d5;
-  --secondary-foreground: #ffffff;
+  --secondary-foreground: #fdfdfd;
   --muted: #232323;
-  --muted-foreground: #a3a3a3;
+  --muted-foreground: #b8b8b8;
   --accent: #9a96ff;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
+  --accent-foreground: #fdfdfd;
+  --destructive: #3d38f5;
+  --destructive-foreground: #fdfdfd;
   --border: rgba(61, 56, 245, 0.2);
   --input: transparent;
   --ring: #3d38f5;
@@ -64,14 +64,14 @@
   --chart-1: #3d38f5;
   --chart-2: #9a96ff;
   --chart-3: #9a96ff;
-  --chart-4: #6b63f7;
-  --chart-5: #6b63f7;
+  --chart-4: #3d38f5;
+  --chart-5: #3d38f5;
   --sidebar: #1b1b1b;
-  --sidebar-foreground: #ffffff;
+  --sidebar-foreground: #fdfdfd;
   --sidebar-primary: #3d38f5;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary-foreground: #fdfdfd;
   --sidebar-accent: #232323;
-  --sidebar-accent-foreground: #ffffff;
+  --sidebar-accent-foreground: #fdfdfd;
   --sidebar-border: rgba(61, 56, 245, 0.2);
   --sidebar-ring: #3d38f5;
 }

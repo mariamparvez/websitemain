@@ -65,7 +65,7 @@ export function Designs() {
         >
           <h2 className="mb-2 text-3xl font-black text-[#fdfdfd] md:text-5xl">
             Creative{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] via-[#9a96ff] to-[#6b63f7] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3d38f5] via-[#9a96ff] to-[#3d38f5] bg-clip-text text-transparent">
               Graphic Designs
             </span>
           </h2>

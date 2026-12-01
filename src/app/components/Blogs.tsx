@@ -86,7 +86,7 @@ export function Blogs() {
                 <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#9a96ff] transition-colors">
                   The Ice Cream Project
                 </h3>
-                <p className="text-[#a3a3a3] text-sm mb-2">Sep 26</p>
+                <p className="text-[#b8b8b8] text-sm mb-2">Sep 26</p>
                 <p className="text-[#b8b8b8] mb-4 flex-1">
                   This blog is a gist of my behance Case Study on ice cream brand makeover.
                 </p>
@@ -127,7 +127,7 @@ export function Blogs() {
                 <h3 className="text-xl md:text-2xl font-bold mb-2 text-[#fdfdfd] group-hover:text-[#9a96ff] transition-colors">
                   Simplicity is the Soul of Efficiency
                 </h3>
-                <p className="text-[#a3a3a3] text-sm mb-2">Oct 15</p>
+                <p className="text-[#b8b8b8] text-sm mb-2">Oct 15</p>
                 <p className="text-[#b8b8b8] mb-4 flex-1">
                   Exploring the power of minimalism in user experience design.
                 </p>

@@ -200,7 +200,7 @@ export function Certifications() {
                         }}
                         whileDrag={{ scale: 1.02, cursor: "grabbing" }}
                         style={{ zIndex: VISIBLE_DEPTH - depth, touchAction: "pan-y" }}
-                        className={`group absolute inset-0 overflow-hidden rounded-xl border border-[#fdfdfd]/20 bg-[#f6f7f9] shadow-[0_30px_60px_-25px_rgba(0,0,0,.85),0_0_0_1px_rgba(0,0,0,.2)] ${
+                        className={`group absolute inset-0 overflow-hidden rounded-xl border border-[#fdfdfd]/20 bg-[#f5f5f5] shadow-[0_30px_60px_-25px_rgba(0,0,0,.85),0_0_0_1px_rgba(0,0,0,.2)] ${
                           isTop ? "cursor-grab" : "pointer-events-none"
                         }`}
                       >

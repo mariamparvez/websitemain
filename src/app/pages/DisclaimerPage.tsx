@@ -162,16 +162,16 @@ We will respond to your inquiry as soon as possible during business hours.`
             transition={{ delay: 0.1 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#3d38f5]/20 to-orange-500/20 border border-[#3d38f5]/30 mb-6">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/10 border border-[#3d38f5]/30 mb-6">
               <AlertTriangle className="w-10 h-10 text-[#9a96ff]" />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#9a96ff] via-orange-300 to-[#3d38f5] bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#9a96ff] via-[#fdfdfd] to-[#3d38f5] bg-clip-text text-transparent">
               Disclaimer
             </h1>
-            <p className="text-[#999999] text-lg max-w-3xl mx-auto">
+            <p className="text-[#8f8f8f] text-lg max-w-3xl mx-auto">
               Important information about the use of this website and our services
             </p>
-            <p className="text-[#a3a3a3] text-sm mt-4">
+            <p className="text-[#b8b8b8] text-sm mt-4">
               Last Updated: April 6, 2026
             </p>
           </motion.div>
@@ -181,14 +181,14 @@ We will respond to your inquiry as soon as possible during business hours.`
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/20 to-orange-900/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
+            className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/20 to-[#121212]/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
           >
             <h2 className="text-2xl font-bold mb-4 text-[#9a96ff]">Important Notice</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
+            <p className="text-[#d6d6d6] leading-relaxed mb-4">
               This disclaimer governs your use of mariamparvez.in. By using this website, you accept this disclaimer in full. 
               If you disagree with any part of this disclaimer, you must not use this website.
             </p>
-            <p className="text-gray-300 leading-relaxed">
+            <p className="text-[#d6d6d6] leading-relaxed">
               Please read this disclaimer carefully before using our website or services. This disclaimer, together with our 
               Terms and Conditions and Privacy Policy, constitutes the entire agreement between you and Mariam Parvez regarding 
               the use of this website.
@@ -211,7 +211,7 @@ We will respond to your inquiry as soon as possible during business hours.`
                   </div>
                   <div className="flex-1">
                     <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#9a96ff]">{section.title}</h3>
-                    <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+                    <p className="text-[#d6d6d6] leading-relaxed whitespace-pre-line">
                       {section.content}
                     </p>
                   </div>
@@ -228,7 +228,7 @@ We will respond to your inquiry as soon as possible during business hours.`
             className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#2d28d5]/30 to-[#2d28d5]/30 backdrop-blur-sm border border-[#3d38f5]/30 rounded-3xl text-center"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Questions or Concerns?</h2>
-            <p className="text-[#999999] mb-8 max-w-2xl mx-auto">
+            <p className="text-[#8f8f8f] mb-8 max-w-2xl mx-auto">
               If you have any questions about this disclaimer or need clarification, please feel free to contact us.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

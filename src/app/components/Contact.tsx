@@ -16,7 +16,7 @@ export function Contact() {
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-center text-[#fdfdfd]">
             Let's{" "}
-            <span className="bg-gradient-to-r from-[#3d38f5] to-[#6b63f7] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
               Connect
             </span>
           </h2>
@@ -49,7 +49,7 @@ export function Contact() {
                     <p className="text-[#b8b8b8] mb-1">Email</p>
                     <a
                       href="mailto:designwithmariam@gmail.com"
-                      className="text-[14px] text-[#9a96ff] hover:text-[#6b63f7] transition-colors break-all"
+                      className="text-[14px] text-[#9a96ff] hover:text-[#3d38f5] transition-colors break-all"
                     >
                       designwithmariam@gmail.com
                     </a>

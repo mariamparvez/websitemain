@@ -235,10 +235,10 @@ Contact us at: designwithmariam@gmail.com`
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#9a96ff] via-[#9a96ff] to-[#3d38f5] bg-clip-text text-transparent">
               Corporate Social Responsibility
             </h1>
-            <p className="text-[#999999] text-lg max-w-3xl mx-auto">
+            <p className="text-[#8f8f8f] text-lg max-w-3xl mx-auto">
               Our commitment to making a positive impact through design, education, and community support
             </p>
-            <p className="text-[#a3a3a3] text-sm mt-4">
+            <p className="text-[#b8b8b8] text-sm mt-4">
               Last Updated: April 6, 2026
             </p>
           </motion.div>
@@ -251,12 +251,12 @@ Contact us at: designwithmariam@gmail.com`
             className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#2d28d5]/20 to-[#2d28d5]/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
           >
             <h2 className="text-2xl font-bold mb-4 text-[#9a96ff]">Giving Back Through Design</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
+            <p className="text-[#d6d6d6] leading-relaxed mb-4">
               At Mariam Parvez Design Services, we believe that with success comes the responsibility to give back. Our 
               Corporate Social Responsibility (CSR) policy outlines our commitment to using our skills, resources, and 
               platform to create positive change in our communities and the design industry.
             </p>
-            <p className="text-gray-300 leading-relaxed">
+            <p className="text-[#d6d6d6] leading-relaxed">
               Through education, mentorship, community support, and ethical practices, we strive to empower aspiring 
               designers, support meaningful causes, and contribute to a more creative, inclusive, and sustainable future. 
               This is not just policy—it's our purpose.
@@ -279,7 +279,7 @@ Contact us at: designwithmariam@gmail.com`
                   </div>
                   <div className="flex-1">
                     <h3 className="text-xl md:text-2xl font-bold mb-4 text-[#9a96ff]">{section.title}</h3>
-                    <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+                    <p className="text-[#d6d6d6] leading-relaxed whitespace-pre-line">
                       {section.content}
                     </p>
                   </div>
@@ -296,7 +296,7 @@ Contact us at: designwithmariam@gmail.com`
             className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#2d28d5]/30 to-[#2d28d5]/30 backdrop-blur-sm border border-[#3d38f5]/30 rounded-3xl text-center"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Partner With Us for Social Impact</h2>
-            <p className="text-[#999999] mb-8 max-w-2xl mx-auto">
+            <p className="text-[#8f8f8f] mb-8 max-w-2xl mx-auto">
               Are you a non-profit, educational institution, or community organization? Let's collaborate to create meaningful impact through design.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

@@ -46,12 +46,12 @@ export function VantaWaves() {
           scale: 1,
           scaleMobile: 1,
           mouseEase: 0.08,
-          color: 0x050d22,
+          color: 0x181818,
           shininess: 4,
           waveHeight: 10,
           waveSpeed: 0.42,
           zoom: 0.92,
-          backgroundColor: 0x000104,
+          backgroundColor: 0x121212,
         });
       } catch {
         // A browser that blocks WebGL still receives the near-black navy section base.

@@ -30,14 +30,14 @@ export function Navigation() {
   }, [location.pathname]);
 
   const navColors: Record<string, string> = {
-    home: "rgba(1, 3, 10, .60)",
-    experience: "rgba(0, 1, 4, .76)",
-    testimonials: "rgba(4, 13, 38, .72)",
-    designs: "rgba(10, 10, 13, .70)",
-    blogs: "rgba(14, 14, 17, .72)",
-    contact: "rgba(15, 15, 18, .75)",
+    home: "rgba(18, 18, 18, .60)",
+    experience: "rgba(18, 18, 18, .76)",
+    testimonials: "rgba(18, 18, 18, .72)",
+    designs: "rgba(18, 18, 18, .70)",
+    blogs: "rgba(18, 18, 18, .72)",
+    contact: "rgba(18, 18, 18, .75)",
   };
-  const navBackground = navColors[activeSection] ?? "rgba(10, 11, 16, .70)";
+  const navBackground = navColors[activeSection] ?? "rgba(18, 18, 18, .70)";
 
   const navItems = [
     { label: "Home", href: "#home" },
@@ -78,7 +78,7 @@ export function Navigation() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,.16)] transition-colors duration-500"
-      style={{ backgroundColor: scrolled ? navBackground : "rgba(1, 3, 10, .48)" }}
+      style={{ backgroundColor: scrolled ? navBackground : "rgba(18, 18, 18, .48)" }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 lg:h-20">
@@ -102,7 +102,7 @@ export function Navigation() {
                     className="text-[#b8b8b8] hover:text-[#fdfdfd] transition-colors relative group"
                   >
                     {item.label}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3d38f5] to-[#6b63f7] group-hover:w-full transition-all duration-300" />
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] group-hover:w-full transition-all duration-300" />
                   </Link>
                 </motion.div>
               ) : (
@@ -115,7 +115,7 @@ export function Navigation() {
                   whileTap={{ scale: 0.95 }}
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3d38f5] to-[#6b63f7] group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] group-hover:w-full transition-all duration-300" />
                 </motion.a>
               )
             ))}

@@ -45,7 +45,7 @@ export function Hero() {
     <>
       <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-16 sm:py-28">
         <VantaWaves />
-        <div className="absolute inset-0 bg-[#010104]/48" />
+        <div className="absolute inset-0 bg-[#121212]/48" />
         <ParticlesBackground />
         <div className="relative z-10 w-full max-w-6xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
@@ -54,7 +54,7 @@ export function Hero() {
             </motion.p>
             <motion.div className="mt-3 w-full max-w-7xl sm:mt-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} role="heading" aria-level={1} aria-label="AI made products smarter. I make them effortless.">
               <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="AI made products smarter." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="I make them effortless." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#c4c1ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="I make them effortless." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
             </motion.div>
             <Untangle />
             <motion.p className="mt-4 max-w-2xl !text-[15px] leading-relaxed text-[#b8b8b8] sm:mt-6 sm:!text-lg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
@@ -76,7 +76,7 @@ export function Hero() {
             {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative rounded-xl p-px bg-gradient-to-br from-[#9a96ff]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
               <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} — ${p.domain}`} className="relative isolate block h-full min-h-[230px] overflow-hidden rounded-[calc(0.75rem-1px)] bg-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a96ff] md:min-h-[270px]">
                 {/* Project image at 20% so the type stays readable */}
-                <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20 grayscale-[35%] transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-30" />
+                <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20 grayscale transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-30" />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-[#3d38f5]/25" />
                 <span aria-hidden="true" className="absolute -bottom-6 -right-2 -z-10 text-[8rem] md:text-[10rem] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(253,253,253,0.12)]">{p.index}</span>
                 <div className="relative flex h-full min-h-[230px] flex-col gap-3 p-5 md:min-h-[270px] md:gap-4 md:p-6">

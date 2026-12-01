@@ -17,8 +17,8 @@ export function VantaTrunk() {
       minWidth: 200,
       scale: 1,
       scaleMobile: 0.8,
-      color: 0x1e3d9d,
-      backgroundColor: 0x061333,
+      color: 0x3d38f5,
+      backgroundColor: 0x121212,
       spacing: 5,
       chaos: 1.7,
     });

@@ -62,7 +62,7 @@ export function SEO({
       
       {/* Additional SEO */}
       <meta name="format-detection" content="telephone=no" />
-      <meta name="theme-color" content={isArtPage ? "#6b21a8" : "#0a0e27"} />
+      <meta name="theme-color" content={isArtPage ? "#3d38f5" : "#121212"} />
       
       {/* Structured Data - Person Schema */}
       <script type="application/ld+json">

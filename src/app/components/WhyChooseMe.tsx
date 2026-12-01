@@ -54,7 +54,7 @@ export function WhyChooseMe() {
                 href="https://muxion.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#9a96ff] font-semibold hover:text-[#6b63f7] underline decoration-[#3d38f5]/50 hover:decoration-[#6b63f7] transition-colors"
+                className="text-[#9a96ff] font-semibold hover:text-[#3d38f5] underline decoration-[#3d38f5]/50 hover:decoration-[#3d38f5] transition-colors"
               >
                 Muxion Academy
               </a>.
@@ -64,7 +64,7 @@ export function WhyChooseMe() {
             <div className="grid grid-cols-3 gap-6 max-w-2xl">
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#6b63f7]/5 border border-[#3d38f5]/10"
+                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
                 <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Award className="w-6 h-6 text-[#fdfdfd]" />
@@ -75,7 +75,7 @@ export function WhyChooseMe() {
 
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#6b63f7]/5 border border-[#3d38f5]/10"
+                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
                 <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Code className="w-6 h-6 text-[#fdfdfd]" />
@@ -86,7 +86,7 @@ export function WhyChooseMe() {
 
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#6b63f7]/5 border border-[#3d38f5]/10"
+                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
                 <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Users className="w-6 h-6 text-[#fdfdfd]" />

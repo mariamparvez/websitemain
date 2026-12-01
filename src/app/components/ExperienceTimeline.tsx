@@ -121,7 +121,7 @@ const chapters: Chapter[] = [
     company: "Catalyst Media FZE",
     highlight: "Designed and built the company website for this Sharjah, UAE agency, for international clients.",
     logo: catalystLogo,
-    logoFill: "#5271FD",
+    logoFill: "#3d38f5",
     range: "Jan 2025 – Mar 2025",
     year: 2025,
     month: 0,
@@ -175,8 +175,8 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 
 const INK = "#121212";
 const BLUE = "#3D38F5"; // site primary
-const PAPER = "#E9E9ED"; // soft off-white, low glare on the dark page
-const PAPER_DEEP = "#DEDEE4";
+const PAPER = "#e9e9e9"; // soft off-white, low glare on the dark page
+const PAPER_DEEP = "#dfdfdf";
 const BAND_TEXT = "#121212";
 const BLUE_SOFT = "rgba(61,56,245,.82)"; // large primary type, softened for comfort
 
@@ -188,14 +188,14 @@ function Scene({ chapter }: { chapter: Chapter }) {
   if (chapter.logo) {
     return chapter.logoFill ? (
       <div className="grid h-full w-full place-items-center" style={{ background: chapter.logoFill }}>
-        <img src={chapter.logo} alt={`${chapter.company} logo`} className="w-[84%] object-contain" draggable={false} />
+        <img src={chapter.logo} alt={`${chapter.company} logo`} className="w-[84%] object-contain grayscale" draggable={false} />
       </div>
     ) : (
       <div className="grid h-full w-full place-items-center bg-white">
         <img
           src={chapter.logo}
           alt={`${chapter.company} logo`}
-          className="max-h-[52%] w-[70%] object-contain"
+          className="max-h-[52%] w-[70%] object-contain grayscale"
           draggable={false}
         />
       </div>
@@ -213,8 +213,8 @@ function Scene({ chapter }: { chapter: Chapter }) {
 
 function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; index: number; total: number; portrait: boolean }) {
   const art = (
-    <div className="relative mx-auto aspect-square w-full" style={{ background: "#FFFFFF", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #E4E4E9" }}>
-      <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #CFCFD6" }}>
+    <div className="relative mx-auto aspect-square w-full" style={{ background: "#fdfdfd", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #e5e5e5" }}>
+      <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #d1d1d1" }}>
         <div className="h-full w-full overflow-hidden" style={{ borderRadius: "50%", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
           <Scene chapter={chapter} />
         </div>
@@ -225,7 +225,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
   const caption = (
     <div className="text-center" style={{ color: BAND_TEXT }}>
       <div className="text-[30px] font-black leading-tight">{chapter.company}</div>
-      {chapter.note && <div className="mt-1 text-[17px] text-[#666666]">{chapter.note}</div>}
+      {chapter.note && <div className="mt-1 text-[17px] text-[#5e5e5e]">{chapter.note}</div>}
       <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold" style={{ color: BLUE, background: "rgba(61,56,245,.08)" }}>{chapter.range}</div>
     </div>
   );
@@ -239,12 +239,12 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
         {chapter.roles.map((r) => (
           <div key={r.title} className="border-l-[4px] pl-4" style={{ borderColor: BLUE }}>
             <div className="text-[27px] font-extrabold leading-tight" style={{ color: INK }}>{r.title}</div>
-            {chapter.roles.length > 1 && <div className="mt-1 text-[18px] font-medium text-[#5c5c66]">{r.dates}</div>}
+            {chapter.roles.length > 1 && <div className="mt-1 text-[18px] font-medium text-[#5e5e5e]">{r.dates}</div>}
           </div>
         ))}
       </div>
       {chapter.highlight && (
-        <div className="mt-6 max-w-[46ch] text-[18px] leading-[1.5] text-[#4a4a55]">{chapter.highlight}</div>
+        <div className="mt-6 max-w-[46ch] text-[18px] leading-[1.5] text-[#4c4c4c]">{chapter.highlight}</div>
       )}
     </div>
   );
@@ -319,7 +319,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         className="absolute inset-x-0 bottom-0 rounded-[12px]"
         style={{
           height: size.h,
-          background: "linear-gradient(180deg,#c4c4cb,#a2a2aa)",
+          background: "linear-gradient(180deg,#c6c6c6,#a4a4a4)",
           transformOrigin: "50% 100%",
           transform: `translateZ(-${Math.round(size.h * 2 * Math.sin((14 * Math.PI) / 180))}px) rotateX(-14deg)`,
         }}
@@ -331,7 +331,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         style={{
           bottom: -2,
           height: Math.round(size.h * 0.4),
-          background: "linear-gradient(180deg,#d6d6dc,#b9b9c0)",
+          background: "linear-gradient(180deg,#d8d8d8,#bbbbbb)",
           transformOrigin: "50% 100%",
           transform: "rotateX(90deg)",
           boxShadow: "0 0 80px 20px rgba(0,0,0,.55)",
@@ -345,10 +345,10 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
         <div
           aria-hidden
           className="absolute inset-0 rounded-[12px]"
-          style={{ background: "#cfcfd5", transform: "translateZ(-3px)", boxShadow: "0 40px 70px -20px rgba(0,0,0,.8)" }}
+          style={{ background: "#d1d1d1", transform: "translateZ(-3px)", boxShadow: "0 40px 70px -20px rgba(0,0,0,.8)" }}
         />
         {/* Page edges for thickness */}
-        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] rounded-b-[10px] bg-[#bdbdc4]" style={{ transform: "translateZ(-1px)" }} />
+        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] rounded-b-[10px] bg-[#bfbfbf]" style={{ transform: "translateZ(-1px)" }} />
 
         {chapters.map((chapter, i) => {
           const flipped = i < active;
@@ -373,7 +373,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
               <div
                 aria-hidden
                 className="absolute inset-0 rounded-[10px]"
-                style={{ background: "#d8d8de", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
+                style={{ background: "#dadada", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
               />
             </motion.div>
           );
@@ -384,8 +384,8 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
           {Array.from({ length: ringCount }).map((_, i) => (
             <span
               key={i}
-              className="block h-[44px] w-[16px] rounded-full border-[4px] border-[#a9a9b1]"
-              style={{ borderLeftColor: "#d4d4da", borderBottomColor: "#85858d", boxShadow: "1px 2px 2px rgba(0,0,0,.35)" }}
+              className="block h-[44px] w-[16px] rounded-full border-[4px] border-[#acacac]"
+              style={{ borderLeftColor: "#d6d6d6", borderBottomColor: "#888888", boxShadow: "1px 2px 2px rgba(0,0,0,.35)" }}
             />
           ))}
         </div>
@@ -498,7 +498,7 @@ export function ExperienceTimeline() {
                     >
                       <span
                         className="h-[3px] w-full rounded-full transition-colors duration-300"
-                        style={{ background: isActive ? "#9a96ff" : isPast ? "rgba(143,176,255,.45)" : "rgba(255,255,255,.14)" }}
+                        style={{ background: isActive ? "#9a96ff" : isPast ? "rgba(154,150,255,.45)" : "rgba(255,255,255,.14)" }}
                       />
                       <span
                         className={`whitespace-nowrap text-[10px] font-bold transition-colors duration-150 sm:text-xs ${

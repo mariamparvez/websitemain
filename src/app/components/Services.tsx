@@ -15,7 +15,7 @@ const services: { icon: typeof Layers; title: string; description: string; link:
   },
   {
     icon: RadioTower,
-    title: "CPaaS",
+    title: "CPaaS Systems",
     description: "Messaging, voice and enterprise platforms where dense workflows become easy to run.",
     link: "#contact",
     linkText: "Discuss a project"
