@@ -55,7 +55,7 @@ export function Blogs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-lg border transition-colors duration-200 hover:border-[#3d38f5] md:w-auto ${
+  className={`group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden  border transition-colors duration-200 hover:border-[#3d38f5] md:w-auto ${
                 featured ? "border-[#fdfdfd]/15 bg-[#121212] md:col-span-2 md:h-[260px] md:border-transparent md:bg-white" : "border-[#fdfdfd]/15 bg-[#121212] md:flex-row"
               }`}
             >

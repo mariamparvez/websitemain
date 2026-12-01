@@ -49,7 +49,7 @@ export function ArtPage() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#fdfdfd]/10 backdrop-blur-sm rounded-full border border-[#fdfdfd]/20">
+  <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#fdfdfd]/10 backdrop-blur-sm  border border-[#fdfdfd]/20">
                   <span className="text-[#fdfdfd] font-medium">🎨 Art Portfolio</span>
                 </div>
 
@@ -70,7 +70,7 @@ export function ArtPage() {
                   href="https://www.instagram.com/themimpact/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#121212] text-[#3d38f5] px-8 py-4 rounded-full font-bold hover:scale-105 transition-all"
+  className="inline-flex items-center gap-2 bg-[#121212] text-[#3d38f5] px-8 py-4  font-bold hover:scale-105 transition-all"
                 >
                   @themimpact →
                 </a>
@@ -86,12 +86,12 @@ export function ArtPage() {
                   <img
                     src={art1}
                     alt="Art 1"
-                    className="rounded-2xl border-2 border-[#fdfdfd]/10"
+  className=" border-2 border-[#fdfdfd]/10"
                   />
                   <img
                     src={art2}
                     alt="Art 2"
-                    className="rounded-2xl border-2 border-[#fdfdfd]/10 mt-8"
+  className=" border-2 border-[#fdfdfd]/10 mt-8"
                   />
                 </div>
               </motion.div>
@@ -125,7 +125,7 @@ export function ArtPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="group relative overflow-hidden rounded-2xl border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] hover:scale-105 transition-all duration-300"
+  className="group relative overflow-hidden  border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] hover:scale-105 transition-all duration-300"
               >
                 <img
                   src={art.src}

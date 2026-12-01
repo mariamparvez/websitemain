@@ -25,7 +25,7 @@ export function WhyChooseMe() {
               <img
                 src={profileImg}
                 alt="Mariam Parvez"
-                className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-4 border-[#3d38f5]"
+  className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48  object-cover border-4 border-[#3d38f5]"
               />
             </div>
           </motion.div>
@@ -64,9 +64,9 @@ export function WhyChooseMe() {
             <div className="grid grid-cols-3 gap-6 max-w-2xl">
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
+  className="flex flex-col items-center text-center p-4  bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
-                <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
+  <div className="w-12 h-12  bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Award className="w-6 h-6 text-[#fdfdfd]" />
                 </div>
                 <div className="text-2xl font-black text-[#fdfdfd]">{getYearsOfExperience()}+</div>
@@ -75,9 +75,9 @@ export function WhyChooseMe() {
 
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
+  className="flex flex-col items-center text-center p-4  bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
-                <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
+  <div className="w-12 h-12  bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Code className="w-6 h-6 text-[#fdfdfd]" />
                 </div>
                 <div className="text-2xl font-black text-[#fdfdfd]">Lead</div>
@@ -86,9 +86,9 @@ export function WhyChooseMe() {
 
               <motion.div
                 whileHover={{ y: -5 }}
-                className="flex flex-col items-center text-center p-4 rounded-xl bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
+  className="flex flex-col items-center text-center p-4  bg-gradient-to-br from-[#3d38f5]/5 to-[#3d38f5]/5 border border-[#3d38f5]/10"
               >
-                <div className="w-12 h-12 rounded-full bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
+  <div className="w-12 h-12  bg-[#3d38f5] flex items-center justify-center mb-3 shadow-lg shadow-[#3d38f5]/30">
                   <Users className="w-6 h-6 text-[#fdfdfd]" />
                 </div>
                 <div className="text-2xl font-black text-[#fdfdfd]">Mentor</div>

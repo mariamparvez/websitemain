@@ -1,9 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mariamparvez.in/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
-  <url><loc>https://mariamparvez.in/csr</loc><lastmod>2026-12-01</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mariamparvez.in/terms</loc><lastmod>2026-12-01</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mariamparvez.in/privacy</loc><lastmod>2026-12-01</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mariamparvez.in/disclaimer</loc><lastmod>2026-12-01</lastmod><priority>0.3</priority></url>
-  <url><loc>https://mariamparvez.in/copyright</loc><lastmod>2026-12-01</lastmod><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mariamparvez.in/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://mariamparvez.in/images/mariam-parvez-ui-ux-designer-chennai.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariamparvez.in/images/mariam-parvez-speaking-at-design-event.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariamparvez.in/images/mariam-parvez-product-design-lead.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariamparvez.in/images/mariam-parvez-designer-with-paintbrushes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariamparvez.in/images/mariam-parvez-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariamparvez.in/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mariamparvez.in/csr</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mariamparvez.in/terms</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mariamparvez.in/privacy</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mariamparvez.in/disclaimer</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mariamparvez.in/copyright</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

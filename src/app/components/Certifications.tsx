@@ -152,7 +152,7 @@ export function Certifications() {
                 aria-label={`Certificate ${pad(active)} of ${certifications.length}: ${current.title}. Use left and right arrow keys to browse, Enter to open.`}
                 tabIndex={0}
                 onKeyDown={onKeyDown}
-                className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(92cqw,118cqh)] -translate-x-[47%] -translate-y-[47%] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
+  className="absolute left-1/2 top-1/2 aspect-[4/3] w-[min(92cqw,118cqh)] -translate-x-[47%] -translate-y-[47%]  outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
               >
                 {order
                   .slice(0, VISIBLE_DEPTH)
@@ -200,7 +200,7 @@ export function Certifications() {
                         }}
                         whileDrag={{ scale: 1.02, cursor: "grabbing" }}
                         style={{ zIndex: VISIBLE_DEPTH - depth, touchAction: "pan-y" }}
-                        className={`group absolute inset-0 overflow-hidden rounded-xl border border-[#fdfdfd]/20 bg-[#f5f5f5] shadow-[0_30px_60px_-25px_rgba(0,0,0,.85),0_0_0_1px_rgba(0,0,0,.2)] ${
+  className={`group absolute inset-0 overflow-hidden  border border-[#fdfdfd]/20 bg-[#f5f5f5] shadow-[0_30px_60px_-25px_rgba(0,0,0,.85),0_0_0_1px_rgba(0,0,0,.2)] ${
                           isTop ? "cursor-grab" : "pointer-events-none"
                         }`}
                       >
@@ -218,7 +218,7 @@ export function Certifications() {
                           style={{ opacity: isTop ? 0 : 0.35 + depth * 0.12 }}
                         />
                         {isTop && (
-                          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/80 px-2.5 py-1 text-[11px] font-bold text-[#fdfdfd] opacity-90 backdrop-blur-sm">
+  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5  bg-[#121212]/80 px-2.5 py-1 text-[11px] font-bold text-[#fdfdfd] opacity-90 backdrop-blur-sm">
                             <Maximize2 className="h-3 w-3" aria-hidden />
                             Tap to view
                           </span>
@@ -268,7 +268,7 @@ export function Certifications() {
                         aria-selected={i === active}
                         aria-label={c.title}
                         onClick={() => bringToFront(i)}
-                        className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+  className={`h-1.5  transition-[width,background-color] duration-200 ${
                           i === active ? "w-5 bg-[#3d38f5]" : "w-1.5 bg-[#fdfdfd]/25"
                         }`}
                       />
@@ -291,10 +291,10 @@ export function Certifications() {
                         type="button"
                         onClick={() => bringToFront(i)}
                         aria-current={isActive}
-                        className="group flex w-full items-start gap-3 rounded-lg px-2 py-1.5 text-left transition-colors duration-150 hover:bg-[#fdfdfd]/[0.04]"
+  className="group flex w-full items-start gap-3  px-2 py-1.5 text-left transition-colors duration-150 hover:bg-[#fdfdfd]/[0.04]"
                       >
                         <span
-                          className={`mt-0.5 shrink-0 rounded px-1 font-mono text-[11px] font-bold leading-5 transition-colors duration-150 ${
+  className={`mt-0.5 shrink-0  px-1 font-mono text-[11px] font-bold leading-5 transition-colors duration-150 ${
                             isActive ? "bg-[#fdfdfd] text-[#121212]" : "text-[#fdfdfd]/35"
                           }`}
                         >
@@ -356,7 +356,7 @@ function NavButton({ label, onClick, children }: { label: string; onClick: () =>
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid h-8 w-8 place-items-center rounded-full border border-[#fdfdfd]/20 text-[#fdfdfd] transition-[scale,background-color] duration-150 ease-out hover:bg-[#fdfdfd]/10 active:scale-[0.96]"
+  className="grid h-8 w-8 place-items-center  border border-[#fdfdfd]/20 text-[#fdfdfd] transition-[scale,background-color] duration-150 ease-out hover:bg-[#fdfdfd]/10 active:scale-[0.96]"
     >
       {children}
     </button>

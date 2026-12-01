@@ -213,9 +213,9 @@ function Scene({ chapter }: { chapter: Chapter }) {
 
 function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; index: number; total: number; portrait: boolean }) {
   const art = (
-    <div className="relative mx-auto aspect-square w-full" style={{ background: "#fdfdfd", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #e5e5e5" }}>
-      <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #d1d1d1" }}>
-        <div className="h-full w-full overflow-hidden" style={{ borderRadius: "50%", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
+    <div className="relative mx-auto aspect-square w-full" style={{ background: "#fdfdfd", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #e5e5e5" }}>
+      <div className="h-full w-full" style={{ padding: 6, border: "3px dotted #d1d1d1" }}>
+        <div className="h-full w-full overflow-hidden" style={{ WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
           <Scene chapter={chapter} />
         </div>
       </div>
@@ -226,7 +226,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
     <div className="text-center" style={{ color: BAND_TEXT }}>
       <div className="text-[30px] font-black leading-tight">{chapter.company}</div>
       {chapter.note && <div className="mt-1 text-[17px] text-[#5e5e5e]">{chapter.note}</div>}
-      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold" style={{ color: "#fdfdfd", background: BLUE }}>{chapter.range}</div>
+  <div className="mt-3 inline-block  px-4 py-1.5 text-[17px] font-semibold" style={{ color: "#fdfdfd", background: BLUE }}>{chapter.range}</div>
     </div>
   );
 
@@ -251,7 +251,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
 
   if (portrait) {
     return (
-      <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[10px]" style={{ background: PAPER }}>
+  <div className="absolute inset-0 flex flex-col overflow-hidden " style={{ background: PAPER }}>
         <div className="relative flex flex-col items-center gap-4 px-8 pb-7 pt-10" style={{ background: PAPER_DEEP }}>
           <span className={`absolute left-5 top-8 whitespace-nowrap font-black leading-none text-[#3D38F5]/15 ${chapter.current ? "text-[44px]" : "text-[64px]"}`} style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{yearSpan(chapter)}</span>
           <div className="w-[250px]">{art}</div>
@@ -263,7 +263,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
   }
 
   return (
-    <div className="absolute inset-0 flex overflow-hidden rounded-[10px]" style={{ background: PAPER }}>
+  <div className="absolute inset-0 flex overflow-hidden " style={{ background: PAPER }}>
       {/* Vertical year, like the printed desk calendar */}
       <div className="flex w-[120px] shrink-0 items-center justify-center">
         <span
@@ -316,7 +316,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
       {/* Back leg of the tent stand */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 rounded-[12px]"
+  className="absolute inset-x-0 bottom-0 "
         style={{
           height: size.h,
           background: "linear-gradient(180deg,#c6c6c6,#a4a4a4)",
@@ -327,7 +327,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
       {/* Base */}
       <div
         aria-hidden
-        className="absolute inset-x-[-10px] rounded-[8px]"
+  className="absolute inset-x-[-10px] "
         style={{
           bottom: -2,
           height: Math.round(size.h * 0.4),
@@ -344,11 +344,11 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
       >
         <div
           aria-hidden
-          className="absolute inset-0 rounded-[12px]"
+  className="absolute inset-0 "
           style={{ background: "#d1d1d1", transform: "translateZ(-3px)", boxShadow: "0 40px 70px -20px rgba(0,0,0,.8)" }}
         />
         {/* Page edges for thickness */}
-        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] rounded-b-[10px] bg-[#bfbfbf]" style={{ transform: "translateZ(-1px)" }} />
+        <div aria-hidden className="absolute inset-x-[3px] -bottom-[5px] h-[6px] bg-[#bfbfbf]" style={{ transform: "translateZ(-1px)" }} />
 
         {chapters.map((chapter, i) => {
           const flipped = i < active;
@@ -372,7 +372,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
               </div>
               <div
                 aria-hidden
-                className="absolute inset-0 rounded-[10px]"
+  className="absolute inset-0 "
                 style={{ background: "#dadada", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
               />
             </motion.div>
@@ -384,6 +384,7 @@ function DeskCalendar({ active, portrait }: { active: number; portrait: boolean 
           {Array.from({ length: ringCount }).map((_, i) => (
             <span
               key={i}
+              data-keep-round
               className="block h-[44px] w-[16px] rounded-full border-[4px] border-[#acacac]"
               style={{ borderLeftColor: "#d6d6d6", borderBottomColor: "#888888", boxShadow: "1px 2px 2px rgba(0,0,0,.35)" }}
             />
@@ -459,7 +460,7 @@ export function ExperienceTimeline() {
           {/* Soft desk-lamp light behind the calendar */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[55%] h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl"
+  className="pointer-events-none absolute left-1/2 top-[55%] h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2  opacity-60 blur-3xl"
             style={{ background: "radial-gradient(closest-side, rgba(61,56,245,.35), transparent)" }}
           />
 
@@ -494,7 +495,7 @@ export function ExperienceTimeline() {
                       onClick={() => goTo(i)}
                       aria-current={isActive ? "step" : undefined}
                       aria-label={`${c.company}, ${c.range}`}
-                      className="grid h-11 min-w-[22px] place-items-center rounded-full px-1 outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5]"
+  className="grid h-11 min-w-[22px] place-items-center  px-1 outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5]"
                     >
                       {isActive ? (
                         <motion.span
@@ -507,7 +508,7 @@ export function ExperienceTimeline() {
                           {yearSpan(c, true)}
                         </motion.span>
                       ) : (
-                        <span className={`block h-2 w-2 rounded-full transition-colors duration-200 ${isPast ? "bg-[#3d38f5]" : "bg-[#fdfdfd]/30"}`} />
+  <span className={`block h-2 w-2  transition-colors duration-200 ${isPast ? "bg-[#3d38f5]" : "bg-[#fdfdfd]/30"}`} />
                       )}
                     </button>
                   </li>

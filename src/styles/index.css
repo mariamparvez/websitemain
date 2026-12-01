@@ -23,7 +23,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #3d38f5, #3d38f5);
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -55,14 +55,11 @@ section > .relative { transform: translateY(var(--parallax-offset, 0)); transiti
 .hero-slats { background: linear-gradient(115deg, rgba(61,56,245,.18), transparent 42%), repeating-linear-gradient(108deg, rgba(253,253,253,.045) 0 1px, transparent 1px 8px), linear-gradient(#121212, #121212); background-size: auto, 12px 12px, auto; animation: slats-drift 18s linear infinite; }
 @keyframes slats-drift { to { background-position: 0 0, 96px 96px, 0 0; } }
 .scroll-cue { width: 28px; height: 56px; position: relative; }
-.scroll-cue span { width: 8px; height: 8px; background: var(--paper); border-radius: 999px; animation: dot-to-line 1.9s ease-in-out infinite; }
+.scroll-cue span { width: 8px; height: 8px; background: var(--paper); animation: dot-to-line 1.9s ease-in-out infinite; }
 .scroll-cue i { position: absolute; bottom: 0; width: 1px; height: 20px; background: rgba(253,253,253,.5); }
-@keyframes dot-to-line { 0%,20% { transform: translateY(-10px) scale(1); } 55% { transform: translateY(8px) scaleY(3.5); border-radius: 8px; } 100% { transform: translateY(20px) scaleY(.4); opacity: 0; } }
+@keyframes dot-to-line { 0%,20% { transform: translateY(-10px) scale(1); } 55% { transform: translateY(8px) scaleY(3.5); } 100% { transform: translateY(20px) scaleY(.4); opacity: 0; } }
 
 /* Shared 8px interface grid: surfaces use 8px, actions use 4px. */
-[class*="rounded-"] { border-radius: 8px !important; }
-button, [role="button"], a.inline-flex[class*="bg-"], a.inline-flex[class*="border-"] { border-radius: 4px !important; }
-img.rounded-full, .slick-dots li button { border-radius: 999px !important; }
 a.inline-flex[class*="bg-"] { padding: 8px 12px !important; font-size: .875rem !important; line-height: 1.25rem; }
 
 /* Portfolio body copy uses a single compact 12px rhythm. Legal links remain 8px by component rule. */
@@ -72,7 +69,7 @@ p { font-size: 12px !important; }
 .design-carousel { width: 100vw; margin-left: calc(50% - 50vw); overflow: visible; }
 .design-carousel .carousel { width: 13rem; height: 10rem; perspective: 60rem; }
 .design-carousel .carousel__container { transition: transform 700ms cubic-bezier(.22,.8,.25,1); }
-.design-carousel .carousel__slide { width: 9rem; height: 9rem; left: 2rem; top: .5rem; overflow: hidden; border: 1px solid rgba(253,253,253,.28); border-radius: 8px; background: #121212; box-shadow: 0 12px 28px rgba(0,0,0,.38); cursor: pointer; }
+.design-carousel .carousel__slide { width: 9rem; height: 9rem; left: 2rem; top: .5rem; overflow: hidden; border: 1px solid rgba(253,253,253,.28); background: #121212; box-shadow: 0 12px 28px rgba(0,0,0,.38); cursor: pointer; }
 .design-carousel .carousel__slide img { width: 100%; height: 100%; object-fit: cover; }
 .design-carousel .carousel__slide-overlay { padding: 12px; background: linear-gradient(to top, rgba(18,18,18,.92), transparent); align-content: flex-end; font: 700 .7rem/1.2 'Be Vietnam Pro', sans-serif; }
 @media (min-width: 640px) { .design-carousel .carousel { transform: scale(1.08); margin-block: .7rem; } }

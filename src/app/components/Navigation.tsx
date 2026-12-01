@@ -147,7 +147,7 @@ export function Navigation() {
                     key={item.href}
                     to={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block px-4 py-2 text-[#b8b8b8] hover:text-[#fdfdfd] hover:bg-[#3d38f5]/10 rounded-lg transition-colors"
+  className="block px-4 py-2 text-[#b8b8b8] hover:text-[#fdfdfd] hover:bg-[#3d38f5]/10  transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -156,7 +156,7 @@ export function Navigation() {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.isRoute)}
-                    className="block px-4 py-2 text-[#b8b8b8] hover:text-[#fdfdfd] hover:bg-[#3d38f5]/10 rounded-lg transition-colors"
+  className="block px-4 py-2 text-[#b8b8b8] hover:text-[#fdfdfd] hover:bg-[#3d38f5]/10  transition-colors"
                   >
                     {item.label}
                   </a>

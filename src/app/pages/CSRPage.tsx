@@ -205,8 +205,8 @@ Contact us at: designwithmariam@gmail.com`
       <div className="relative bg-[#121212] min-h-screen text-[#fdfdfd] overflow-x-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-[#3d38f5]/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#3d38f5]/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+  <div className="absolute top-20 left-10 w-96 h-96 bg-[#3d38f5]/10  blur-3xl animate-pulse" />
+  <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#3d38f5]/10  blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 py-24">
@@ -229,7 +229,7 @@ Contact us at: designwithmariam@gmail.com`
             transition={{ delay: 0.1 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 border border-[#3d38f5]/30 mb-6">
+  <div className="inline-flex items-center justify-center w-20 h-20  bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 border border-[#3d38f5]/30 mb-6">
               <Heart className="w-10 h-10 text-[#3d38f5]" />
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#3d38f5] via-[#3d38f5] to-[#3d38f5] bg-clip-text text-transparent">
@@ -248,7 +248,7 @@ Contact us at: designwithmariam@gmail.com`
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 backdrop-blur-sm border border-[#3d38f5]/20 rounded-2xl"
+  className="mb-12 p-6 md:p-8 bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 backdrop-blur-sm border border-[#3d38f5]/20 "
           >
             <h2 className="text-2xl font-bold mb-4 text-[#3d38f5]">Giving Back Through Design</h2>
             <p className="text-[#d6d6d6] leading-relaxed mb-4">
@@ -271,10 +271,10 @@ Contact us at: designwithmariam@gmail.com`
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * (index + 3) }}
-                className="p-6 md:p-8 bg-gradient-to-br from-[#3d38f5]/10 to-[#3d38f5]/10 backdrop-blur-sm border border-[#3d38f5]/10 rounded-2xl hover:border-[#3d38f5]/30 transition-all duration-300"
+  className="p-6 md:p-8 bg-gradient-to-br from-[#3d38f5]/10 to-[#3d38f5]/10 backdrop-blur-sm border border-[#3d38f5]/10  hover:border-[#3d38f5]/30 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 border border-[#3d38f5]/30 flex items-center justify-center">
+  <div className="flex-shrink-0 w-12 h-12  bg-gradient-to-br from-[#3d38f5]/20 to-[#3d38f5]/20 border border-[#3d38f5]/30 flex items-center justify-center">
                     <section.icon className="w-6 h-6 text-[#3d38f5]" />
                   </div>
                   <div className="flex-1">
@@ -293,7 +293,7 @@ Contact us at: designwithmariam@gmail.com`
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#3d38f5]/30 to-[#3d38f5]/30 backdrop-blur-sm border border-[#3d38f5]/30 rounded-3xl text-center"
+  className="mt-16 p-8 md:p-12 bg-gradient-to-br from-[#3d38f5]/30 to-[#3d38f5]/30 backdrop-blur-sm border border-[#3d38f5]/30  text-center"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Partner With Us for Social Impact</h2>
             <p className="text-[#8f8f8f] mb-8 max-w-2xl mx-auto">
@@ -302,14 +302,14 @@ Contact us at: designwithmariam@gmail.com`
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#3d38f5] to-[#3d38f5] rounded-full font-medium hover:shadow-2xl hover:shadow-[#3d38f5]/30 transition-all"
+  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#3d38f5] to-[#3d38f5]  font-medium hover:shadow-2xl hover:shadow-[#3d38f5]/30 transition-all"
               >
                 <Mail className="w-5 h-5" />
                 Get In Touch
               </Link>
               <a
                 href="mailto:designwithmariam@gmail.com"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#fdfdfd]/10 backdrop-blur-sm border border-[#fdfdfd]/30 rounded-full font-medium hover:bg-[#fdfdfd]/20 transition-all"
+  className="inline-flex items-center gap-2 px-8 py-4 bg-[#fdfdfd]/10 backdrop-blur-sm border border-[#fdfdfd]/30  font-medium hover:bg-[#fdfdfd]/20 transition-all"
               >
                 designwithmariam@gmail.com
               </a>

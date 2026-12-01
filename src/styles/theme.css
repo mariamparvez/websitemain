@@ -199,3 +199,11 @@
     scrollbar-width: none;  /* Firefox */
   }
 }
+
+/* Square design language: no rounded corners anywhere on the site.
+   Only the desk calendar's spiral rings opt out (data-keep-round). */
+*:not([data-keep-round]),
+*:not([data-keep-round])::before,
+*:not([data-keep-round])::after {
+  border-radius: 0 !important;
+}

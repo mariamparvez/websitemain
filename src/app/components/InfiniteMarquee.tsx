@@ -75,7 +75,7 @@ export function InfiniteMarquee() {
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 px-6 py-3 bg-[#fdfdfd]/10 backdrop-blur-md rounded-full border border-[#fdfdfd]/20 hover:bg-[#fdfdfd]/20 transition-all whitespace-nowrap"
+  className="group flex items-center gap-3 px-6 py-3 bg-[#fdfdfd]/10 backdrop-blur-md  border border-[#fdfdfd]/20 hover:bg-[#fdfdfd]/20 transition-all whitespace-nowrap"
             >
               {platform.iconType === "muxion" ? (
                 <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
@@ -116,7 +116,7 @@ export function InfiniteMarquee() {
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 px-6 py-3 bg-[#fdfdfd]/10 backdrop-blur-md rounded-full border border-[#fdfdfd]/20 hover:bg-[#fdfdfd]/20 transition-all whitespace-nowrap"
+  className="group flex items-center gap-3 px-6 py-3 bg-[#fdfdfd]/10 backdrop-blur-md  border border-[#fdfdfd]/20 hover:bg-[#fdfdfd]/20 transition-all whitespace-nowrap"
             >
               {platform.iconType === "muxion" ? (
                 <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">

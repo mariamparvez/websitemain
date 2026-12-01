@@ -90,7 +90,7 @@ export function Services() {
                 whileHover={{ y: -10 }}
                 className="group relative"
               >
-                <div className="relative bg-[#121212] border-2 border-[#fdfdfd]/15 rounded-2xl p-5 h-full overflow-hidden transition-all duration-300 hover:border-[#3d38f5] hover:scale-105 flex flex-col">
+  <div className="relative bg-[#121212] border-2 border-[#fdfdfd]/15  p-5 h-full overflow-hidden transition-all duration-300 hover:border-[#3d38f5] hover:scale-105 flex flex-col">
                   {/* Large Background Icon */}
                   <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
                     <Icon className="w-40 h-40 lg:w-48 lg:h-48 text-[#3d38f5]" />

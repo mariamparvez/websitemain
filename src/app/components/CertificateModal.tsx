@@ -54,14 +54,14 @@ export function CertificateModal({ isOpen, onClose, pdfUrl, title }: Certificate
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-5xl bg-[#121212] rounded-2xl shadow-2xl overflow-hidden"
+  className="relative w-full max-w-5xl bg-[#121212]  shadow-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-[#fdfdfd]/15 bg-[#121212]">
               <h3 className="text-lg font-bold text-[#fdfdfd]">{title}</h3>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-[#232323] rounded-full transition-colors"
+  className="p-2 hover:bg-[#232323]  transition-colors"
               >
                 <X className="w-6 h-6 text-[#b8b8b8]" />
               </button>

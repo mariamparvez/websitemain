@@ -118,7 +118,7 @@ export function FloatingShapes({ density = "medium" }: FloatingShapesProps) {
         <motion.div
           key={shape.id}
           className={`absolute ${shape.color} ${
-            shape.type === "circle" ? "rounded-full" : ""
+  shape.type === "circle" ? "" : ""
           } cursor-pointer pointer-events-auto hover:z-20`}
           style={{
             width: shape.size,

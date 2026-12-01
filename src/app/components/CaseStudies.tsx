@@ -57,7 +57,7 @@ export function CaseStudies() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <div className="flex h-full flex-col bg-[#121212] rounded-2xl overflow-hidden transition-all duration-300 border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] md:hover:scale-105">
+  <div className="flex h-full flex-col bg-[#121212]  overflow-hidden transition-all duration-300 border-2 border-[#fdfdfd]/15 hover:border-[#3d38f5] md:hover:scale-105">
                 <div className="relative h-40 shrink-0 overflow-hidden md:h-56">
                   <img
                     src={study.bgImage}
