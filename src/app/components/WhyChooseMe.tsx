@@ -12,7 +12,7 @@ export function WhyChooseMe() {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Image LEFT - Content RIGHT Layout */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-start gap-8 lg:gap-12 max-w-5xl mx-auto">
+        <div className="flex flex-col lg:flex-row items-start lg:items-start gap-8 lg:gap-12">
           {/* Profile Image - LEFT */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}

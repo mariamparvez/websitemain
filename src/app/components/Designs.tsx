@@ -55,7 +55,7 @@ export function Designs() {
   return (
     <section id="designs" className="relative flex min-h-[100svh] overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] py-5 sm:py-6">
       <ParticlesBackground />
-      <div className="relative z-10 mx-auto flex w-full max-w-none flex-col px-0">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-0">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

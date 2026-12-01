@@ -4,6 +4,12 @@ import { ParticlesBackground } from "./ParticlesBackground";
 import TechText from "./TechText";
 import { VantaWaves } from "./VantaWaves";
 import leadcardBg from "../../imports/project-bg/leadcard.webp";
+import logoDeloitte from "../../imports/company-logos/mono/deloitte.png";
+import logoProdapt from "../../imports/company-logos/mono/prodapt.png";
+import logoInsoft from "../../imports/company-logos/mono/insoft.png";
+import logoYoco from "../../imports/company-logos/mono/yoco.png";
+import logoActe from "../../imports/company-logos/mono/acte.png";
+import logoNetaxis from "../../imports/company-logos/mono/netaxis.png";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
 
@@ -20,7 +26,7 @@ const STRAIGHT = "M0 24 C 40 24, 80 24, 120 24 C 160 24, 200 24, 240 24 C 280 24
 function Untangle() {
   const reduce = useReducedMotion();
   return (
-    <svg viewBox="-20 -30 640 110" className="mt-2 h-8 w-[min(78%,560px)] sm:mt-3 sm:h-12" aria-hidden="true">
+    <svg viewBox="-20 -30 640 110" className="my-1 h-8 w-[min(70%,520px)] sm:my-2 sm:h-12" aria-hidden="true">
       <defs>
         <linearGradient id="untangle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
           <stop offset="0" stopColor="#3d38f5" />
@@ -40,37 +46,45 @@ function Untangle() {
   );
 }
 
+const heroLogos = [
+  { name: "Deloitte Digital", src: logoDeloitte, h: 22 },
+  { name: "Prodapt", src: logoProdapt, h: 26 },
+  { name: "InSoft.com", src: logoInsoft, h: 30 },
+  { name: "YOCO Labs", src: logoYoco, h: 26 },
+  { name: "ACTE Technologies", src: logoActe, h: 22 },
+  { name: "Netaxis IT Solutions", src: logoNetaxis, h: 36 },
+];
+
 export function Hero() {
   return (
     <>
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-16 sm:py-28">
+      <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden py-24 sm:py-28">
         <VantaWaves />
-        <div className="absolute inset-0 bg-[#121212]/48" />
+        <div className="absolute inset-0 bg-[#121212]/50" />
         <ParticlesBackground />
-        <div className="relative z-10 w-full max-w-6xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
-            <motion.p className="!text-sm sm:!text-base text-[#b8b8b8]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
-              Hi, I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, a product design lead.
-            </motion.p>
-            <motion.div className="mt-3 w-full max-w-7xl sm:mt-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} role="heading" aria-level={1} aria-label="AI made products smarter. I make them effortless.">
-              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="AI made products smarter." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-              <div className="h-[2.9rem] sm:h-[clamp(4rem,7.5vw,7rem)]"><TechText text="I make them effortless." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
-            </motion.div>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <motion.h1 aria-label="Complex in. Effortless out." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
+            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="Complex in." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
             <Untangle />
-            <motion.p className="mt-4 max-w-2xl !text-[15px] leading-relaxed text-[#b8b8b8] sm:mt-6 sm:!text-lg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-              I turn complex SaaS, CPaaS, fintech, healthcare and e-commerce work into products people find easy from the first click.
-            </motion.p>
-            <motion.div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
-              <a href="#contact" className="rounded-full bg-[#3d38f5] px-6 py-3 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96]">Discuss a project</a>
-              <a href="#recent-projects" className="rounded-full border border-[#fdfdfd]/30 px-6 py-3 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#fdfdfd]/10 active:scale-[0.96]">See recent projects</a>
-            </motion.div>
-            <motion.a href="#recent-projects" aria-label="Scroll to recent projects" className="scroll-cue mx-auto mt-6 hidden place-items-center sm:mt-10 sm:grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}><span /><i /></motion.a>
+            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="Effortless out." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#fdfdfd" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+          </motion.h1>
+          <motion.p className="mx-auto mt-6 max-w-xl !text-base leading-snug text-[#b8b8b8] sm:mt-8 sm:!text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
+            I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, product design lead for enterprises and conglomerates in the age of AI.
+          </motion.p>
+          <motion.div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
+            <a href="#contact" className="rounded-full bg-[#3d38f5] px-7 py-3.5 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96] sm:text-base">Discuss a project</a>
+            <a href="#recent-projects" className="rounded-full border border-[#fdfdfd]/30 px-7 py-3.5 text-sm font-bold text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#fdfdfd]/10 active:scale-[0.96] sm:text-base">See recent projects</a>
           </motion.div>
+          <motion.ul aria-label="Companies I have designed with" className="mx-auto mt-12 grid max-w-4xl grid-cols-3 place-items-center gap-x-6 gap-y-7 sm:mt-16 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-14" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.6 }}>
+            {heroLogos.map((l) => (
+              <li key={l.name}><img src={l.src} alt={l.name} className="w-auto max-w-[96px] object-contain opacity-55 sm:max-w-none transition-opacity duration-150 hover:opacity-90" style={{ height: l.h }} draggable={false} /></li>
+            ))}
+          </motion.ul>
         </div>
       </section>
 
-      <section id="recent-projects" className="relative overflow-hidden bg-[#121212] px-4 py-12 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
-        <div className="w-full max-w-6xl mx-auto">
+      <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-12 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div className="mb-7 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="text-[#9a96ff] text-xs font-bold tracking-[0.2em] uppercase mb-2">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative rounded-xl p-px bg-gradient-to-br from-[#9a96ff]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
