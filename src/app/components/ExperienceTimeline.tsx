@@ -164,9 +164,8 @@ const fullRange = (c: Chapter) => {
   };
   return (
     <>
-      {expand(from)}
+      {expand(from)} –
       <br />
-      <span className="text-[24px] font-bold text-[#5c5c66]">to </span>
       {expand(to)}
     </>
   );
@@ -213,7 +212,6 @@ function Scene({ chapter }: { chapter: Chapter }) {
 /* ------------------------------------------------------------------ */
 
 function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; index: number; total: number; portrait: boolean }) {
-  const number = String(index + 1).padStart(2, "0");
   const art = (
     <div className="relative mx-auto aspect-square w-full" style={{ background: "#FFFFFF", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #E4E4E9" }}>
       <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #CFCFD6" }}>
@@ -228,30 +226,25 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
     <div className="text-center" style={{ color: BAND_TEXT }}>
       <div className="text-[30px] font-black leading-tight">{chapter.company}</div>
       {chapter.note && <div className="mt-1 text-[17px] text-[#666666]">{chapter.note}</div>}
-      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold text-white" style={{ background: BLUE }}>{chapter.range}</div>
+      <div className="mt-3 inline-block rounded-full px-4 py-1.5 text-[17px] font-semibold" style={{ color: BLUE, background: "rgba(61,56,245,.08)" }}>{chapter.range}</div>
     </div>
   );
 
   const details = (
     <div className="flex min-w-0 flex-col">
-      <div className="flex items-start justify-between gap-4">
-        <div className="text-[34px] font-black leading-[1.05]" style={{ color: BLUE_SOFT }}>
-          {fullRange(chapter)}
-        </div>
-        <span className="mt-1 shrink-0 rounded-[8px] px-2.5 py-[3px] text-[24px] font-black leading-none text-white" style={{ background: BLUE }}>
-          {number}
-        </span>
+      <div className="text-[34px] font-black leading-[1.15] tracking-[-0.01em]" style={{ color: INK }}>
+        {fullRange(chapter)}
       </div>
-      <div className="mt-7 space-y-5">
+      <div className="mt-8 space-y-6">
         {chapter.roles.map((r) => (
           <div key={r.title} className="border-l-[4px] pl-4" style={{ borderColor: BLUE }}>
             <div className="text-[27px] font-extrabold leading-tight" style={{ color: INK }}>{r.title}</div>
-            <div className="mt-1 text-[18px] font-medium text-[#5c5c66]">{r.dates}</div>
+            {chapter.roles.length > 1 && <div className="mt-1 text-[18px] font-medium text-[#5c5c66]">{r.dates}</div>}
           </div>
         ))}
       </div>
       {chapter.highlight && (
-        <div className="mt-6 text-[18px] leading-snug text-[#4a4a55]">{chapter.highlight}</div>
+        <div className="mt-6 max-w-[46ch] text-[18px] leading-[1.5] text-[#4a4a55]">{chapter.highlight}</div>
       )}
     </div>
   );
@@ -272,15 +265,15 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
   return (
     <div className="absolute inset-0 flex overflow-hidden rounded-[10px]" style={{ background: PAPER }}>
       {/* Vertical year, like the printed desk calendar */}
-      <div className="flex w-[132px] shrink-0 items-center justify-center">
+      <div className="flex w-[120px] shrink-0 items-center justify-center">
         <span
-          className={`select-none font-black leading-none tracking-tight ${chapter.current ? "text-[66px]" : "text-[84px]"}`}
-          style={{ color: BLUE_SOFT, writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+          className={`select-none whitespace-nowrap font-black leading-none text-[#3D38F5]/15 ${chapter.current ? "text-[60px]" : "text-[76px]"}`}
+          style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
           {yearSpan(chapter)}
         </span>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center py-12 pr-8">{details}</div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center py-12 pl-2 pr-10">{details}</div>
       {/* Blue band with the photo and caption */}
       <div
         className="relative flex w-[340px] shrink-0 flex-col items-center justify-center gap-5 px-8"
@@ -302,7 +295,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
 /* ------------------------------------------------------------------ */
 
 const LANDSCAPE = { w: 900, h: 560 };
-const PORTRAIT = { w: 540, h: 860 };
+const PORTRAIT = { w: 540, h: 900 };
 const flip = { type: "spring", duration: 0.9, bounce: 0 } as const;
 
 function DeskCalendar({ active, portrait }: { active: number; portrait: boolean }) {
