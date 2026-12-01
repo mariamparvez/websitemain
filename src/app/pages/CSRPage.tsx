@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowLeft, Heart, Users, Lightbulb, GraduationCap, Sparkles, Target, Mail, HandHeart } from "lucide-react";
+import { ArrowLeft, Heart, Users, Lightbulb, GraduationCap, Palette, Target, Mail, HandHeart } from "lucide-react";
 import { Link } from "react-router";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
@@ -59,7 +59,7 @@ Non-profit support includes:
 Organizations working in education, arts and culture, women's empowerment, and community development are particularly encouraged to reach out. We evaluate non-profit requests on a case-by-case basis and select projects where we can make the most impact.`
     },
     {
-      icon: Sparkles,
+      icon: Palette,
       title: "5. Promoting Art and Creativity",
       content: `As both a designer and an artist, Mariam Parvez is passionate about promoting art and creativity in society.
 

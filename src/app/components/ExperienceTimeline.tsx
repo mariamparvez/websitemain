@@ -5,17 +5,6 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import {
-  Code2,
-  GraduationCap,
-  Layers,
-  Megaphone,
-  Monitor,
-  PenTool,
-  Rocket,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getYearsOfExperience } from "../utils/experience";
 import deloitteLogo from "../../imports/company-logos/deloitte.webp";
@@ -23,6 +12,8 @@ import netaxisLogo from "../../imports/company-logos/netaxis.webp";
 import yocoLogo from "../../imports/company-logos/yoco.webp";
 import insoftLogo from "../../imports/company-logos/insoft.webp";
 import prodaptLogo from "../../imports/company-logos/prodapt.webp";
+import acteLogo from "../../imports/company-logos/acte.webp";
+import catalystLogo from "../../imports/company-logos/catalyst.webp";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -39,19 +30,13 @@ type Chapter = {
   months: number; // length of the role in months (for the month strip)
   duration: string;
   roles: Role[];
-  icon: LucideIcon;
-  /** Optional real photo for the round frame. Falls back to an illustrated scene. */
+  /** Optional photo for the round frame. */
   image?: string;
   /** Company logo, shown on a white disc in the round frame. */
   logo?: string;
-  scene: { sky: [string, string]; sun: string; hills: [string, string, string] };
+  /** Background colour for logo artwork that comes on its own coloured panel. */
+  logoFill?: string;
   cta?: { label: string; href: string };
-};
-
-const PRIMARY_SCENE: Chapter["scene"] = {
-  sky: ["#E6E5FE", "#9A96FF"],
-  sun: "#FFFFFF",
-  hills: ["#6B63F7", "#3D38F5", "#2D28D5"],
 };
 
 const chapters: Chapter[] = [
@@ -68,8 +53,6 @@ const chapters: Chapter[] = [
       { title: "Graphic Designer Intern", dates: "Sep 2018 – Mar 2019" },
       { title: "Graphic Designer", dates: "Mar 2019 – Sep 2020" },
     ],
-    icon: PenTool,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "Netaxis IT Solutions",
@@ -80,8 +63,6 @@ const chapters: Chapter[] = [
     months: 14,
     duration: "1 year 2 months",
     roles: [{ title: "Web Designer", dates: "Sep 2020 – Nov 2021" }],
-    icon: Monitor,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "YOCO Labs",
@@ -93,8 +74,6 @@ const chapters: Chapter[] = [
     months: 10,
     duration: "10 months",
     roles: [{ title: "UI/UX Designer & Developer", dates: "Nov 2021 – Sep 2022" }],
-    icon: Layers,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "InSoft.com",
@@ -105,30 +84,27 @@ const chapters: Chapter[] = [
     months: 22,
     duration: "1 year 10 months",
     roles: [{ title: "Senior UI/UX Designer & Developer", dates: "Sep 2022 – Jul 2024" }],
-    icon: Code2,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "ACTE Technologies",
+    logo: acteLogo,
     range: "Jul 2024 – Jan 2025",
     year: 2024,
     month: 6,
     months: 6,
     duration: "6 months",
     roles: [{ title: "UI/UX Designer Coach & Trainer", dates: "Jul 2024 – Jan 2025" }],
-    icon: GraduationCap,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "Catalyst Media FZE",
+    logo: catalystLogo,
+    logoFill: "#5271FD",
     range: "Jan 2025 – Mar 2025",
     year: 2025,
     month: 0,
     months: 2,
     duration: "2 months",
     roles: [{ title: "Primary Web & Graphic Designer", dates: "Jan 2025 – Mar 2025" }],
-    icon: Megaphone,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "Prodapt",
@@ -139,8 +115,6 @@ const chapters: Chapter[] = [
     months: 15,
     duration: "1 year 3 months",
     roles: [{ title: "Lead UI/UX Designer, Developer & Product Designer", dates: "Mar 2025 – Jun 2026" }],
-    icon: Rocket,
-    scene: PRIMARY_SCENE,
   },
   {
     company: "Your team?",
@@ -152,8 +126,6 @@ const chapters: Chapter[] = [
     roles: [
       { title: "Design Lead · Product Designer · Product Owner", dates: "Full-time, starting now" },
     ],
-    icon: Sparkles,
-    scene: PRIMARY_SCENE,
     cta: { label: "Start a conversation", href: "#contact" },
   },
 ];
@@ -179,14 +151,16 @@ const BAND_TEXT = "#121212";
 const BLUE_SOFT = "rgba(61,56,245,.82)"; // large primary type, softened for comfort
 
 /* ------------------------------------------------------------------ */
-/* Illustrated scene for the round frame                               */
+/* Contents of the round frame                                        */
 /* ------------------------------------------------------------------ */
 
-function Scene({ chapter, id }: { chapter: Chapter; id: string }) {
-  const { sky, sun, hills } = chapter.scene;
-  const Icon = chapter.icon;
+function Scene({ chapter }: { chapter: Chapter }) {
   if (chapter.logo) {
-    return (
+    return chapter.logoFill ? (
+      <div className="grid h-full w-full place-items-center" style={{ background: chapter.logoFill }}>
+        <img src={chapter.logo} alt={`${chapter.company} logo`} className="w-[84%] object-contain" draggable={false} />
+      </div>
+    ) : (
       <div className="grid h-full w-full place-items-center bg-white">
         <img
           src={chapter.logo}
@@ -200,36 +174,13 @@ function Scene({ chapter, id }: { chapter: Chapter; id: string }) {
   if (chapter.image) {
     return <img src={chapter.image} alt="" className="h-full w-full object-cover" draggable={false} />;
   }
+  // Empty frame, like the "logo here" spot on a printed desk calendar
   return (
-    <div className="relative h-full w-full">
-      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" aria-hidden>
-        <defs>
-          <linearGradient id={`sky-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={sky[0]} />
-            <stop offset="1" stopColor={sky[1]} />
-          </linearGradient>
-          <linearGradient id={`water-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={sky[1]} stopOpacity="0.9" />
-            <stop offset="1" stopColor={hills[2]} />
-          </linearGradient>
-        </defs>
-        <rect width="200" height="200" fill={`url(#sky-${id})`} />
-        <circle cx="128" cy="88" r="22" fill={sun} opacity="0.95" />
-        <path d="M0 120 L30 92 L52 108 L84 70 L118 112 L146 86 L176 110 L200 96 L200 200 L0 200Z" fill={hills[0]} opacity="0.85" />
-        <path d="M0 132 L40 108 L70 124 L102 100 L140 128 L170 112 L200 126 L200 200 L0 200Z" fill={hills[1]} />
-        <rect y="138" width="200" height="62" fill={`url(#water-${id})`} />
-        <path d="M0 138 L200 138" stroke={sun} strokeOpacity="0.35" strokeWidth="1" />
-        <path d="M112 150 H146 M120 158 H140 M126 166 H136" stroke={sun} strokeOpacity="0.5" strokeWidth="2" strokeLinecap="round" />
-        {/* A lone tree on the shore, a nod to the classic desk-calendar photo */}
-        <path d="M58 140 L58 96" stroke={hills[2]} strokeWidth="4" strokeLinecap="round" />
-        <path d="M58 70 L44 92 L52 92 L40 110 L76 110 L64 92 L72 92Z" fill={hills[2]} />
-        <path d="M58 140 C70 142 84 146 96 152" stroke={hills[2]} strokeWidth="5" strokeLinecap="round" fill="none" />
-      </svg>
-      <span
-        className="absolute left-1/2 top-[18%] grid h-[22%] w-[22%] -translate-x-1/2 place-items-center rounded-full bg-white/90 shadow-md"
-        style={{ color: BLUE }}
-      >
-        <Icon className="h-[55%] w-[55%]" strokeWidth={2.2} aria-hidden />
+    <div className="grid h-full w-full place-items-center bg-white text-center">
+      <span className="text-[22px] font-black leading-tight text-[#b8b8c0]">
+        Your logo
+        <br />
+        here
       </span>
     </div>
   );
@@ -270,7 +221,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
     <div className="relative mx-auto aspect-square w-full" style={{ background: "#FFFFFF", borderRadius: "50%", padding: 8, boxShadow: "0 14px 30px -12px rgba(18,18,18,.28), 0 0 0 1px #E4E4E9" }}>
       <div className="h-full w-full" style={{ borderRadius: "50%", padding: 6, border: "3px dotted #CFCFD6" }}>
         <div className="h-full w-full overflow-hidden" style={{ borderRadius: "50%", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}>
-          <Scene chapter={chapter} id={`p${index}`} />
+          <Scene chapter={chapter} />
         </div>
       </div>
     </div>
