@@ -21,12 +21,12 @@ export function Hero() {
         <div className="absolute inset-0 bg-[#121212]/50" />
         <ParticlesBackground />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.h1 aria-label="I design enterprise apps that feel easy to use." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
-            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="I design enterprise apps" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
+          <motion.h1 aria-label="I design and build complex apps that feel easy to use." initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
+            <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="I design and build complex apps" fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#fdfdfd" accentColor="#9a96ff" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
             <div className="h-[4.25rem] w-full sm:h-[clamp(6rem,13vw,11.5rem)]"><TechText text="that feel easy to use." fontFamily="Be Vietnam Pro" fontWeight={900} fontSize={200} color="#9a96ff" accentColor="#fdfdfd" lineStyle="dashed" reveal="letter" labels={false} draggable={false} guides={false} sweep={false} /></div>
           </motion.h1>
           <motion.p className="mx-auto mt-6 max-w-xl !text-base leading-snug text-[#b8b8b8] sm:mt-8 sm:!text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-            I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>, a product design lead. 8+ years designing apps, platforms and design systems for conglomerates and large enterprise teams.
+            I&apos;m <span className="font-bold text-[#fdfdfd]">Mariam</span>. For 8+ years I&apos;ve designed and developed a wide range of difficult products, and made every one of them simple for the people who use it.
           </motion.p>
           <motion.div className="mt-7 flex flex-nowrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
             <a href="#contact" className="whitespace-nowrap rounded-full bg-[#3d38f5] px-5 py-3 text-sm font-bold sm:px-7 sm:py-3.5 text-[#fdfdfd] transition-[background-color,scale] duration-150 hover:bg-[#2d28d5] active:scale-[0.96] sm:text-base">Discuss a project</a>
