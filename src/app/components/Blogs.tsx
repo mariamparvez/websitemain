@@ -63,7 +63,7 @@ export function Blogs() {
                 <p className="mb-3 line-clamp-2 flex-1 text-[#b8b8b8]">{post.excerpt}</p>
                 <span className="inline-flex items-center text-sm font-semibold text-[#fdfdfd]">
                   Continue reading
-                  <ArrowRight className="ml-2 h-4 w-4 text-[#3d38f5] transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4 text-[#fdfdfd] transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </div>
             </motion.a>

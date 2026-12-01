@@ -483,33 +483,32 @@ export function ExperienceTimeline() {
 
           {/* Year rail */}
           <nav aria-label="Experience by year" className="relative z-10 shrink-0 px-4 pb-6 sm:pb-8">
-            <ol className="mx-auto flex max-w-3xl items-center justify-between gap-1">
+            <ol className="mx-auto flex items-center justify-center gap-1">
               {chapters.map((c, i) => {
                 const isActive = i === active;
                 const isPast = i < active;
                 return (
-                  <li key={c.company} className="flex flex-1 items-center">
+                  <li key={c.company}>
                     <button
                       type="button"
                       onClick={() => goTo(i)}
                       aria-current={isActive ? "step" : undefined}
                       aria-label={`${c.company}, ${c.range}`}
-                      className="group flex w-full flex-col items-center gap-1.5 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5]"
+                      className="grid h-11 min-w-[22px] place-items-center rounded-full px-1 outline-none focus-visible:ring-2 focus-visible:ring-[#3d38f5]"
                     >
-                      <span
-                        className="h-[3px] w-full rounded-full transition-colors duration-300"
-                        style={{ background: isActive ? "#3d38f5" : isPast ? "#3d38f5" : "rgba(255,255,255,.14)" }}
-                      />
-                      <span
-                        className={`whitespace-nowrap text-[10px] font-bold transition-colors duration-150 sm:text-xs ${
-                          isActive ? "text-[#fdfdfd]" : "text-[#fdfdfd]/40 group-hover:text-[#fdfdfd]/70"
-                        }`}
-                      >
-                        {yearSpan(c, true)}
-                      </span>
-                      <span className="hidden max-w-full truncate text-[10px] text-[#fdfdfd]/40 sm:block">
-                        {c.company.split(" ")[0]}
-                      </span>
+                      {isActive ? (
+                        <motion.span
+                          key="label"
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="whitespace-nowrap rounded-full bg-[#3d38f5] px-3 py-1 text-xs font-bold text-[#fdfdfd] sm:text-sm"
+                        >
+                          {yearSpan(c, true)}
+                        </motion.span>
+                      ) : (
+                        <span className={`block h-2 w-2 rounded-full transition-colors duration-200 ${isPast ? "bg-[#3d38f5]" : "bg-[#fdfdfd]/30"}`} />
+                      )}
                     </button>
                   </li>
                 );
