@@ -6,11 +6,13 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import leadcardBg from "../../imports/project-bg/leadcard.webp";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
+import faheenBg from "../../imports/project-bg/faheen-sea-moss.webp";
 
 const projects = [
   { name: "MUXION", index: "01", tag: "Services & Learning", copy: "Hire me for product design work, or learn my process hands-on.", chips: ["UI/UX", "Product design", "Courses"], domain: "muxion.in", href: "https://muxion.in", cta: "Work with me", bg: muxionBg },
   { name: "DESNIO SENSE", index: "02", tag: "E-commerce brand", copy: "My own merch store, designed and run end to end, from catalogue to checkout.", chips: ["E-commerce", "Branding", "Custom orders"], domain: "desniosense.com", href: "https://desniosense.com", cta: "Shop merch", bg: desniosenseBg },
   { name: "LEADCARD", index: "03", tag: "SaaS use case", copy: "Turn the business cards you collect at events into leads, in about ten seconds a person.", chips: ["SaaS", "Android", "Google Sheets"], domain: "mariamparvez.github.io/leadcard", href: "https://mariamparvez.github.io/leadcard/", cta: "View use case", bg: leadcardBg },
+  { name: "FAHEEN", index: "04", tag: "CPaaS product", copy: "A CPaaS product in development, featuring a sea moss shop as a demo for conversational shopping.", chips: ["In development", "Chatbot builder"], domain: "mariamparvez.github.io/Faheen", href: "https://mariamparvez.github.io/Faheen/builder.html", cta: "Open builder", bg: faheenBg, featuredImage: true },
 ];
 
 /**
@@ -136,12 +138,11 @@ export function Hero() {
 
       <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-8 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div className="mb-5 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="text-[#3d38f5] text-xs font-bold tracking-[0.2em] uppercase mb-2">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
-          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-  {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative w-[86%] shrink-0 snap-start  p-px md:w-auto bg-gradient-to-br from-[#3d38f5]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+          <motion.div className="mb-5 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="mb-2 text-xs font-light uppercase tracking-[0.2em] text-[#fdfdfd]">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
+          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+  {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className="group relative w-[86%] shrink-0 snap-start p-px md:w-auto bg-gradient-to-br from-[#3d38f5]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)] transition-transform duration-300 hover:-translate-y-1">
   <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} — ${p.domain}`} className="relative isolate block h-full min-h-[230px] overflow-hidden  bg-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d38f5] md:min-h-[270px]">
-                {/* Project image at 20% so the type stays readable */}
-                <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20 grayscale transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-30" />
+                <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className={`absolute inset-0 -z-10 h-full w-full object-cover transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 ${p.featuredImage ? "opacity-65 group-hover:opacity-80" : "opacity-20 grayscale group-hover:opacity-30"}`} />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-[#3d38f5]/25" />
                 <span aria-hidden="true" className="absolute -bottom-6 -right-2 -z-10 text-[8rem] md:text-[10rem] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(253,253,253,0.12)]">{p.index}</span>
                 <div className="relative flex h-full min-h-[230px] flex-col gap-3 p-5 md:min-h-[270px] md:gap-4 md:p-6">
