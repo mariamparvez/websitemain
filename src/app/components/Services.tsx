@@ -6,13 +6,10 @@ const services = [
   { title: "Design Systems", desktop: [50, 9], mobile: [50, 7], tilt: -7 },
   { title: "SaaS Products", desktop: [71, 15], mobile: [75, 18], tilt: 7 },
   { title: "Frontend Development", desktop: [82, 33], mobile: [75, 28], tilt: -6 },
-  { title: "Healthcare", desktop: [86, 53], mobile: [76, 38], tilt: 7 },
-  { title: "Videos", desktop: [79, 76], mobile: [76, 72], tilt: -8 },
-  { title: "E-commerce", desktop: [63, 89], mobile: [74, 82], tilt: 5 },
-  { title: "Reels", desktop: [40, 90], mobile: [50, 94], tilt: -6 },
-  { title: "Fintech", desktop: [22, 78], mobile: [25, 82], tilt: 7 },
-  { title: "CPaaS Systems", desktop: [14, 54], mobile: [25, 72], tilt: -6 },
-  { title: "Backend Development", desktop: [18, 33], mobile: [25, 28], tilt: 6 },
+  { title: "Healthcare", desktop: [82, 67], mobile: [76, 72], tilt: 7 },
+  { title: "E-commerce", desktop: [65, 88], mobile: [50, 89], tilt: 5 },
+  { title: "Fintech", desktop: [35, 88], mobile: [25, 72], tilt: 7 },
+  { title: "CPaaS Systems", desktop: [15, 54], mobile: [25, 31], tilt: -6 },
   { title: "Websites", desktop: [30, 15], mobile: [25, 18], tilt: -7 },
 ];
 
