@@ -49,6 +49,7 @@ export function Services() {
           {services.map(({ title, desktop, mobile, tilt }, index) => (
             <li
               key={title}
+              data-keep-round
               className="services-orbit__pill absolute flex items-center justify-center rounded-full border border-[#8582ff] bg-[#3d38f5] px-3 py-2 text-center font-semibold leading-tight text-white sm:px-5 sm:py-3"
               style={{
                 "--pill-x": `${desktop[0]}%`,
