@@ -5,7 +5,7 @@ import "./Services.css";
 const services = [
   { title: "Design Systems", desktop: [50, 9], mobile: [50, 7], tilt: -7 },
   { title: "SaaS Products", desktop: [71, 15], mobile: [75, 18], tilt: 7 },
-  { title: "Frontend Development", desktop: [82, 33], mobile: [75, 28], tilt: -6 },
+  { title: "Frontend Development", desktop: [83, 30], mobile: [75, 32], tilt: -6 },
   { title: "Healthcare", desktop: [82, 67], mobile: [76, 72], tilt: 7 },
   { title: "E-commerce", desktop: [65, 88], mobile: [50, 89], tilt: 5 },
   { title: "Fintech", desktop: [35, 88], mobile: [25, 72], tilt: 7 },

@@ -1,6 +1,6 @@
 .services-section {
-  height: 80vh;
-  height: 80svh;
+  height: 60vh;
+  height: 60svh;
 }
 
 .services-orbit {
@@ -46,7 +46,7 @@
   }
 }
 
-@media (max-height: 540px) {
+@media (max-height: 650px) {
   .services-orbit__intro h2 {
     margin-bottom: .2rem;
     font-size: clamp(1rem, 5vh, 1.75rem);
@@ -59,6 +59,24 @@
 
   .services-orbit__intro a {
     font-size: clamp(.625rem, 2.7vh, 1rem);
+  }
+}
+
+@media (max-width: 550px) and (max-height: 650px) {
+  .services-orbit__pill {
+    max-width: 46%;
+    padding: .25rem .55rem;
+  }
+}
+
+@media (max-height: 540px) {
+  .services-orbit__intro h2 {
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .services-orbit__pill {
+    padding-inline: .65rem;
   }
 }
 
