@@ -11,10 +11,10 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Mariam Parvez – UI/UX Designer & Product Design Lead | SaaS, CPaaS, Fintech",
-  description = "Mariam Parvez is a UI/UX designer and product design lead in Chennai, India with 8+ years designing and building SaaS, CPaaS, fintech, healthcare and e-commerce apps, plus web and graphic design.",
+  title = "Mariam Parvez | UI/UX Designer & Frontend Developer",
+  description = "Mariam Parvez is a UI/UX designer, product design lead and frontend developer in Chennai, India. Explore her portfolio, projects and official photos.",
   keywords = "Mariam Parvez, Mariam Parvez UI UX designer, Mariam Parvez Chennai, UI UX designer, UI/UX designer Chennai, UX designer India, product designer, product design lead, graphic designer, web designer, SaaS product designer, CPaaS UX designer, fintech UX designer, healthcare UX designer, e-commerce UX designer, enterprise UX, design systems, Muxion",
-  canonicalUrl = "https://mariamparvez.in",
+  canonicalUrl = "https://mariamparvez.in/",
   ogImage = "https://mariamparvez.in/og-image.png",
   ogType = "website",
   isArtPage = false,
@@ -70,7 +70,7 @@ export function SEO({
           name: "Mariam Parvez",
           alternateName: ["Mariam", "The M Impact", "themimpact"],
           url: "https://mariamparvez.in",
-          image: "https://mariamparvez.in/og-image.png",
+          image: "https://mariamparvez.in/images/mariam-parvez-ui-ux-designer-chennai.jpg",
           jobTitle: [
             "UI/UX Design Lead",
             "Product Designer",

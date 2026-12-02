@@ -2,13 +2,7 @@ import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
 
-const photos = [
-  { src: "/images/mariam-parvez-ui-ux-designer-chennai.jpg", alt: "Mariam Parvez, UI/UX designer in Chennai", caption: "Mariam Parvez, UI/UX designer and product design lead, Chennai" },
-  { src: "/images/mariam-parvez-speaking-at-design-event.jpg", alt: "Mariam Parvez speaking at a design event", caption: "Mariam Parvez speaking at a design event" },
-  { src: "/images/mariam-parvez-product-design-lead.jpg", alt: "Mariam Parvez, product design lead", caption: "Mariam Parvez, product design lead" },
-  { src: "/images/mariam-parvez-designer-with-paintbrushes.jpg", alt: "Mariam Parvez, designer, with paintbrushes", caption: "Mariam Parvez, designer, in her studio" },
-  { src: "/images/mariam-parvez-portrait.jpg", alt: "Portrait of Mariam Parvez", caption: "Portrait of Mariam Parvez" },
-];
+import photos from "./portfolio-photos.json";
 
 export function PhotosPage() {
   return (

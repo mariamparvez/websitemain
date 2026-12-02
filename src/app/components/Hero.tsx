@@ -47,18 +47,24 @@ function PhotoMosaic() {
           return (
             <motion.span
               key={i}
-              className="absolute"
-              style={{
-                ...style,
-                backgroundImage: `url(${heroPhoto})`,
-                // The photo covers rows 1–2 only (a 4×2 area); row 0 holds no photo.
-                backgroundSize: `${(COLS / w) * 100}% ${(PHOTO_ROWS / h) * 100}%`,
-                backgroundPosition: `${COLS - w ? (t.c / (COLS - w)) * 100 : 0}% ${PHOTO_ROWS - h ? ((t.r - 1) / (PHOTO_ROWS - h)) * 100 : 0}%`,
-              }}
+              className="absolute overflow-hidden"
+              style={style}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay }}
-            />
+            >
+              <img
+                src={heroPhoto}
+                alt={t.c === 1 && t.r === 1 ? "Mariam Parvez, UI/UX designer and frontend developer in Chennai" : ""}
+                className="absolute max-w-none object-fill"
+                style={{
+                  width: `${(COLS / w) * 100}%`,
+                  height: `${(PHOTO_ROWS / h) * 100}%`,
+                  left: `${(-t.c / w) * 100}%`,
+                  top: `${(-(t.r - 1) / h) * 100}%`,
+                }}
+              />
+            </motion.span>
           );
         }
         return (
