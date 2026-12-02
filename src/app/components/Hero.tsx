@@ -6,13 +6,13 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import leadcardBg from "../../imports/project-bg/leadcard.webp";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
-import faheenBg from "../../imports/project-bg/faheen-sea-moss.webp";
+import faheenBg from "../../imports/project-bg/faheen-builder.webp";
 
 const projects = [
   { name: "MUXION", index: "01", tag: "Services & Learning", copy: "Hire me for product design work, or learn my process hands-on.", chips: ["UI/UX", "Product design", "Courses"], domain: "muxion.in", href: "https://muxion.in", cta: "Work with me", bg: muxionBg },
   { name: "DESNIO SENSE", index: "02", tag: "E-commerce brand", copy: "My own merch store, designed and run end to end, from catalogue to checkout.", chips: ["E-commerce", "Branding", "Custom orders"], domain: "desniosense.com", href: "https://desniosense.com", cta: "Shop merch", bg: desniosenseBg },
   { name: "LEADCARD", index: "03", tag: "SaaS use case", copy: "Turn the business cards you collect at events into leads, in about ten seconds a person.", chips: ["SaaS", "Android", "Google Sheets"], domain: "mariamparvez.github.io/leadcard", href: "https://mariamparvez.github.io/leadcard/", cta: "View use case", bg: leadcardBg },
-  { name: "FAHEEN", index: "04", tag: "CPaaS product", copy: "A CPaaS product in development, featuring a sea moss shop as a demo for conversational shopping.", chips: ["In development", "Chatbot builder"], domain: "mariamparvez.github.io/Faheen", href: "https://mariamparvez.github.io/Faheen/builder.html", cta: "Open builder", bg: faheenBg, featuredImage: true },
+  { name: "FAHEEN", index: "04", tag: "CPaaS product", copy: "Build and preview AI chatbots for business websites, with messaging workflows in development.", chips: ["In development", "Chatbot builder"], domain: "mariamparvez.github.io/Faheen", href: "https://mariamparvez.github.io/Faheen/builder.html", cta: "Open builder", bg: faheenBg, featuredImage: true },
 ];
 
 /**
