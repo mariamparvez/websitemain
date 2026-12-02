@@ -1,7 +1,5 @@
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight } from "lucide-react";
-import { BUTTON, BUTTON_ICON } from "./button";
 import "./Services.css";
 
 const services = [
@@ -36,7 +34,7 @@ export function Services() {
   }, [visible]);
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] px-4 sm:px-6 lg:px-8">
+    <section id="services" aria-labelledby="services-heading" className="services-section overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] px-4 sm:px-6 lg:px-8">
       <div ref={sectionRef} className="services-orbit relative mx-auto max-w-6xl">
         <div className="services-orbit__intro absolute z-10 text-center">
           <h2 id="services-heading" className="mb-2 text-3xl font-bold text-[#fdfdfd] sm:text-4xl lg:text-5xl">
@@ -45,10 +43,7 @@ export function Services() {
           <p className="mb-3 text-sm leading-snug text-[#b8b8b8] sm:text-base">
             Whatever the industry, I make complicated work easy to use.
           </p>
-          <a href="#contact" className={BUTTON}>
-            Discuss a project
-            <ArrowRight className={BUTTON_ICON} />
-          </a>
+          <a href="#contact" className="font-semibold text-white underline underline-offset-4">Discuss a project</a>
         </div>
         <ul role="list" aria-label="Design and development services" className="absolute inset-0 m-0 list-none p-0" data-motion={state}>
           {services.map(({ title, desktop, mobile, tilt }, index) => (

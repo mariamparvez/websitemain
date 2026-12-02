@@ -1,5 +1,10 @@
+.services-section {
+  height: 80vh;
+  height: 80svh;
+}
+
 .services-orbit {
-  height: clamp(28rem, 46vw, 36rem);
+  height: 100%;
 }
 
 .services-orbit__intro {
@@ -16,15 +21,12 @@
   width: max-content;
   max-width: 29%;
   min-height: 2.5rem;
+  border-radius: 9999px;
   font-size: clamp(.75rem, 1.45vw, 1rem);
   transform: translate(-50%, -50%) rotate(var(--pill-tilt));
 }
 
 @media (max-width: 899px) {
-  .services-orbit {
-    height: 40rem;
-  }
-
   .services-orbit__intro {
     width: min(85%, 21rem);
   }
@@ -33,6 +35,30 @@
     --orbit-x: var(--pill-mobile-x);
     --orbit-y: var(--pill-mobile-y);
     max-width: 45%;
+  }
+}
+
+@media (max-height: 740px) {
+  .services-orbit__pill {
+    min-height: 0;
+    padding-block: clamp(.25rem, 1vh, .55rem);
+    font-size: clamp(.625rem, 1.8vh, .875rem);
+  }
+}
+
+@media (max-height: 540px) {
+  .services-orbit__intro h2 {
+    margin-bottom: .2rem;
+    font-size: clamp(1rem, 5vh, 1.75rem);
+  }
+
+  .services-orbit__intro p {
+    margin-bottom: .2rem;
+    font-size: clamp(.625rem, 2.5vh, .875rem);
+  }
+
+  .services-orbit__intro a {
+    font-size: clamp(.625rem, 2.7vh, 1rem);
   }
 }
 
