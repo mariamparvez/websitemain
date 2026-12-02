@@ -73,17 +73,17 @@
 
   @keyframes service-pill-swoosh {
     from {
-      left: 50%;
-      top: 52%;
+      left: var(--title-x);
+      top: var(--title-y);
       opacity: 0;
-      transform: translate(-50%, -50%) rotate(22deg) scale(.4);
+      transform: translate(-50%, -50%) rotate(22deg) scale(.06);
     }
 
     55% {
-      left: calc((50% + var(--orbit-x)) / 2 + 3%);
-      top: calc((52% + var(--orbit-y)) / 2 - 5%);
-      opacity: .8;
-      transform: translate(-50%, -50%) rotate(-12deg) scale(.92);
+      left: calc((var(--title-x) + var(--orbit-x)) / 2 + 4%);
+      top: calc((var(--title-y) + var(--orbit-y)) / 2 - 6%);
+      opacity: .85;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(.8);
     }
   }
 }

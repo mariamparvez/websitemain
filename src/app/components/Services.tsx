@@ -20,6 +20,7 @@ let hasPlayed = false;
 
 export function Services() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const visible = useInView(sectionRef, { once: true, amount: 0.35 });
   const [state, setState] = useState(hasPlayed ? "complete" : "waiting");
 
@@ -29,6 +30,13 @@ export function Services() {
       setState((current) => current === "waiting" ? "complete" : current);
       return;
     }
+    const orbit = sectionRef.current;
+    const heading = headingRef.current;
+    if (!orbit || !heading) return;
+    const orbitBounds = orbit.getBoundingClientRect();
+    const titleBounds = heading.getBoundingClientRect();
+    orbit.style.setProperty("--title-x", `${titleBounds.left - orbitBounds.left + titleBounds.width / 2}px`);
+    orbit.style.setProperty("--title-y", `${titleBounds.top - orbitBounds.top + titleBounds.height / 2}px`);
     hasPlayed = true;
     setState("playing");
   }, [visible]);
@@ -37,7 +45,7 @@ export function Services() {
     <section id="services" aria-labelledby="services-heading" className="services-section overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] px-4 sm:px-6 lg:px-8">
       <div ref={sectionRef} className="services-orbit relative mx-auto max-w-6xl">
         <div className="services-orbit__intro absolute z-10 text-center">
-          <h2 id="services-heading" className="mb-2 text-3xl font-bold text-[#fdfdfd] sm:text-4xl lg:text-5xl">
+          <h2 ref={headingRef} id="services-heading" className="mb-2 text-3xl font-bold text-[#fdfdfd] sm:text-4xl lg:text-5xl">
             What I design
           </h2>
           <p className="mb-3 text-sm leading-snug text-[#b8b8b8] sm:text-base">
