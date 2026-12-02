@@ -1,140 +1,73 @@
-import { motion, useScroll, useTransform } from "motion/react";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { BUTTON, BUTTON_ICON } from "./button";
-import { Layers, RadioTower, HeartPulse, ShoppingBag, Landmark, ArrowRight } from "lucide-react";
-import { useRef } from "react";
-import { Link } from "react-router";
-import parallaxBg from 'figma:asset/089d4811ef31488112e1cf08c729f30084a51a92.png';
-import { ParticlesBackground } from "./ParticlesBackground";
+import "./Services.css";
 
-const services: { icon: typeof Layers; title: string; description: string; link: string; linkText: string; isRoute?: boolean }[] = [
-  {
-    icon: Layers,
-    title: "SaaS Products",
-    description: "Onboarding, dashboards, roles and billing that stay clear as the product grows.",
-    link: "#contact",
-    linkText: "Discuss a project"
-  },
-  {
-    icon: RadioTower,
-    title: "CPaaS Systems",
-    description: "Messaging, voice and enterprise platforms where dense workflows become easy to run.",
-    link: "#contact",
-    linkText: "Discuss a project"
-  },
-  {
-    icon: Landmark,
-    title: "Fintech",
-    description: "Payments, banking and money tools where numbers stay clear and every action feels safe.",
-    link: "#contact",
-    linkText: "Discuss a project"
-  },
-  {
-    icon: HeartPulse,
-    title: "Healthcare",
-    description: "Patient and clinician tools where accuracy, accessibility and trust come first.",
-    link: "#contact",
-    linkText: "Discuss a project"
-  },
-  {
-    icon: ShoppingBag,
-    title: "E-commerce",
-    description: "Storefronts and checkouts designed for conversion, from first visit to repeat purchase.",
-    link: "#contact",
-    linkText: "Discuss a project"
-  }
+const services = [
+  { title: "Design Systems", desktop: [50, 9], mobile: [50, 7], tilt: -7 },
+  { title: "SaaS Products", desktop: [71, 15], mobile: [75, 18], tilt: 7 },
+  { title: "Frontend Development", desktop: [82, 33], mobile: [75, 28], tilt: -6 },
+  { title: "Healthcare", desktop: [86, 53], mobile: [76, 38], tilt: 7 },
+  { title: "Videos", desktop: [79, 76], mobile: [76, 72], tilt: -8 },
+  { title: "E-commerce", desktop: [63, 89], mobile: [74, 82], tilt: 5 },
+  { title: "Reels", desktop: [40, 90], mobile: [50, 94], tilt: -6 },
+  { title: "Fintech", desktop: [22, 78], mobile: [25, 82], tilt: 7 },
+  { title: "CPaaS Systems", desktop: [14, 54], mobile: [25, 72], tilt: -6 },
+  { title: "Backend Development", desktop: [18, 33], mobile: [25, 28], tilt: 6 },
+  { title: "Websites", desktop: [30, 15], mobile: [25, 18], tilt: -7 },
 ];
+
+let hasPlayed = false;
 
 export function Services() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  
-  // Parallax scroll effect
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-    layoutEffect: false
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [0.2, 0.6, 0.8, 0.6, 0.2]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.2, 1, 1.2]);
+  const visible = useInView(sectionRef, { once: true, amount: 0.35 });
+  const [state, setState] = useState(hasPlayed ? "complete" : "waiting");
+
+  useEffect(() => {
+    if (!visible) return;
+    if (hasPlayed) {
+      setState((current) => current === "waiting" ? "complete" : current);
+      return;
+    }
+    hasPlayed = true;
+    setState("playing");
+  }, [visible]);
 
   return (
-    <section ref={sectionRef} id="services" className="relative pt-10 pb-10 overflow-hidden bg-[#121212] border-t-2 border-[#fdfdfd]/15" style={{ position: 'relative' }}>
-      <ParticlesBackground />
-      <div className="relative z-10 max-w-7xl mx-auto mb-0 px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 text-[#fdfdfd]">
+    <section id="services" aria-labelledby="services-heading" className="overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] px-4 sm:px-6 lg:px-8">
+      <div ref={sectionRef} className="services-orbit relative mx-auto max-w-6xl">
+        <div className="services-orbit__intro absolute z-10 text-center">
+          <h2 id="services-heading" className="mb-2 text-3xl font-bold text-[#fdfdfd] sm:text-4xl lg:text-5xl">
             What I design
           </h2>
-          <p className="text-[#b8b8b8] text-base md:text-lg max-w-2xl mx-auto">
+          <p className="mb-3 text-sm leading-snug text-[#b8b8b8] sm:text-base">
             Whatever the industry, I make complicated work easy to use.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 pb-0 mb-0">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="group relative"
-              >
-  <div className="relative bg-[#121212] border-2 border-[#fdfdfd]/15  p-5 h-full overflow-hidden transition-all duration-300 hover:border-[#3d38f5] hover:scale-105 flex flex-col">
-                  {/* Large Background Icon */}
-                  <div className="absolute -right-6 -bottom-6 opacity-5 pointer-events-none">
-                    <Icon className="w-40 h-40 lg:w-48 lg:h-48 text-[#3d38f5]" />
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="relative text-lg lg:text-xl font-bold mb-2 text-[#fdfdfd]">
-                    {service.title}
-                  </h3>
-                  <p className="relative text-[#d6d6d6] text-sm mb-4 leading-snug flex-grow">
-                    {service.description}
-                  </p>
-
-                  {/* Link */}
-                  {service.isRoute ? (
-                    <motion.div className="mt-auto flex justify-end">
-                      <Link
-                        to={service.link}
-                        className={BUTTON}
-                      >
-                        {service.linkText}
-                        <ArrowRight className={BUTTON_ICON} />
-                      </Link>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      className="mt-auto flex justify-end"
-                    >
-                      <motion.a
-                        href={service.link}
-                        target={service.link.startsWith("#") ? undefined : "_blank"}
-                        rel={service.link.startsWith("#") ? undefined : "noopener noreferrer"}
-                        className={BUTTON}
-                      >
-                        {service.linkText}
-                        <ArrowRight className={BUTTON_ICON} />
-                      </motion.a>
-                    </motion.div>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
+          <a href="#contact" className={BUTTON}>
+            Discuss a project
+            <ArrowRight className={BUTTON_ICON} />
+          </a>
         </div>
+        <ul role="list" aria-label="Design and development services" className="absolute inset-0 m-0 list-none p-0" data-motion={state}>
+          {services.map(({ title, desktop, mobile, tilt }, index) => (
+            <li
+              key={title}
+              className="services-orbit__pill absolute flex items-center justify-center rounded-full border border-[#8582ff] bg-[#3d38f5] px-3 py-2 text-center font-semibold leading-tight text-white sm:px-5 sm:py-3"
+              style={{
+                "--pill-x": `${desktop[0]}%`,
+                "--pill-y": `${desktop[1]}%`,
+                "--pill-mobile-x": `${mobile[0]}%`,
+                "--pill-mobile-y": `${mobile[1]}%`,
+                "--pill-tilt": `${tilt}deg`,
+                "--pill-delay": `${index * 34}ms`,
+              } as CSSProperties}
+            >
+              {title}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
