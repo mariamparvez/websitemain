@@ -24,6 +24,7 @@ type Chapter = {
   company: string;
   note?: string;
   range: string;
+  rangeOnOneLine?: boolean;
   year: number;
   month: number; // 0-indexed start month
   months: number; // length of the role in months (for the month strip)
@@ -107,6 +108,7 @@ const chapters: Chapter[] = [
       { name: "Catalyst Media FZE", image: catalystLogo, background: "#3d38f5" },
     ],
     range: "Jul 2024 – Mar 2025",
+    rangeOnOneLine: true,
     year: 2024,
     month: 6,
     months: 8,
@@ -152,7 +154,7 @@ const fullRange = (c: Chapter) => {
   return (
     <>
       {expand(from)} –
-      <br />
+      {c.rangeOnOneLine ? " " : <br />}
       {expand(to)}
     </>
   );
@@ -230,7 +232,7 @@ function PageFront({ chapter, index, total, portrait }: { chapter: Chapter; inde
 
   const details = (
     <div className="flex min-w-0 flex-col">
-      <div className="text-[34px] font-black leading-[1.15] tracking-[-0.01em]" style={{ color: INK }}>
+      <div className={`font-black leading-[1.15] tracking-[-0.01em] ${chapter.rangeOnOneLine ? "whitespace-nowrap text-[30px]" : "text-[34px]"}`} style={{ color: INK }}>
         {fullRange(chapter)}
       </div>
       <div className="mt-8 space-y-6">
