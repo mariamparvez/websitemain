@@ -42,7 +42,6 @@ const projects = [
     href: "https://mariamparvez.github.io/Faheen/builder.html",
     cta: "Open builder",
     image: faheenBg,
-    backgroundArtwork: true,
   },
 ];
 
@@ -192,19 +191,15 @@ export function Hero() {
                 transition={{ delay: index * 0.07 }}
                 className="group relative isolate flex w-[min(82%,18rem)] shrink-0 snap-start flex-col overflow-hidden border border-[#fdfdfd]/20 bg-[#121212] transition-colors hover:border-[#fdfdfd]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#fdfdfd] lg:w-auto"
               >
-                {project.backgroundArtwork ? (
-                  <div aria-hidden="true" className="h-[4.5rem] shrink-0">
-                    <img src={project.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
-                    <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#17112b]/85 to-[#3d38f5]/15" />
-                  </div>
-                ) : (
+                <div className="h-[4.5rem] shrink-0">
                   <img
                     src={project.image}
                     alt={project.imageAlt ?? ""}
                     loading="lazy"
-                    className="h-[4.5rem] w-full shrink-0 border-b border-[#fdfdfd]/15 object-cover"
+                    className="absolute inset-0 -z-20 size-full object-cover"
                   />
-                )}
+                  <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#17112b]/85 to-[#3d38f5]/15" />
+                </div>
                 <div className="flex flex-1 flex-col gap-1.5 p-3">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#fdfdfd]/65">
                     <span>{project.tag}</span>
