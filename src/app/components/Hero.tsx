@@ -3,16 +3,48 @@ import { BUTTON, BUTTON_ICON } from "./button";
 import { getYearsOfExperience } from "../utils/experience";
 import heroPhoto from "../../imports/hero/mariam.webp";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import leadcardBg from "../../imports/project-bg/leadcard.webp";
+import leadcardBg from "../../imports/project-bg/leadcard-dashboard.webp";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
 import faheenBg from "../../imports/project-bg/faheen-builder.webp";
 
 const projects = [
-  { name: "MUXION", index: "01", tag: "Services & Learning", copy: "Hire me for product design work, or learn my process hands-on.", chips: ["UI/UX", "Product design", "Courses"], domain: "muxion.in", href: "https://muxion.in", cta: "Work with me", bg: muxionBg },
-  { name: "DESNIO SENSE", index: "02", tag: "E-commerce brand", copy: "My own merch store, designed and run end to end, from catalogue to checkout.", chips: ["E-commerce", "Branding", "Custom orders"], domain: "desniosense.com", href: "https://desniosense.com", cta: "Shop merch", bg: desniosenseBg },
-  { name: "LEADCARD", index: "03", tag: "SaaS use case", copy: "Turn the business cards you collect at events into leads, in about ten seconds a person.", chips: ["SaaS", "Android", "Google Sheets"], domain: "mariamparvez.github.io/leadcard", href: "https://mariamparvez.github.io/leadcard/", cta: "View use case", bg: leadcardBg },
-  { name: "FAHEEN", index: "04", tag: "CPaaS product", copy: "Build and preview AI chatbots for business websites, with messaging workflows in development.", chips: ["In development", "Chatbot builder"], domain: "mariamparvez.github.io/Faheen", href: "https://mariamparvez.github.io/Faheen/builder.html", cta: "Open builder", bg: faheenBg, featuredImage: true },
+  {
+    name: "MUXION",
+    tag: "Services & learning",
+    copy: "Product design services and hands-on courses.",
+    href: "https://muxion.in",
+    cta: "Work with me",
+    image: muxionBg,
+  },
+  {
+    name: "DESNIO SENSE",
+    tag: "E-commerce brand",
+    copy: "My merch store, from catalogue to checkout.",
+    href: "https://desniosense.com",
+    cta: "Shop merch",
+    image: desniosenseBg,
+  },
+  {
+    name: "LEADCARD",
+    tag: "SaaS use case",
+    copy: "Turn event business cards into leads in seconds.",
+    href: "https://mariamparvez.github.io/leadcard/",
+    cta: "View use case",
+    image: leadcardBg,
+    imageAlt: "Illustration of a communications dashboard and mobile chat",
+  },
+  {
+    name: "FAHEEN",
+    tag: "CPaaS product",
+    status: "In development",
+    copy: "Build and preview AI chatbots for business websites.",
+    href: "https://mariamparvez.github.io/Faheen/builder.html",
+    cta: "Open builder",
+    image: faheenBg,
+    imageAlt: "Faheen chatbot builder with a live chat preview",
+    imagePosition: "object-[center_30%]",
+  },
 ];
 
 /**
@@ -136,28 +168,50 @@ export function Hero() {
         </div>
       </section>
 
-      <section id="recent-projects" className="relative overflow-hidden bg-[#121212] py-8 sm:py-16 md:py-20 border-t-2 border-[#fdfdfd]/15">
+      <section id="recent-projects" className="relative overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] py-7 sm:py-10">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div className="mb-5 sm:mb-9 text-center" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><p className="mb-2 text-xs font-light uppercase tracking-[0.2em] text-[#fdfdfd]">Independent ventures</p><h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-none tracking-tight text-[#fdfdfd]">Recent projects</h2></motion.div>
-          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
-  {projects.map((p, i) => <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }} className={`group relative w-[86%] shrink-0 snap-start p-px md:w-auto transition-transform duration-300 hover:-translate-y-1 ${p.featuredImage ? "border border-[#fdfdfd]/25" : "bg-gradient-to-br from-[#3d38f5]/60 via-[#fdfdfd]/10 to-[#3d38f5]/50 shadow-[0_24px_60px_-30px_rgba(61,56,245,0.8)]"}`}>
-  <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} — ${p.domain}`} className={`relative isolate h-full min-h-[230px] overflow-hidden bg-[#121212] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d38f5] md:min-h-[270px] ${p.featuredImage ? "flex flex-col" : "block"}`}>
-                {p.featuredImage ? (
-                  <img src={p.bg} alt="Faheen chatbot builder with a live chat preview" width="960" height="640" loading="lazy" className="aspect-[3/2] w-full shrink-0 border-b border-[#fdfdfd]/25 object-cover" />
-                ) : (
-                  <>
-                    <img src={p.bg} alt="" aria-hidden="true" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20 grayscale transition-[opacity,scale] duration-700 ease-out group-hover:scale-105 group-hover:opacity-30" />
-                    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-[#3d38f5]/25" />
-                    <span aria-hidden="true" className="absolute -bottom-6 -right-2 -z-10 text-[8rem] md:text-[10rem] leading-none font-black text-transparent [-webkit-text-stroke:1.5px_rgba(253,253,253,0.12)]">{p.index}</span>
-                  </>
-                )}
-                <div className={`relative flex min-h-[230px] flex-col gap-3 p-5 md:min-h-[270px] md:gap-4 md:p-6 ${p.featuredImage ? "flex-1" : "h-full"}`}>
-  <div className="flex items-center justify-between gap-2"><span className={`inline-flex whitespace-nowrap items-center gap-1.5 border border-[#fdfdfd]/20 px-2.5 py-1 text-[10px] font-semibold text-[#fdfdfd] sm:text-xs ${p.featuredImage ? "bg-[#121212]" : "bg-[#121212]/50 backdrop-blur-sm"}`}><span className="h-1.5 w-1.5  bg-[#3d38f5]" />{p.tag}</span><span className="h-9 w-9 shrink-0  border border-[#fdfdfd]/40 text-[#fdfdfd] flex items-center justify-center transition-[background-color,color,rotate] duration-300 group-hover:bg-[#fdfdfd] group-hover:text-[#121212] group-hover:rotate-45"><ArrowUpRight className="w-4 h-4" /></span></div>
-  <div className="mt-auto"><h3 className="font-black text-[#fdfdfd] leading-[0.95] tracking-[-0.03em] text-[clamp(1.75rem,3.2vw,2.75rem)]">{p.name}</h3><p className="mt-3 text-base leading-snug text-[#fdfdfd]/80 max-w-[34ch]">{p.copy}</p><div className="flex flex-wrap gap-2 pt-4">{p.chips.map((c) => <span key={c} className=" border border-[#fdfdfd]/20 bg-[#121212]/40 px-3 py-1 text-xs font-semibold text-[#fdfdfd]/85">{c}</span>)}</div></div>
-                  <div className="flex items-center justify-between gap-3 border-t border-[#fdfdfd]/15 pt-3"><span className="truncate text-xs md:text-sm font-semibold text-[#fdfdfd]/60">{p.domain}</span><span className="inline-flex shrink-0 items-center gap-1.5 text-xs md:text-sm font-bold text-[#fdfdfd]">{p.cta}<ArrowUpRight className="w-4 h-4" /></span></div>
+          <motion.div
+            className="mb-5 text-center"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <p className="mb-2 text-xs font-light uppercase tracking-[0.2em] text-[#fdfdfd]">Independent ventures</p>
+            <h2 className="text-3xl font-black leading-none tracking-tight text-[#fdfdfd] sm:text-4xl md:text-5xl">Recent projects</h2>
+          </motion.div>
+          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 scrollbar-hide sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
+            {projects.map((project, index) => (
+              <motion.a
+                key={project.name}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name} — ${project.cta}`}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.07 }}
+                className="group flex w-[min(82%,18rem)] shrink-0 snap-start flex-col overflow-hidden border border-[#fdfdfd]/20 bg-[#121212] transition-colors hover:border-[#fdfdfd]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#fdfdfd] lg:w-auto"
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt ?? ""}
+                  loading="lazy"
+                  className={`h-[4.5rem] w-full shrink-0 border-b border-[#fdfdfd]/15 object-cover ${project.imagePosition ?? ""}`}
+                />
+                <div className="flex flex-1 flex-col gap-1.5 p-3">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#fdfdfd]/65">
+                    <span>{project.tag}</span>
+                    {project.status && <span className="text-[#fdfdfd]/85">{project.status}</span>}
+                  </p>
+                  <h3 className="text-lg font-black leading-tight text-[#fdfdfd]">{project.name}</h3>
+                  <p className="text-sm leading-snug text-[#fdfdfd]/80">{project.copy}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[#fdfdfd] group-hover:underline">
+                    {project.cta}<ArrowUpRight className="size-3.5" />
+                  </span>
                 </div>
-              </a>
-            </motion.div>)}
+              </motion.a>
+            ))}
           </div>
         </div>
       </section>
