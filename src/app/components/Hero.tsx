@@ -3,10 +3,10 @@ import { BUTTON, BUTTON_ICON } from "./button";
 import { getYearsOfExperience } from "../utils/experience";
 import heroPhoto from "../../imports/hero/mariam.webp";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import leadcardBg from "../../imports/project-bg/leadcard-dashboard.webp";
+import leadcardBg from "../../imports/project-bg/leadcard.webp";
 import muxionBg from "../../imports/project-bg/muxion.webp";
 import desniosenseBg from "../../imports/project-bg/desniosense.webp";
-import faheenBg from "../../imports/project-bg/faheen-builder.webp";
+import faheenBg from "../../imports/project-bg/faheen-placeholder.webp";
 
 const projects = [
   {
@@ -32,7 +32,7 @@ const projects = [
     href: "https://mariamparvez.github.io/leadcard/",
     cta: "View use case",
     image: leadcardBg,
-    imageAlt: "Illustration of a communications dashboard and mobile chat",
+    imageAlt: "Two people exchanging contact information at an event",
   },
   {
     name: "FAHEEN",
@@ -42,8 +42,7 @@ const projects = [
     href: "https://mariamparvez.github.io/Faheen/builder.html",
     cta: "Open builder",
     image: faheenBg,
-    imageAlt: "Faheen chatbot builder with a live chat preview",
-    imagePosition: "object-[center_30%]",
+    backgroundArtwork: true,
   },
 ];
 
@@ -191,14 +190,21 @@ export function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.07 }}
-                className="group flex w-[min(82%,18rem)] shrink-0 snap-start flex-col overflow-hidden border border-[#fdfdfd]/20 bg-[#121212] transition-colors hover:border-[#fdfdfd]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#fdfdfd] lg:w-auto"
+                className="group relative isolate flex w-[min(82%,18rem)] shrink-0 snap-start flex-col overflow-hidden border border-[#fdfdfd]/20 bg-[#121212] transition-colors hover:border-[#fdfdfd]/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#fdfdfd] lg:w-auto"
               >
-                <img
-                  src={project.image}
-                  alt={project.imageAlt ?? ""}
-                  loading="lazy"
-                  className={`h-[4.5rem] w-full shrink-0 border-b border-[#fdfdfd]/15 object-cover ${project.imagePosition ?? ""}`}
-                />
+                {project.backgroundArtwork ? (
+                  <div aria-hidden="true" className="h-[4.5rem] shrink-0">
+                    <img src={project.image} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
+                    <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#17112b]/85 to-[#3d38f5]/15" />
+                  </div>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt ?? ""}
+                    loading="lazy"
+                    className="h-[4.5rem] w-full shrink-0 border-b border-[#fdfdfd]/15 object-cover"
+                  />
+                )}
                 <div className="flex flex-1 flex-col gap-1.5 p-3">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#fdfdfd]/65">
                     <span>{project.tag}</span>
