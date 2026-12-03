@@ -1,5 +1,5 @@
 .services-section {
-  --services-padding: clamp(.5rem, 1.1vh, .875rem);
+  --services-padding: clamp(1.75rem, 4.5vh, 3rem);
   height: calc(60vh + 2 * var(--services-padding));
   height: calc(60svh + 2 * var(--services-padding));
   padding-block: var(--services-padding);
