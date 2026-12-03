@@ -8,7 +8,6 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getYearsOfExperience } from "../utils/experience";
 import deloitteLogo from "../../imports/company-logos/deloitte.webp";
-import netaxisLogo from "../../imports/company-logos/netaxis.webp";
 import yocoLogo from "../../imports/company-logos/yoco.webp";
 import insoftLogo from "../../imports/company-logos/insoft.webp";
 import prodaptLogo from "../../imports/company-logos/prodapt.webp";
@@ -36,6 +35,7 @@ type Chapter = {
   image?: string;
   /** Company logo, shown on a white disc in the round frame. */
   logo?: string;
+  clientLogos?: { name: string; image: string; background?: string }[];
   /** Background colour for logo artwork that comes on its own coloured panel. */
   logoFill?: string;
   cta?: { label: string; href: string };
@@ -73,27 +73,19 @@ const chapters: Chapter[] = [
     ],
   },
   {
-    company: "Netaxis IT Solutions",
-    highlight: "Built responsive web experiences with HTML, CSS and JavaScript.",
-    logo: netaxisLogo,
-    range: "Sep 2020 – Nov 2021",
-    year: 2020,
-    month: 8,
-    months: 14,
-    duration: "1 year 2 months",
-    roles: [{ title: "Web Designer", dates: "Sep 2020 – Nov 2021" }],
-  },
-  {
     company: "YOCO Labs",
-    highlight: "Designed CCTV software interfaces for usability, workflow efficiency and adoption.",
+    highlight: "Built responsive web experiences with HTML, CSS and JavaScript. Designed CCTV software interfaces for usability, workflow efficiency and adoption.",
     logo: yocoLogo,
     note: "Private Limited",
-    range: "Nov 2021 – Sep 2022",
-    year: 2021,
-    month: 10,
-    months: 10,
-    duration: "10 months",
-    roles: [{ title: "UI/UX Designer & Developer", dates: "Nov 2021 – Sep 2022" }],
+    range: "Sep 2020 – Sep 2022",
+    year: 2020,
+    month: 8,
+    months: 24,
+    duration: "2 years",
+    roles: [
+      { title: "Web Designer", dates: "Sep 2020 – Nov 2021" },
+      { title: "UI/UX Designer & Developer", dates: "Nov 2021 – Sep 2022" },
+    ],
   },
   {
     company: "InSoft.com",
@@ -107,27 +99,22 @@ const chapters: Chapter[] = [
     roles: [{ title: "Senior UI/UX Designer & Developer", dates: "Sep 2022 – Jul 2024" }],
   },
   {
-    company: "ACTE Technologies",
-    highlight: "Mentored designers and developers through UI/UX and frontend programmes, with AI-assisted workflows.",
-    logo: acteLogo,
-    range: "Jul 2024 – Jan 2025",
+    company: "Freelance",
+    note: "ACTE Technologies and Catalyst Media FZE",
+    highlight: "Mentored designers and developers through UI/UX and frontend programmes with AI-assisted workflows. Designed and built a website for a Sharjah-based agency serving international clients.",
+    clientLogos: [
+      { name: "ACTE Technologies", image: acteLogo },
+      { name: "Catalyst Media FZE", image: catalystLogo, background: "#3d38f5" },
+    ],
+    range: "Jul 2024 – Mar 2025",
     year: 2024,
     month: 6,
-    months: 6,
-    duration: "6 months",
-    roles: [{ title: "UI/UX Designer Coach & Trainer", dates: "Jul 2024 – Jan 2025" }],
-  },
-  {
-    company: "Catalyst Media FZE",
-    highlight: "Designed and built the company website for this Sharjah, UAE agency, for international clients.",
-    logo: catalystLogo,
-    logoFill: "#3d38f5",
-    range: "Jan 2025 – Mar 2025",
-    year: 2025,
-    month: 0,
-    months: 2,
-    duration: "2 months",
-    roles: [{ title: "Primary Web & Graphic Designer", dates: "Jan 2025 – Mar 2025" }],
+    months: 8,
+    duration: "8 months",
+    roles: [
+      { title: "UI/UX Designer Coach & Trainer", dates: "Jul 2024 – Jan 2025" },
+      { title: "Primary Web & Graphic Designer", dates: "Jan 2025 – Mar 2025" },
+    ],
   },
   {
     company: "Prodapt",
@@ -185,6 +172,17 @@ const BLUE_SOFT = BLUE; // large primary type, softened for comfort
 /* ------------------------------------------------------------------ */
 
 function Scene({ chapter }: { chapter: Chapter }) {
+  if (chapter.clientLogos) {
+    return (
+      <div className="grid h-full w-full grid-rows-2 bg-white">
+        {chapter.clientLogos.map(({ name, image, background }) => (
+          <div key={name} className="grid min-h-0 place-items-center border-b border-[#e5e5e5] last:border-b-0" style={{ background }}>
+            <img src={image} alt={`${name} logo`} className="max-h-[76%] w-[72%] object-contain" draggable={false} />
+          </div>
+        ))}
+      </div>
+    );
+  }
   if (chapter.logo) {
     return chapter.logoFill ? (
       <div className="grid h-full w-full place-items-center" style={{ background: chapter.logoFill }}>

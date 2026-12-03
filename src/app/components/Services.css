@@ -1,6 +1,8 @@
 .services-section {
-  height: 60vh;
-  height: 60svh;
+  --services-padding: clamp(.5rem, 1.1vh, .875rem);
+  height: calc(60vh + 2 * var(--services-padding));
+  height: calc(60svh + 2 * var(--services-padding));
+  padding-block: var(--services-padding);
 }
 
 .services-orbit {
