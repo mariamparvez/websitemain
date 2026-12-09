@@ -387,7 +387,7 @@ export function ExperienceTimeline() {
   const [portrait, setPortrait] = useState(false);
   const [scale, setScale] = useState(0.6);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end 0.85"] });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     const next = Math.min(chapters.length - 1, Math.max(0, Math.floor(p * chapters.length * 0.999)));
@@ -415,7 +415,7 @@ export function ExperienceTimeline() {
     const el = sectionRef.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = el.offsetHeight - window.innerHeight;
+    const travel = el.offsetHeight - window.innerHeight * 0.85;
     const target = top + ((i + 0.5) / chapters.length) * travel;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
@@ -433,9 +433,9 @@ export function ExperienceTimeline() {
         id="experience"
         aria-label="Experience"
         className="relative border-t border-white/10 bg-[#121212]"
-        style={{ height: `calc(100vh + ${(chapters.length - 1) * STEP_VH}vh)` }}
+        style={{ height: `calc(85vh + ${(chapters.length - 1) * STEP_VH}vh)` }}
       >
-        <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
+        <div className="sticky top-0 flex h-[85vh] flex-col overflow-hidden">
           {/* Soft desk-lamp light behind the calendar */}
           <div
             aria-hidden
