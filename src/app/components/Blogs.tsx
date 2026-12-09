@@ -1,10 +1,10 @@
 import { motion } from "motion/react";
 import { BUTTON, BUTTON_ICON } from "./button";
 import { ArrowRight } from "lucide-react";
-import blogHeroImg from "../../imports/blog-colour.webp";
+import blogHeroImg from "../../imports/blog-colour-crop.webp";
 
-import blog2Img from "figma:asset/8295654486b1ab4e4e84e9b32063d37890ee3303.png";
-import blog3Img from "figma:asset/5310a1d936833a9c8391005bd7219b7b7b79a6d7.png";
+import blog2Img from "../../imports/blog-ice-cream.webp";
+import blog3Img from "../../imports/blog-simplicity.webp";
 
 const posts = [
   {
@@ -56,7 +56,7 @@ export function Blogs() {
               className="group relative flex w-[82%] shrink-0 snap-start flex-col overflow-hidden border border-[#fdfdfd]/15 bg-[#121212] transition-colors duration-200 hover:border-[#3d38f5] md:w-auto"
             >
               <div className="h-36 shrink-0 overflow-hidden md:h-40 lg:h-44">
-                <img src={post.image} alt={post.alt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${i === 0 ? "object-left" : ""}`} />
+                <img src={post.image} alt={post.alt} loading="lazy" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105`} />
               </div>
               <div className="flex flex-1 flex-col p-4 md:p-5">
                 <h3 className="mb-1.5 text-lg font-bold leading-snug text-[#fdfdfd] md:text-xl">{post.title}</h3>

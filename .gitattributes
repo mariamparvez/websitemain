@@ -154,3 +154,6 @@ src/imports/hero/*.webp !filter !diff !merge binary
 public/*.png !filter !diff !merge binary
 public/images/*.jpg !filter !diff !merge binary
 src/imports/blog-colour.webp !filter !diff !merge binary
+src/imports/blog-ice-cream.webp !filter !diff !merge binary
+src/imports/blog-simplicity.webp !filter !diff !merge binary
+src/imports/blog-colour-crop.webp !filter !diff !merge binary
