@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 import { VantaTrunk } from "./VantaTrunk";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
@@ -79,57 +79,91 @@ const testimonials = [
   }
 ];
 
+const COUNT = testimonials.length;
+const STEP = 360 / COUNT;
+
 export function Testimonials() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const scroll = (direction: number) => trackRef.current?.scrollBy({ left: direction * 432, behavior: "smooth" });
+  const [index, setIndex] = useState(0); // unbounded so the ring always turns the short way
+  const [paused, setPaused] = useState(false);
+  const [cardW, setCardW] = useState(360);
+
+  useEffect(() => {
+    const fit = () => setCardW(window.innerWidth < 640 ? Math.min(280, window.innerWidth * 0.7) : window.innerWidth < 1024 ? 320 : 360);
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setIndex((i) => i + 1), 5000);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  // Radius that keeps neighbouring cards just touching on the ring
+  const radius = Math.round((cardW + 24) / (2 * Math.tan(Math.PI / COUNT)));
+  const active = ((index % COUNT) + COUNT) % COUNT;
 
   return (
-    <section id="testimonials" className="relative overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212] py-8">
+    <section id="testimonials" className="relative flex h-[70svh] min-h-[520px] flex-col overflow-hidden border-t-2 border-[#fdfdfd]/15 bg-[#121212]">
       <VantaTrunk />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-6 md:mb-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-black tracking-tight text-[#fdfdfd] mb-3"
-          >
-            Testimonials
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-[#b8b8b8] max-w-2xl mx-auto"
-          >
-            What people say about working with me
-          </motion.p>
-        </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-6 text-center sm:px-6 md:pt-8 lg:px-8">
+        <h2 className="mb-2 text-3xl font-black tracking-tight text-[#fdfdfd] md:text-5xl">Testimonials</h2>
+        <p className="mx-auto max-w-2xl text-lg text-[#b8b8b8]">What people say about working with me</p>
+      </div>
 
-        <div className="relative">
-          <div ref={trackRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-visible scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-  {testimonials.map((testimonial, index) => <motion.article key={testimonial.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .04 }} className="relative flex min-h-[240px] w-[min(82vw,400px)] shrink-0 snap-start flex-col border border-[#3d38f5]/80 bg-[#121212] p-4">
-              <Quote className="absolute right-4 top-4 h-9 w-9 text-[#3d38f5]/15" strokeWidth={1.2} />
-              <div className="flex items-center gap-3">
-                {testimonial.image ? (
-                  <img src={testimonial.image} alt={testimonial.name} className="h-10 w-10 border-2 border-[#3d38f5] object-cover" />
-                ) : (
-                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#3d38f5] text-sm font-bold text-[#fdfdfd]">
-                    {testimonial.name.split(" ").map(name => name[0]).join("")}
-                  </span>
-                )}
-                <div>
-                  <h4 className="font-bold text-[#fdfdfd]">{testimonial.name}</h4>
-                  <p className="mt-1 text-xs text-[#b8b8b8]">{testimonial.role}</p>
+      <div
+        className="relative z-10 flex-1 [perspective:1800px]"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        aria-roledescription="carousel"
+        aria-label="Testimonials"
+      >
+        <motion.div
+          className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]"
+          style={{ width: cardW, height: "min(300px, 42svh)", marginLeft: -cardW / 2, translateY: "-50%", z: -radius }}
+          animate={{ rotateY: -index * STEP }}
+          transition={{ type: "spring", duration: 0.9, bounce: 0 }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.05}
+          onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 40) setIndex((i) => i + (info.offset.x < 0 ? 1 : -1)); }}
+        >
+          {testimonials.map((t, i) => {
+            const diff = Math.abs(((i - active + COUNT + COUNT / 2) % COUNT) - COUNT / 2);
+            return (
+              <article
+                key={t.name}
+                aria-hidden={i !== active}
+                onClick={() => setIndex((cur) => cur + (((i - active + COUNT + COUNT / 2) % COUNT) - COUNT / 2 | 0))}
+                className="absolute inset-0 flex cursor-pointer flex-col border border-[#fdfdfd]/15 bg-[#181818] p-5 transition-opacity duration-500 [backface-visibility:hidden]"
+                style={{ transform: `rotateY(${i * STEP}deg) translateZ(${radius}px)`, opacity: diff < 0.5 ? 1 : diff < 1.5 ? 0.55 : diff < 2.5 ? 0.15 : 0 }}
+              >
+                <Quote className="absolute right-4 top-4 h-8 w-8 text-[#3d38f5]/25" strokeWidth={1.2} />
+                <div className="flex items-center gap-3">
+                  {t.image ? (
+                    <img src={t.image} alt={t.name} className="h-10 w-10 border-2 border-[#3d38f5] object-cover" draggable={false} />
+                  ) : (
+                    <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#3d38f5] text-sm font-bold text-[#fdfdfd]">
+                      {t.name.split(" ").map((n) => n[0]).join("")}
+                    </span>
+                  )}
+                  <div className="text-left">
+                    <h4 className="font-bold text-[#fdfdfd]">{t.name}</h4>
+                    <div className="mt-0.5 text-xs text-[#b8b8b8]">{t.role}</div>
+                  </div>
                 </div>
-              </div>
-              <p className="mt-4 text-[15px] leading-6 text-[#d6d6d6]">{testimonial.text}</p>
-            </motion.article>)}
-          </div>
-          <div className="mt-5 flex justify-end gap-2"><button onClick={() => scroll(-1)} aria-label="Previous testimonials" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/20 text-[#fdfdfd]"><ChevronLeft className="h-4 w-4" /></button><button onClick={() => scroll(1)} aria-label="Next testimonials" className="grid h-9 w-9 place-items-center border border-[#fdfdfd]/20 text-[#fdfdfd]"><ChevronRight className="h-4 w-4" /></button></div>
-        </div>
+                <div className="mt-4 overflow-y-auto pr-1 text-left text-[14px] leading-6 text-[#d6d6d6] scrollbar-hide">{t.text}</div>
+              </article>
+            );
+          })}
+        </motion.div>
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-center gap-3 px-4 pb-6 sm:px-6 md:pb-8 lg:px-8">
+        <button onClick={() => setIndex((i) => i - 1)} aria-label="Previous testimonial" className="grid h-10 w-10 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:bg-[#fdfdfd]/10"><ChevronLeft className="h-4 w-4" /></button>
+        <span className="min-w-14 text-center text-sm tabular-nums text-[#b8b8b8]">{active + 1} / {COUNT}</span>
+        <button onClick={() => setIndex((i) => i + 1)} aria-label="Next testimonial" className="grid h-10 w-10 place-items-center border border-[#fdfdfd]/25 text-[#fdfdfd] transition-colors hover:bg-[#fdfdfd]/10"><ChevronRight className="h-4 w-4" /></button>
       </div>
     </section>
   );
