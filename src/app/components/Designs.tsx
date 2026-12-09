@@ -104,7 +104,7 @@ export function Designs() {
             alt={item.alt}
             draggable={false}
             className="pointer-events-none absolute w-[132px] -translate-x-1/2 -translate-y-1/2 border border-[#fdfdfd]/20 object-cover shadow-[0_20px_40px_-12px_rgba(0,0,0,.8)] sm:w-[170px] md:w-[200px]"
-            style={{ left: item.x, top: item.y, zIndex: i, aspectRatio: "4 / 5" }}
+            style={{ left: item.x, top: item.y, zIndex: i, aspectRatio: "1 / 1" }}
             initial={{ opacity: 0, scale: 0.86, rotate: item.rotate - 4 }}
             animate={{ opacity: 1, scale: 1, rotate: item.rotate }}
             exit={{ opacity: 0 }}
