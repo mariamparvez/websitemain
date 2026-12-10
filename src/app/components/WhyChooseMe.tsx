@@ -44,12 +44,12 @@ export function WhyChooseMe() {
             </h2>
 
             <p className="text-base md:text-lg text-[#d6d6d6] leading-relaxed text-justify">
-              I'm a UI/UX designer and developer with{" "}
+              I'm a frontend developer with{" "}
               <span className="text-[#3d38f5] font-semibold">{getYearsOfExperience()}+ years of experience</span>{" "}
               creating high-retention digital products. As a{" "}
-              <span className="text-[#3d38f5] font-semibold">Lead Developer Designer at Prodapt</span>,
-              I design intuitive, user-centered experiences that drive engagement and real impact,
-              while mentoring aspiring designers through{" "}
+              <span className="text-[#3d38f5] font-semibold">Lead Frontend Developer at Prodapt</span>,
+              I build fast, accessible interfaces that drive engagement and real impact,
+              while mentoring aspiring developers through{" "}
               <a
                 href="https://muxion.in"
                 target="_blank"
@@ -81,7 +81,7 @@ export function WhyChooseMe() {
                   <Code className="w-6 h-6 text-[#fdfdfd]" />
                 </div>
                 <div className="text-2xl font-black text-[#fdfdfd]">Lead</div>
-                <div className="text-sm text-[#b8b8b8] font-medium">Developer Designer</div>
+                <div className="text-sm text-[#b8b8b8] font-medium">Frontend Developer</div>
               </motion.div>
 
               <motion.div

@@ -7,7 +7,7 @@ const base = readFileSync("dist/index.html", "utf8");
 const site = JSON.parse(readFileSync(".figma/make/site.json", "utf8"));
 const photos = JSON.parse(readFileSync("src/app/pages/portfolio-photos.json", "utf8"));
 const routes = {
-  photos: ["Photos of Mariam Parvez – UI/UX Designer, Chennai", "Official photos of Mariam Parvez, UI/UX designer and product design lead in Chennai, India."],
+  photos: ["Photos of Mariam Parvez – Frontend Developer, Chennai", "Official photos of Mariam Parvez, frontend developer in Chennai, India."],
   art: ["Art Gallery - Mariam Parvez | Original Paintings & Artwork", "Explore Mariam Parvez's original paintings, watercolor, mandala and sketches."],
   csr: ["CSR Policy – Mariam Parvez", "Corporate social responsibility at Mariam Parvez: design education, accessibility and community work."],
   terms: ["Terms & Conditions – Mariam Parvez", "Terms and conditions for using mariamparvez.in."],

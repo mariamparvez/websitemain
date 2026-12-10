@@ -11,8 +11,8 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = "Mariam Parvez | UI/UX Designer & Frontend Developer",
-  description = "Mariam Parvez is a UI/UX designer, product design lead and frontend developer in Chennai, India, with 8+ years of experience designing and building digital products.",
+  title = "Mariam Parvez | Frontend Developer",
+  description = "Mariam Parvez is a frontend developer in Chennai, India, with 8+ years of experience building fast, accessible web apps for SaaS, CPaaS, fintech, healthcare and e-commerce products.",
   keywords = "Mariam Parvez, Mariam Parvez UI UX designer, Mariam Parvez Chennai, UI UX designer, UI/UX designer Chennai, UX designer India, product designer, product design lead, graphic designer, web designer, SaaS product designer, CPaaS UX designer, fintech UX designer, healthcare UX designer, e-commerce UX designer, enterprise UX, design systems, Muxion",
   canonicalUrl = "https://mariamparvez.in/",
   ogImage = "https://mariamparvez.in/og-image.png",
@@ -72,11 +72,10 @@ export function SEO({
           url: "https://mariamparvez.in",
           image: "https://mariamparvez.in/images/mariam-parvez-ui-ux-designer-chennai.jpg",
           jobTitle: [
-            "UI/UX Design Lead",
-            "Product Designer",
-            "UX Strategist"
+            "Frontend Developer",
+            "Lead Frontend Developer"
           ],
-          description: "UI/UX designer and product design lead in Chennai who designs and builds complex SaaS, CPaaS, fintech, healthcare and e-commerce apps that feel easy to use.",
+          description: "Frontend developer in Chennai who builds complex SaaS, CPaaS, fintech, healthcare and e-commerce apps that feel easy to use.",
           knowsAbout: [
             "UI Design",
             "UX Design",
@@ -232,7 +231,7 @@ export function SEO({
           name: "Mariam Parvez Portfolio",
           alternateName: "The M Impact",
           url: "https://mariamparvez.in",
-          description: "Official website of Mariam Parvez, UI/UX designer and product design lead in Chennai, India.",
+          description: "Official website of Mariam Parvez, frontend developer in Chennai, India.",
           author: {
             "@type": "Person",
             name: "Mariam Parvez"

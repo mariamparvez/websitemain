@@ -64,7 +64,7 @@ const GAP = 3; // px between tiles
 function PhotoMosaic() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative aspect-[4/3] w-full" role="img" aria-label="Mariam Parvez, product designer and UI/UX design lead in Chennai">
+    <div className="relative aspect-[4/3] w-full" role="img" aria-label="Mariam Parvez, frontend developer in Chennai">
       {TILES.map((t, i) => {
         const w = t.w ?? 1;
         const h = t.h ?? 1;
@@ -87,7 +87,7 @@ function PhotoMosaic() {
             >
               <img
                 src={heroPhoto}
-                alt={t.c === 1 && t.r === 1 ? "Mariam Parvez, UI/UX designer and frontend developer in Chennai" : ""}
+                alt={t.c === 1 && t.r === 1 ? "Mariam Parvez, frontend developer in Chennai" : ""}
                 className="absolute max-w-none object-fill"
                 style={{
                   width: `${(COLS / w) * 100}%`,
@@ -141,7 +141,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <span className="block">Design &amp; build</span>
+                <span className="block">Build</span>
                 <span className="block pl-[8%] text-[#3d38f5]">complex apps</span>
               </motion.span>
             </h1>
@@ -152,7 +152,7 @@ export function Hero() {
               </div>
               <div className="hidden sm:block">
                 <div className="leading-relaxed text-[#b8b8b8] text-[min(1.9vw,2svh)] lg:text-[min(1.05vw,2svh)]">
-                  UI/UX designer and developer with {getYearsOfExperience()}+ years of experience. Lead Developer Designer at Prodapt, and a mentor to designers through{" "}
+                  Frontend developer with {getYearsOfExperience()}+ years of experience. Lead Frontend Developer at Prodapt, and a mentor to developers through{" "}
                   <a href="https://muxion.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#3d38f5] underline decoration-[#3d38f5]/40 underline-offset-4 hover:decoration-[#3d38f5]">Muxion Academy</a>.
                 </div>
                 <a href="#experience" className="mt-[1.5svh] inline-block font-bold text-[#fdfdfd] underline decoration-[#fdfdfd]/40 underline-offset-4 hover:decoration-[#fdfdfd] text-[min(1.9vw,2svh)] lg:text-[min(1.05vw,2svh)]">See my experience</a>

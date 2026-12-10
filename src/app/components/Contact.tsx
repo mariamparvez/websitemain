@@ -27,7 +27,7 @@ export function Contact() {
           >
             <span aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 bg-[#3d38f5]" />
             <span aria-hidden className="absolute -left-4 -top-4 h-14 w-14 border-2 border-[#fdfdfd]/60" />
-            <img src="/images/mariam-parvez-speaking-at-design-event.jpg" alt="Mariam Parvez, UI/UX designer, speaking at a design event" loading="lazy" className="absolute inset-0 h-full w-full border-2 border-[#fdfdfd] object-cover object-[50%_20%]" />
+            <img src="/images/mariam-parvez-speaking-at-design-event.jpg" alt="Mariam Parvez, frontend developer, speaking at an event" loading="lazy" className="absolute inset-0 h-full w-full border-2 border-[#fdfdfd] object-cover object-[50%_20%]" />
             <span aria-hidden className="absolute -bottom-8 -right-4 h-4 w-4 bg-[#fdfdfd]" />
           </motion.figure>
           {/* Form, with contact details at the top */}

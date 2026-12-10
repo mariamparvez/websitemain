@@ -25,7 +25,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="text-center">
           <h3 className="mb-2 text-2xl font-bold text-[#fdfdfd] md:text-3xl">Mariam Parvez</h3>
-          <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">UI/UX Design Lead for SaaS, CPaaS, Fintech, Healthcare & E-commerce products</p>
+          <p className="mx-auto max-w-3xl text-sm font-medium text-[#b8b8b8]">Frontend Developer for SaaS, CPaaS, Fintech, Healthcare & E-commerce products</p>
           <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#b8b8b8]">
             <span>© {currentYear} Mariam Parvez</span>
           </div>

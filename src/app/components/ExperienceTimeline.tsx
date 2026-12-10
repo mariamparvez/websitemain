@@ -83,8 +83,8 @@ const chapters: Chapter[] = [
     months: 24,
     duration: "2 years",
     roles: [
-      { title: "Web Designer", dates: "Sep 2020 – Nov 2021" },
-      { title: "UI/UX Designer & Developer", dates: "Nov 2021 – Sep 2022" },
+      { title: "Web Developer", dates: "Sep 2020 – Nov 2021" },
+      { title: "Frontend Developer", dates: "Nov 2021 – Sep 2022" },
     ],
   },
   {
@@ -96,7 +96,7 @@ const chapters: Chapter[] = [
     month: 8,
     months: 22,
     duration: "1 year 10 months",
-    roles: [{ title: "Senior UI/UX Designer & Developer", dates: "Sep 2022 – Jul 2024" }],
+    roles: [{ title: "Senior Frontend Developer", dates: "Sep 2022 – Jul 2024" }],
   },
   {
     company: "Freelance",
@@ -112,7 +112,7 @@ const chapters: Chapter[] = [
     months: 8,
     duration: "8 months",
     roles: [
-      { title: "UI/UX Designer Coach & Trainer", dates: "Jul 2024 – Jan 2025" },
+      { title: "Frontend Development Coach & Trainer", dates: "Jul 2024 – Jan 2025" },
       { title: "Primary Web & Graphic Designer", dates: "Jan 2025 – Mar 2025" },
     ],
   },
@@ -126,7 +126,7 @@ const chapters: Chapter[] = [
     month: 2,
     months: monthsSince(2025, 2),
     duration: formatDuration(monthsSince(2025, 2)),
-    roles: [{ title: "Lead UI/UX Designer, Developer & Product Designer", dates: "Mar 2025 – Present" }],
+    roles: [{ title: "Lead Frontend Developer", dates: "Mar 2025 – Present" }],
   },
 ];
 
