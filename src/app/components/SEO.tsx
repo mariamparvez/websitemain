@@ -111,9 +111,16 @@ export function SEO({
             "https://www.pinterest.co.uk/themariamparvez/",
             "https://medium.com/@themariamparvez",
             "https://github.com/mariamparvez",
-            "https://www.desniosense.com/about.html"
+            "https://www.desniosense.com/about.html",
+            "https://www.muxion.in/about"
           ],
           worksFor: [
+            {
+              "@type": "Organization",
+              "@id": "https://www.muxion.in/#muxion",
+              name: "MUXION",
+              url: "https://www.muxion.in/"
+            },
             {
               "@type": "Organization",
               name: "The M Impact"
