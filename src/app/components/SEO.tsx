@@ -13,7 +13,7 @@ interface SEOProps {
 export function SEO({
   title = "Mariam Parvez | Frontend Developer",
   description = "Mariam Parvez is a frontend developer in Chennai, India, with 8+ years of experience building fast, accessible web apps for SaaS, CPaaS, fintech, healthcare and e-commerce products.",
-  keywords = "Mariam Parvez, Mariam Parvez UI UX designer, Mariam Parvez Chennai, UI UX designer, UI/UX designer Chennai, UX designer India, product designer, product design lead, graphic designer, web designer, SaaS product designer, CPaaS UX designer, fintech UX designer, healthcare UX designer, e-commerce UX designer, enterprise UX, design systems, Muxion",
+  keywords = "Mariam Parvez, Mariam Parvez UI UX designer, Mariam Parvez Chennai, UI UX designer, UI/UX designer Chennai, UX designer India, product designer, product design lead, graphic designer, web designer, SaaS product designer, CPaaS UX designer, fintech UX designer, healthcare UX designer, e-commerce UX designer, enterprise UX, design systems, Muxion, Desnio Sense, DesnioSense",
   canonicalUrl = "https://mariamparvez.in/",
   ogImage = "https://mariamparvez.in/og-image.png",
   ogType = "website",
@@ -67,6 +67,7 @@ export function SEO({
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
+          "@id": "https://mariamparvez.in/#person",
           name: "Mariam Parvez",
           alternateName: ["Mariam", "The M Impact", "themimpact"],
           url: "https://mariamparvez.in",
@@ -108,12 +109,24 @@ export function SEO({
             "https://x.com/themariamparvez",
             "https://www.linkedin.com/in/themariamparvez/",
             "https://www.pinterest.co.uk/themariamparvez/",
-            "https://medium.com/@themariamparvez"
+            "https://medium.com/@themariamparvez",
+            "https://github.com/mariamparvez",
+            "https://www.desniosense.com/about.html"
           ],
-          worksFor: {
-            "@type": "Organization",
-            name: "The M Impact"
-          },
+          worksFor: [
+            {
+              "@type": "Organization",
+              name: "The M Impact"
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.desniosense.com/#organization",
+              name: "Desnio Sense",
+              alternateName: "DesnioSense",
+              url: "https://www.desniosense.com/",
+              founder: { "@id": "https://mariamparvez.in/#person" }
+            }
+          ],
           address: {
             "@type": "PostalAddress",
             addressLocality: "Chennai",
