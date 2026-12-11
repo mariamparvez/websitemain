@@ -8,6 +8,7 @@ const socials = [
   { label: "Dribbble", href: "https://dribbble.com/themariamparvez", icon: <Dribbble /> },
   { label: "Instagram", href: "https://www.instagram.com/themimpact/", icon: <Instagram /> },
   { label: "Medium", href: "https://medium.com/@themariamparvez", icon: <span className="text-[10px] font-black leading-none">M</span> },
+  { label: "MUXION", href: "https://www.muxion.in/", icon: <span className="text-[9px] font-black leading-none">Mx</span> },
 ];
 
 const legal = [
