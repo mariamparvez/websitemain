@@ -1,0 +1,2 @@
+# Film frames are stored directly in git (not LFS)
+*.webp !filter !diff !merge binary
