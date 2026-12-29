@@ -1,3 +1,2 @@
-# The film and music are stored directly in git (not LFS)
+# The film is stored directly in git (not LFS)
 *.webp !filter !diff !merge binary
-*.mp3 !filter !diff !merge binary

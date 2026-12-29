@@ -5,9 +5,9 @@
   const wait = root.querySelector('[data-wait]'), dim = root.querySelector('[data-dim]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rise = [...root.querySelectorAll('[data-rise]')].map((el) => ({ el, far: +el.dataset.rise }));
-  const TAIL = 0.27; // share of the scroll given to the words after the film
+  const TAIL = 0.3; // share of the scroll given to the words after the film
   const film = window.mountFilm(canvas);
-  let caps = [], at = 0, speed = 0, last = 0, still = 0, dirty = true, total = 0, tail = 0, cover = 0;
+  let caps = [], at = 0, speed = 0, last = 0, still = 0, dirty = true, total = 0, tail = 0, cover = 0, forward = true, lastScroll = 0;
 
   root.addEventListener('scroll', () => { dirty = true; }, { passive: true });
   film.onProgress = (p) => { wait.textContent = 'Setting up the classroom… ' + Math.round(p * 100) + '%'; };
@@ -24,13 +24,16 @@
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const view = root.clientHeight, max = contact.offsetTop - view;
-    let goal = Math.min(1, root.scrollTop / max) * total;
+    const top = Math.min(1, root.scrollTop / max);
+    if (top !== lastScroll) { forward = top > lastScroll; lastScroll = top; }
+    const part = top / (1 - TAIL);
+    let goal = part <= 1 ? film.pictureAt(part * film.steps, forward) : film.last + (part - 1) * (1 - TAIL) / TAIL * tail;
     still = goal === film.goal ? still + dt : 0; film.goal = goal;
     if (still > 0.12) goal = Math.round(goal); // come to rest on one sharp picture
     const before = at;
     if (calm.matches) { at = Math.round(goal); speed = 0; }
     else { // a soft spring: speeds up and slows down gradually, never overshoots
-      const w = 7, gap = at - goal, c = speed + w * gap, e = Math.exp(-w * dt);
+      const w = 6.5, gap = at - goal, c = speed + w * gap, e = Math.exp(-w * dt);
       at = goal + (gap + c * dt) * e; speed = (speed - w * c * dt) * e;
       if (Math.abs(goal - at) < 0.01 && Math.abs(speed) < 0.05) { at = goal; speed = 0; }
     }

@@ -16,7 +16,7 @@ body{margin:0;background:#2a1a10;color:#fff6e6;font-family:'Hanken Grotesk',syst
 h1,h2,.name{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0}
 [data-scroll]{position:relative;height:100dvh;overflow:hidden auto;outline:none}
 .stage{position:sticky;top:0;height:100dvh;overflow:hidden}
-.road{height:2700vh}
+.road{height:1750vh}
 canvas{will-change:transform;position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(28,15,8,.7),rgba(28,15,8,0) 130px),linear-gradient(to top,rgba(28,15,8,.88),rgba(28,15,8,.55) 28%,rgba(28,15,8,0) 62%)}
 [data-dim]{position:absolute;inset:0;background:#1c0f08;opacity:0;pointer-events:none}
@@ -45,8 +45,7 @@ input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid r
 textarea{resize:vertical;min-height:130px}
 form .btn{justify-self:start;padding:0 24px}
 .trap{display:none}
-[data-music]{gap:8px}[data-music] i{display:flex;align-items:flex-end;gap:2px;height:14px}[data-music] i b{width:3px;height:5px;border-radius:1px;background:currentColor}[data-music][aria-pressed=true] i b{animation:beat 1.8s ease-in-out infinite alternate}[data-music] i b:nth-child(2){animation-delay:-.7s!important;height:9px}[data-music] i b:nth-child(3){animation-delay:-1.2s!important}@keyframes beat{to{height:14px}}@media(prefers-reduced-motion:reduce){[data-music] i b{animation:none!important}}
-@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 11px;font-size:14px}[data-music] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 11px;font-size:14px}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){[data-cap]{bottom:28px}[data-cap] h1{font-size:44px}[data-cap] h2{font-size:28px}}
 </style>
 </head>
@@ -73,7 +72,7 @@ form .btn{justify-self:start;padding:0 24px}
 <div data-cap data-from="+0.575" data-to="+0.775"><p>In 2026, as the design world pivoted to AI,</p><h2>I set out to grasp every part of it, by building project after project.</h2></div>
 <div data-cap data-from="+0.78" data-to="+0.97"><p>Then I started networking,</p><h2>and freelancing for clients that include MNCs.</h2></div>
 <div data-wait role="status">Setting up the classroom…</div>
-<header class="bar"><div class="name">Mariam Parvez</div><nav><button class="btn line" type="button" data-music aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Play music</span></button><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
+<header class="bar"><div class="name">Mariam Parvez</div><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
 </div>
 <div class="road"></div>
 <section class="contact" id="contact"><div>
@@ -90,8 +89,7 @@ form .btn{justify-self:start;padding:0 24px}
 </div>
 </main>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:48px 24px;background:#2a1a10">This film needs JavaScript. <a style="color:#fff6e6" href="for-bots.html">Read the story as text</a>.</p></noscript>
-<script src="js/film.js?v=3"></script>
-<script src="js/story.js?v=3"></script>
-<script src="js/music.js?v=3"></script>
+<script src="js/film.js?v=4"></script>
+<script src="js/story.js?v=4"></script>
 </body>
 </html>

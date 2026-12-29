@@ -1,11 +1,13 @@
-const DIR = 'film-3/'; // rename the folder whenever its pictures change, so browsers never mix old and new
-// Plays the film picture by picture. film.json lists the pictures: [file number, second in the film, shot number].
-// FOCUS: for each shot, what a tall phone screen should look at, across the picture 0..1. Several numbers = pan between them.
-const FOCUS = [[.47, .5, .54], .44, .36, [.46, .6], .55, .5, .5, .64, .33, .45, .57, .35, .74, .36, .52, .52, .52, .5, [.36, .8], .72, .55, .62, .4, .45, .5, [.33, .36, .4], .5, .52, [.2, .68], .42, .62, .42];
+const DIR = 'film-4/'; // rename the folder whenever its pictures change, so browsers never mix old and new
+// Plays the film picture by picture. film.json lists the pictures: [file number, second in the film, shot number, may scrolling stop here].
+// FOCUS: [second, where Mariam is across the picture 0..1], so tall phone screens keep her in view.
+const FOCUS = [[0, .5], [.33, .43], [1, .43], [1.33, .5], [1.67, .5], [2, .45], [2.6, .42], [2.67, .3], [3, .42], [3.33, .43], [3.67, .48], [4, .55], [4.2, .55], [4.33, .56], [4.67, .55], [5, .48], [5.33, .5], [5.67, .45], [6, .4], [6.33, .6], [6.67, .68], [6.95, .3], [7.12, .3], [7.33, .45], [7.5, .45], [7.58, .6], [7.8, .52], [8, .32], [8.33, .4], [8.4, .55], [9, .4], [9.33, .42], [9.67, .42], [10, .4], [10.33, .5], [10.67, .48], [11, .45], [11.33, .5], [12.33, .5], [12.67, .65], [13, .5], [13.33, .45], [13.67, .55], [14, .42], [14.33, .4], [14.67, .5], [15, .5], [15.33, .5], [15.67, .5], [16, .55], [16.33, .6], [16.8, .6], [17, .5], [17.33, .64], [17.8, .64], [18, .45], [18.33, .4], [19, .35], [19.33, .45], [20, .45], [21, .45], [21.33, .5], [21.67, .52], [22, .5], [22.33, .42], [23, .42], [23.4, .42], [24, .5], [24.67, .5], [25, .55], [25.33, .5], [25.67, .4], [26, .55], [26.33, .74], [26.5, .74], [26.66, .74], [27, .45], [27.3, .45]];
 
-function focusAt(shot, p) {
-  const f = [].concat(FOCUS[shot] ?? 0.5), i = p * (f.length - 1), k = Math.min(Math.floor(i), f.length - 1);
-  return k + 1 < f.length ? f[k] + (f[k + 1] - f[k]) * (i - k) : f[k];
+function focusAt(t) {
+  let i = 1;
+  while (i < FOCUS.length - 1 && FOCUS[i][0] < t) i++;
+  const [a, xa] = FOCUS[i - 1], [b, xb] = FOCUS[i];
+  return xa + (xb - xa) * Math.max(0, Math.min(1, (t - a) / (b - a)));
 }
 
 window.mountFilm = function (canvas) {
@@ -15,7 +17,7 @@ window.mountFilm = function (canvas) {
   const START = small ? 24 : 48;  // pictures needed before the story begins
   let frames = [], blobs = [], loading = [], bitmaps = new Map(), decoding = new Set();
   let at = 0, speed = 0, step = 1, active = 0, got = 0, begin, fail;
-  const FADE = 520; // when the shot changes, one picture melts into the next in this many ms, however slowly you scroll
+  const FADE = 380; // when the shot changes, one picture melts into the next in this many ms, however slowly you scroll
   const before = document.createElement('canvas'), beforeCtx = before.getContext('2d', { alpha: false });
   let shown = -1, fadeFrom = 0;
   const film = { last: 0, changed: true, onProgress: null };
@@ -70,18 +72,37 @@ window.mountFilm = function (canvas) {
   film.loaded = (async () => {
     const r = await fetch(DIR + 'film.json');
     if (!r.ok) throw new Error('load');
-    const all = (await r.json()).pictures.map(([n, t, shot]) => ({ t, shot, url: DIR +  String(n).padStart(4, '0') + '.webp' }));
-    frames = small ? all.filter((f, i) => i % 2 === 0 || i === all.length - 1 || f.shot !== all[i - 1].shot) : all;
-    const spans = {};
-    frames.forEach((f, i) => { (spans[f.shot] = spans[f.shot] || [i, i])[1] = i; });
-    frames.forEach((f, i) => { const [a, b] = spans[f.shot]; f.x = focusAt(f.shot, b > a ? (i - a) / (b - a) : 0); });
+    const all = (await r.json()).pictures.map(([n, t, shot, rest]) => ({ t, shot, rest, x: focusAt(t), url: DIR +  String(n).padStart(4, '0') + '.webp' }));
+    frames = small ? all.filter((f, i) => i % 2 === 0 || !f.rest || i === all.length - 1 || f.shot !== all[i - 1].shot) : all;
+    const raw = frames.map((f) => f.x);
+    frames.forEach((f, i) => { let sum = 0, w = 0; for (let k = -4; k <= 4; k++) if (raw[i + k] !== undefined && frames[i + k].shot === f.shot) { const g = Math.exp(-k * k / 8); sum += raw[i + k] * g; w += g; } f.x = sum / w; });
     film.last = frames.length - 1;
+    // Scroll distance: one step per picture where scrolling may stop; a whole camera move takes only MOVE steps, because it plays itself.
+    const MOVE = small ? 2 : 3;
+    let u = 0;
+    for (let i = 0; i < frames.length; i++) {
+      if (frames[i].rest) { frames[i].u = u++; continue; }
+      let e = i; while (!frames[e].rest) e++;
+      for (let k = i; k < e; k++) frames[k].u = u + MOVE * (k - i) / (e - i);
+      u += MOVE; i = e - 1;
+    }
+    film.steps = frames[film.last].u;
     const ready = new Promise((ok, no) => { begin = ok; fail = no; });
     pump();
     return ready;
   })();
 
   film.indexAt = (t) => { let i = 0; while (i < film.last && frames[i].t < t) i++; return i; };
+
+  // The picture for a scroll distance. Inside a camera move, the answer is the end of the move in the direction of travel.
+  film.pictureAt = (steps, forward) => {
+    let lo = 0, hi = film.last;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (frames[m].u < steps) lo = m + 1; else hi = m; }
+    if (frames[lo].rest && (lo === 0 || frames[lo - 1].rest)) return lo ? lo - Math.min(1, Math.max(0, frames[lo].u - steps)) : 0;
+    if (forward) { while (!frames[lo].rest) lo++; return lo; }
+    if (frames[lo].rest && frames[lo].u <= steps + 0.001) return lo;
+    lo--; while (!frames[lo].rest) lo--; return lo;
+  };
 
   // position: where in the film we are. perSecond: how fast we are moving, in pictures.
   film.seek = (position, perSecond) => {
@@ -110,6 +131,7 @@ window.mountFilm = function (canvas) {
     if (a < 0) a = b; if (b < 0) b = a;
     let f = a === b ? 0 : (at - a) / (b - a);
     if (frames[a].shot !== frames[b].shot) { if (f > 0.5) a = b; b = a; f = 0; } // never mix two shots by position
+    if (!frames[a].rest || !frames[b].rest) { if (f > 0.5) a = b; b = a; f = 0; } // camera moves play as the video's own frames
     const shot = frames[a].shot;
     if (shown !== -1 && shot !== shown && before.width) {
       beforeCtx.drawImage(canvas, 0, 0); fadeFrom = now;
