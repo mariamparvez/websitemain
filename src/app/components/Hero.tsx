@@ -39,7 +39,7 @@ const projects = [
     tag: "CPaaS product",
     status: "In development",
     copy: "Build and preview AI chatbots for business websites.",
-    href: "https://mariamparvez.github.io/Faheen/builder.html",
+    href: "https://faheen.mariamparvez.in/builder.html",
     cta: "Open builder",
     image: faheenBg,
   },
