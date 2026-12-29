@@ -1,4 +1,4 @@
-// Plays the film picture by picture. film/film.json lists when each picture happens, in seconds.
+// Plays the film picture by picture. film/film.json lists the pictures: [file number, second in the film].
 // FOCUS: [second, where Mariam is across the picture 0..1], so tall phone screens keep her in view.
 const FOCUS = [[0, .5], [.33, .43], [1, .43], [1.33, .5], [1.67, .5], [2, .45], [2.6, .42], [2.67, .3], [3, .42], [3.33, .43], [3.67, .48], [4, .55], [4.2, .55], [4.33, .56], [4.67, .55], [5, .48], [5.33, .5], [5.67, .45], [6, .4], [6.33, .6], [6.67, .68], [7, .35], [7.33, .45], [7.6, .62], [7.72, .62], [8, .32], [8.33, .4], [8.4, .55], [9, .4], [9.33, .42], [9.67, .42], [10, .4], [10.33, .5], [10.67, .48], [11, .45], [11.33, .5], [12.33, .5], [12.67, .65], [13, .5], [13.33, .45], [13.67, .55], [14, .42], [14.33, .4], [14.67, .5], [15, .5], [15.33, .5], [15.67, .5], [16, .55], [16.33, .6], [16.8, .6], [17, .5], [17.33, .62], [17.67, .56], [18, .45], [18.33, .4], [19, .35], [19.33, .45], [20, .45], [21, .45], [21.33, .5], [21.67, .52], [22, .5], [22.33, .42], [23, .42], [23.4, .42], [24, .5], [24.67, .5], [25, .55], [25.33, .5], [25.67, .4], [26, .55], [26.33, .74], [26.5, .74], [26.66, .74], [27, .45], [27.3, .45]];
 
@@ -12,10 +12,10 @@ function focusAt(t) {
 window.mountFilm = function (canvas) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const small = Math.min(screen.width, screen.height) < 600 || (navigator.connection && navigator.connection.saveData);
-  const KEEP = small ? 10 : 24;   // pictures kept ready on each side of the current one
+  const KEEP = small ? 14 : 30;   // pictures kept ready around the current one
   const START = small ? 24 : 48;  // pictures needed before the story begins
   let frames = [], blobs = [], loading = [], bitmaps = new Map(), decoding = new Set();
-  let at = 0, tilt = [0, 0], active = 0, got = 0, begin, fail;
+  let at = 0, speed = 0, step = 1, active = 0, got = 0, begin, fail;
   const film = { last: 0, changed: true, onProgress: null };
 
   async function fetchPicture(i) {
@@ -31,7 +31,7 @@ window.mountFilm = function (canvas) {
     if (!blobs[i]) { if (got < START) fail(new Error('load')); loading[i] = false; return; }
     got++;
     if (got <= START && film.onProgress) film.onProgress(got / START);
-    decode(i);
+    prepare();
     if (got === START) begin();
     pump();
   }
@@ -44,22 +44,36 @@ window.mountFilm = function (canvas) {
       if (active < 8 && back >= 0 && !loading[back]) fetchPicture(back);
     }
   }
+
+  const reach = () => KEEP * step;
   async function decode(i) {
-    if (!blobs[i] || bitmaps.has(i) || decoding.has(i) || Math.abs(i - at) > KEEP) return;
     decoding.add(i);
     try {
       const b = await createImageBitmap(blobs[i]);
-      if (Math.abs(i - at) > KEEP + 4) b.close(); else { bitmaps.set(i, b); film.changed = true; }
-    } finally { decoding.delete(i); }
+      if (Math.abs(i - at) > reach() + 8) b.close(); else { bitmaps.set(i, b); film.changed = true; }
+    } catch (e) { /* tried again on the next pass */ } finally { decoding.delete(i); prepare(); }
+  }
+  // Get pictures ready in the order they will be needed, mostly in the direction of travel.
+  // When someone scrolls fast, only every 2nd, 4th or 8th picture is used, evenly, so nothing stalls.
+  function prepare() {
+    const dir = speed < 0 ? -1 : 1, base = Math.round(at / step) * step;
+    const want = (i) => i >= 0 && i < frames.length && blobs[i] && !bitmaps.has(i) && !decoding.has(i);
+    for (let d = 0; d < KEEP && decoding.size < 6; d++) {
+      const ahead = base + dir * d * step, behind = base - dir * Math.ceil(d / 3) * step;
+      if (want(ahead)) decode(ahead);
+      if (decoding.size < 6 && want(behind)) decode(behind);
+    }
   }
 
   film.loaded = (async () => {
     const r = await fetch('film/film.json');
     if (!r.ok) throw new Error('load');
-    const all = (await r.json()).times.map((t, i) => ({ t, x: focusAt(t), url: 'film/' + String(i).padStart(4, '0') + '.webp' }));
+    const all = (await r.json()).pictures.map(([n, t]) => ({ t, x: focusAt(t), url: 'film/' + String(n).padStart(4, '0') + '.webp' }));
     frames = small ? all.filter((f, i) => i % 2 === 0 || i === all.length - 1) : all;
+    // Let the phone framing drift gently instead of turning corners.
+    const raw = frames.map((f) => f.x);
+    frames.forEach((f, i) => { let sum = 0, w = 0; for (let k = -14; k <= 14; k++) if (raw[i + k] !== undefined) { const g = Math.exp(-k * k / 72); sum += raw[i + k] * g; w += g; } f.x = sum / w; });
     film.last = frames.length - 1;
-    film.end = frames[film.last].t;
     const ready = new Promise((ok, no) => { begin = ok; fail = no; });
     pump();
     return ready;
@@ -67,29 +81,32 @@ window.mountFilm = function (canvas) {
 
   film.indexAt = (t) => { let i = 0; while (i < film.last && frames[i].t < t) i++; return i; };
 
-  film.seek = (position, tx, ty) => {
-    at = Math.max(0, Math.min(film.last, position)); tilt = [tx, ty];
-    const c = Math.round(at);
-    for (const [i, b] of bitmaps) if (Math.abs(i - c) > KEEP + 4) { b.close(); bitmaps.delete(i); }
-    for (let d = 0; d <= KEEP; d++) { if (c + d <= film.last) decode(c + d); if (c - d >= 0) decode(c - d); }
+  // position: where in the film we are. perSecond: how fast we are moving, in pictures.
+  film.seek = (position, perSecond) => {
+    at = Math.max(0, Math.min(film.last, position)); speed = perSecond;
+    const v = Math.abs(perSecond), next = v > 240 ? 8 : v > 120 ? 4 : v > 60 ? 2 : 1;
+    if (next > step || v < 40 * step / 2) step = next;
+    for (const [i, b] of bitmaps) if (Math.abs(i - at) > reach() + 8) { b.close(); bitmaps.delete(i); }
+    prepare();
   };
 
-  function nearest(i) {
-    for (let d = 0; d <= KEEP + 5; d++) { if (bitmaps.has(i - d)) return i - d; if (bitmaps.has(i + d)) return i + d; }
+  function nearest(p, up) { // closest ready picture at or below p (or at or above it)
+    for (let d = 0; d <= reach() + 8; d++) { const i = up ? Math.ceil(p) + d : Math.floor(p) - d; if (bitmaps.has(i)) return i; }
     return -1;
   }
   function paint(i, alpha) {
     const b = bitmaps.get(i), W = canvas.width, H = canvas.height;
-    const s = Math.max(W / b.width, H / b.height) * 1.02, w = b.width * s, h = b.height * s;
-    const x = W / 2 - w * frames[i].x + tilt[0] * W * 0.008, y = (H - h) * 0.2 + tilt[1] * H * 0.008;
+    const s = Math.max(W / b.width, H / b.height), w = b.width * s, h = b.height * s;
+    const x = W < H ? W / 2 - w * frames[i].x : (W - w) / 2; // only tall screens follow Mariam sideways
     ctx.globalAlpha = alpha;
-    ctx.drawImage(b, Math.min(0, Math.max(W - w, x)), Math.min(0, Math.max(H - h, y)), w, h);
+    ctx.drawImage(b, Math.min(0, Math.max(W - w, x)), (H - h) * 0.2, w, h);
   }
   film.render = () => {
     film.changed = false;
-    const a = Math.floor(at), f = at - a;
-    if (bitmaps.has(a) && (f < 0.02 || bitmaps.has(a + 1))) { paint(a, 1); if (f >= 0.02) paint(a + 1, f); }
-    else { const n = nearest(Math.round(at)); if (n >= 0) paint(n, 1); }
+    const a = nearest(at, false), b = nearest(at, true);
+    if (a < 0 && b < 0) return;
+    if (a < 0 || b < 0 || a === b) paint(a < 0 ? b : a, 1);
+    else { paint(a, 1); const f = (at - a) / (b - a); if (f > 0.02) paint(b, f); }
     ctx.globalAlpha = 1;
   };
   film.resize = () => {

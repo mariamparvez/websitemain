@@ -1,15 +1,15 @@
 // Scrolling moves the film forward and back. Captions use film seconds.
 // Past the end of the film the last picture holds and dims while the rest of the story is told.
 (() => {
-  const root = document.querySelector('[data-scroll]'), track = root.querySelector('[data-track]'), canvas = root.querySelector('canvas');
+  const root = document.querySelector('[data-scroll]'), contact = root.querySelector('.contact'), canvas = root.querySelector('canvas');
   const wait = root.querySelector('[data-wait]'), dim = root.querySelector('[data-dim]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rise = [...root.querySelectorAll('[data-rise]')].map((el) => ({ el, far: +el.dataset.rise }));
   const TAIL = 0.2; // share of the scroll given to the words after the film
   const film = window.mountFilm(canvas);
-  let caps = [], at = 0, last = 0, dirty = true, tx = 0, ty = 0, px = 0, py = 0, total = 0, tail = 0;
+  let caps = [], at = 0, speed = 0, last = 0, still = 0, dirty = true, total = 0, tail = 0, cover = 0;
 
   root.addEventListener('scroll', () => { dirty = true; }, { passive: true });
-  root.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = 1 - 2 * e.clientX / innerWidth; py = 1 - 2 * e.clientY / innerHeight; } }, { passive: true });
   film.onProgress = (p) => { wait.textContent = 'Setting up the classroom… ' + Math.round(p * 100) + '%'; };
   film.loaded.then(() => {
     total = film.last / (1 - TAIL); tail = total - film.last;
@@ -23,17 +23,27 @@
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const max = track.offsetHeight - root.clientHeight;
-    const goal = Math.round(Math.min(1, root.scrollTop / max) * total); // always rest on a whole, sharp picture
-    const move = calm.matches ? 0 : 1, before = at + tx + ty;
-    at = move ? at + (goal - at) * (1 - Math.exp(-dt * 6)) : goal;
-    if (Math.abs(goal - at) < 0.02) at = goal;
-    const k = 1 - Math.exp(-dt * 4);
-    tx += (px * move - tx) * k; ty += (py * move - ty) * k;
-    if (!dirty && !film.changed && Math.abs(at + tx + ty - before) < 0.0005) return;
+    const view = root.clientHeight, max = contact.offsetTop - view;
+    let goal = Math.min(1, root.scrollTop / max) * total;
+    still = goal === film.goal ? still + dt : 0; film.goal = goal;
+    if (still > 0.12) goal = Math.round(goal); // come to rest on one sharp picture
+    const before = at;
+    if (calm.matches) { at = Math.round(goal); speed = 0; }
+    else { // a soft spring: speeds up and slows down gradually, never overshoots
+      const w = 7, gap = at - goal, c = speed + w * gap, e = Math.exp(-w * dt);
+      at = goal + (gap + c * dt) * e; speed = (speed - w * c * dt) * e;
+      if (Math.abs(goal - at) < 0.01 && Math.abs(speed) < 0.05) { at = goal; speed = 0; }
+    }
+    // The story is over: the form slides up over the last picture, its two halves catching up at different speeds.
+    const goalCover = Math.max(0, Math.min(1, (root.scrollTop - max) / view)), was = cover;
+    cover = calm.matches ? goalCover : cover + (goalCover - cover) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(goalCover - cover) < 0.0005) cover = goalCover;
+    if (!dirty && !film.changed && at === before && cover === was) return;
     dirty = false;
-    film.seek(at, tx, ty); film.render();
+    film.seek(at, at > film.last ? 0 : speed); film.render();
     dim.style.opacity = Math.max(0, Math.min(0.72, (at - film.last) / tail * 6));
+    canvas.style.transform = cover && !calm.matches ? `translateY(${-cover * 14}%) scale(${1 + cover * 0.06})` : '';
+    for (const r of rise) r.el.style.transform = cover < 1 && !calm.matches ? `translateY(${(1 - cover) * r.far * view}px)` : '';
     const soft = total / 150;
     for (const c of caps) {
       const o = Math.max(0, Math.min(1, (at - c.a) / soft, (c.b - at) / soft));

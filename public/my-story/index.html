@@ -6,6 +6,8 @@
 <title>Mariam Parvez, my story</title>
 <meta name="description" content="Scroll through the story of Mariam Parvez, from an 11th grade classroom to Vels University, her first job and beyond.">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Young+Serif&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -13,9 +15,9 @@ html,body{height:100%}
 body{margin:0;background:#2a1a10;color:#fff6e6;font-family:'Hanken Grotesk',system-ui,sans-serif}
 h1,h2,.name{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0}
 [data-scroll]{position:relative;height:100dvh;overflow:hidden auto;outline:none}
-[data-track]{height:3200vh}
 .stage{position:sticky;top:0;height:100dvh;overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.road{height:3200vh}
+canvas{will-change:transform;position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(28,15,8,.7),rgba(28,15,8,0) 130px),linear-gradient(to top,rgba(28,15,8,.88),rgba(28,15,8,.55) 28%,rgba(28,15,8,0) 62%)}
 [data-dim]{position:absolute;inset:0;background:#1c0f08;opacity:0;pointer-events:none}
 .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 56px}
@@ -32,8 +34,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 [data-cap] p{margin:0 0 10px;font-size:18px;line-height:1.45}
 [data-cap] :is(h1,h2)+p{margin:12px 0 0}
 [data-wait]{position:absolute;inset:0;display:grid;place-items:center;background:#2a1a10;font-size:18px;transition:opacity .5s ease,visibility 0s .5s}
-.contact{padding:96px 56px 72px;background:#2a1a10}
-.contact>div{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px}
+.contact{position:relative;z-index:1;min-height:100dvh;display:grid;align-items:center;padding:96px 56px 72px;background:#3a2114;border-radius:36px 36px 0 0;box-shadow:0 -30px 80px rgba(12,5,2,.75);overflow:hidden}
+.contact>div{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px}
 .contact h2{font-size:clamp(40px,6vw,72px);line-height:1.04}
 .contact p{font-size:18px;line-height:1.5;margin:16px 0 0;max-width:36ch}
 .contact p a{color:#fff6e6;text-underline-offset:4px;overflow-wrap:anywhere}
@@ -43,7 +45,8 @@ input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid r
 textarea{resize:vertical;min-height:130px}
 form .btn{justify-self:start;padding:0 24px}
 .trap{display:none}
-@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 12px;font-size:14px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px}.contact>div{grid-template-columns:minmax(0,1fr)}}
+[data-music]{gap:8px}[data-music] i{display:flex;align-items:flex-end;gap:2px;height:14px}[data-music] i b{width:3px;height:5px;border-radius:1px;background:currentColor}[data-music][aria-pressed=true] i b{animation:beat 1.8s ease-in-out infinite alternate}[data-music] i b:nth-child(2){animation-delay:-.7s!important;height:9px}[data-music] i b:nth-child(3){animation-delay:-1.2s!important}@keyframes beat{to{height:14px}}@media(prefers-reduced-motion:reduce){[data-music] i b{animation:none!important}}
+@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 11px;font-size:14px}[data-music] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){[data-cap]{bottom:28px}[data-cap] h1{font-size:44px}[data-cap] h2{font-size:28px}}
 </style>
 </head>
@@ -67,14 +70,14 @@ form .btn{justify-self:start;padding:0 24px}
 <div data-cap data-from="26.7" data-to="+0.08"><h2>And I got selected.</h2><p>I joined as an intern, then became a graphic designer.</p></div>
 <div data-cap data-from="+0.14" data-to="+0.34"><p>In 2019, on YouTube,</p><h2>I found UI/UX, HTML, CSS and a little JavaScript.</h2><p>After courses and hackathons, I became a UI/UX designer.</p></div>
 <div data-cap data-from="+0.39" data-to="+0.58"><h2>Senior, then lead.</h2><p>Senior UI/UX designer in 2022. Lead UI/UX designer and developer in 2025.</p></div>
-<div data-cap data-from="+0.63" data-to="+9"><p>Then,</p><h2>I left my job to master AI in design and development.</h2><p>Since then: projects, networking events, freelance work, mentoring designers and an online course.</p></div>
+<div data-cap data-from="+0.63" data-to="+0.96"><p>Then,</p><h2>I left my job to master AI in design and development.</h2><p>Since then: projects, networking events, freelance work, mentoring designers and an online course.</p></div>
 <div data-wait role="status">Setting up the classroom…</div>
-<header class="bar"><div class="name">Mariam Parvez</div><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
+<header class="bar"><div class="name">Mariam Parvez</div><nav><button class="btn line" type="button" data-music aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Play music</span></button><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
 </div>
-</div>
+<div class="road"></div>
 <section class="contact" id="contact"><div>
-<div><h2>This is Mariam.</h2><p>Have a project in mind? Tell me about it, or write to <a href="mailto:designwithmariam@gmail.com">designwithmariam@gmail.com</a>.</p></div>
-<form action="https://formsubmit.co/designwithmariam@gmail.com" method="POST">
+<div data-rise="0.16"><h2>This is Mariam.</h2><p>Have a project in mind? Tell me about it, or write to <a href="mailto:designwithmariam@gmail.com">designwithmariam@gmail.com</a>.</p></div>
+<form data-rise="0.42" action="https://formsubmit.co/designwithmariam@gmail.com" method="POST">
 <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mariamparvez.in/my-story/"><input type="hidden" name="_subject" value="New message from My story">
 <label>Name<input type="text" name="name" autocomplete="name" required></label>
@@ -83,9 +86,11 @@ form .btn{justify-self:start;padding:0 24px}
 <button class="btn" type="submit">Send message</button>
 </form>
 </div></section>
+</div>
 </main>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:48px 24px;background:#2a1a10">This film needs JavaScript. <a style="color:#fff6e6" href="for-bots.html">Read the story as text</a>.</p></noscript>
 <script src="js/film.js"></script>
 <script src="js/story.js"></script>
+<script src="js/music.js"></script>
 </body>
 </html>
