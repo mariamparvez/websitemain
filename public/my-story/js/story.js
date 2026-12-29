@@ -5,7 +5,7 @@
   const wait = root.querySelector('[data-wait]'), dim = root.querySelector('[data-dim]');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rise = [...root.querySelectorAll('[data-rise]')].map((el) => ({ el, far: +el.dataset.rise }));
-  const TAIL = 0.2; // share of the scroll given to the words after the film
+  const TAIL = 0.27; // share of the scroll given to the words after the film
   const film = window.mountFilm(canvas);
   let caps = [], at = 0, speed = 0, last = 0, still = 0, dirty = true, total = 0, tail = 0, cover = 0;
 
@@ -40,7 +40,7 @@
     if (Math.abs(goalCover - cover) < 0.0005) cover = goalCover;
     if (!dirty && !film.changed && at === before && cover === was) return;
     dirty = false;
-    film.seek(at, at > film.last ? 0 : speed); film.render();
+    film.seek(at, at > film.last ? 0 : speed); film.render(now);
     dim.style.opacity = Math.max(0, Math.min(0.72, (at - film.last) / tail * 6));
     canvas.style.transform = cover && !calm.matches ? `translateY(${-cover * 14}%) scale(${1 + cover * 0.06})` : '';
     for (const r of rise) r.el.style.transform = cover < 1 && !calm.matches ? `translateY(${(1 - cover) * r.far * view}px)` : '';

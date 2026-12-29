@@ -1,12 +1,11 @@
-// Plays the film picture by picture. film/film.json lists the pictures: [file number, second in the film].
-// FOCUS: [second, where Mariam is across the picture 0..1], so tall phone screens keep her in view.
-const FOCUS = [[0, .5], [.33, .43], [1, .43], [1.33, .5], [1.67, .5], [2, .45], [2.6, .42], [2.67, .3], [3, .42], [3.33, .43], [3.67, .48], [4, .55], [4.2, .55], [4.33, .56], [4.67, .55], [5, .48], [5.33, .5], [5.67, .45], [6, .4], [6.33, .6], [6.67, .68], [7, .35], [7.33, .45], [7.6, .62], [7.72, .62], [8, .32], [8.33, .4], [8.4, .55], [9, .4], [9.33, .42], [9.67, .42], [10, .4], [10.33, .5], [10.67, .48], [11, .45], [11.33, .5], [12.33, .5], [12.67, .65], [13, .5], [13.33, .45], [13.67, .55], [14, .42], [14.33, .4], [14.67, .5], [15, .5], [15.33, .5], [15.67, .5], [16, .55], [16.33, .6], [16.8, .6], [17, .5], [17.33, .62], [17.67, .56], [18, .45], [18.33, .4], [19, .35], [19.33, .45], [20, .45], [21, .45], [21.33, .5], [21.67, .52], [22, .5], [22.33, .42], [23, .42], [23.4, .42], [24, .5], [24.67, .5], [25, .55], [25.33, .5], [25.67, .4], [26, .55], [26.33, .74], [26.5, .74], [26.66, .74], [27, .45], [27.3, .45]];
+const DIR = 'film-3/'; // rename the folder whenever its pictures change, so browsers never mix old and new
+// Plays the film picture by picture. film.json lists the pictures: [file number, second in the film, shot number].
+// FOCUS: for each shot, what a tall phone screen should look at, across the picture 0..1. Several numbers = pan between them.
+const FOCUS = [[.47, .5, .54], .44, .36, [.46, .6], .55, .5, .5, .64, .33, .45, .57, .35, .74, .36, .52, .52, .52, .5, [.36, .8], .72, .55, .62, .4, .45, .5, [.33, .36, .4], .5, .52, [.2, .68], .42, .62, .42];
 
-function focusAt(t) {
-  let i = 1;
-  while (i < FOCUS.length - 1 && FOCUS[i][0] < t) i++;
-  const [a, xa] = FOCUS[i - 1], [b, xb] = FOCUS[i];
-  return xa + (xb - xa) * Math.max(0, Math.min(1, (t - a) / (b - a)));
+function focusAt(shot, p) {
+  const f = [].concat(FOCUS[shot] ?? 0.5), i = p * (f.length - 1), k = Math.min(Math.floor(i), f.length - 1);
+  return k + 1 < f.length ? f[k] + (f[k + 1] - f[k]) * (i - k) : f[k];
 }
 
 window.mountFilm = function (canvas) {
@@ -16,6 +15,9 @@ window.mountFilm = function (canvas) {
   const START = small ? 24 : 48;  // pictures needed before the story begins
   let frames = [], blobs = [], loading = [], bitmaps = new Map(), decoding = new Set();
   let at = 0, speed = 0, step = 1, active = 0, got = 0, begin, fail;
+  const FADE = 520; // when the shot changes, one picture melts into the next in this many ms, however slowly you scroll
+  const before = document.createElement('canvas'), beforeCtx = before.getContext('2d', { alpha: false });
+  let shown = -1, fadeFrom = 0;
   const film = { last: 0, changed: true, onProgress: null };
 
   async function fetchPicture(i) {
@@ -66,13 +68,13 @@ window.mountFilm = function (canvas) {
   }
 
   film.loaded = (async () => {
-    const r = await fetch('film/film.json');
+    const r = await fetch(DIR + 'film.json');
     if (!r.ok) throw new Error('load');
-    const all = (await r.json()).pictures.map(([n, t]) => ({ t, x: focusAt(t), url: 'film/' + String(n).padStart(4, '0') + '.webp' }));
-    frames = small ? all.filter((f, i) => i % 2 === 0 || i === all.length - 1) : all;
-    // Let the phone framing drift gently instead of turning corners.
-    const raw = frames.map((f) => f.x);
-    frames.forEach((f, i) => { let sum = 0, w = 0; for (let k = -14; k <= 14; k++) if (raw[i + k] !== undefined) { const g = Math.exp(-k * k / 72); sum += raw[i + k] * g; w += g; } f.x = sum / w; });
+    const all = (await r.json()).pictures.map(([n, t, shot]) => ({ t, shot, url: DIR +  String(n).padStart(4, '0') + '.webp' }));
+    frames = small ? all.filter((f, i) => i % 2 === 0 || i === all.length - 1 || f.shot !== all[i - 1].shot) : all;
+    const spans = {};
+    frames.forEach((f, i) => { (spans[f.shot] = spans[f.shot] || [i, i])[1] = i; });
+    frames.forEach((f, i) => { const [a, b] = spans[f.shot]; f.x = focusAt(f.shot, b > a ? (i - a) / (b - a) : 0); });
     film.last = frames.length - 1;
     const ready = new Promise((ok, no) => { begin = ok; fail = no; });
     pump();
@@ -101,17 +103,28 @@ window.mountFilm = function (canvas) {
     ctx.globalAlpha = alpha;
     ctx.drawImage(b, Math.min(0, Math.max(W - w, x)), (H - h) * 0.2, w, h);
   }
-  film.render = () => {
+  film.render = (now) => {
     film.changed = false;
-    const a = nearest(at, false), b = nearest(at, true);
+    let a = nearest(at, false), b = nearest(at, true);
     if (a < 0 && b < 0) return;
-    if (a < 0 || b < 0 || a === b) paint(a < 0 ? b : a, 1);
-    else { paint(a, 1); const f = (at - a) / (b - a); if (f > 0.02) paint(b, f); }
+    if (a < 0) a = b; if (b < 0) b = a;
+    let f = a === b ? 0 : (at - a) / (b - a);
+    if (frames[a].shot !== frames[b].shot) { if (f > 0.5) a = b; b = a; f = 0; } // never mix two shots by position
+    const shot = frames[a].shot;
+    if (shown !== -1 && shot !== shown && before.width) {
+      beforeCtx.drawImage(canvas, 0, 0); fadeFrom = now;
+    }
+    shown = shot;
+    paint(a, 1);
+    if (f > 0.02) paint(b, f);
+    const p = (now - fadeFrom) / FADE;
+    if (fadeFrom && p < 1) { ctx.globalAlpha = 1 - p * p * (3 - 2 * p); ctx.drawImage(before, 0, 0); film.changed = true; }
     ctx.globalAlpha = 1;
   };
   film.resize = () => {
     const r = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth * r); canvas.height = Math.round(canvas.clientHeight * r);
+    before.width = canvas.width; before.height = canvas.height; fadeFrom = 0;
     ctx.imageSmoothingQuality = 'high'; film.changed = true;
   };
   return film;
