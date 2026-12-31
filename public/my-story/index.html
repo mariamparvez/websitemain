@@ -16,8 +16,8 @@ body{margin:0;background:#2a1a10;color:#fff6e6;font-family:'Hanken Grotesk',syst
 h1,h2,.name{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0}
 [data-scroll]{position:relative;height:100dvh;overflow:hidden auto;outline:none}
 .stage{position:sticky;top:0;height:100dvh;overflow:hidden}
-.road{height:1750vh}
-canvas{will-change:transform;position:absolute;inset:0;width:100%;height:100%;display:block}
+.road{height:3500vh}
+video{object-fit:cover;will-change:transform;position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(28,15,8,.7),rgba(28,15,8,0) 130px),linear-gradient(to top,rgba(28,15,8,.88),rgba(28,15,8,.55) 28%,rgba(28,15,8,0) 62%)}
 [data-dim]{position:absolute;inset:0;background:#1c0f08;opacity:0;pointer-events:none}
 .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 56px}
@@ -47,6 +47,55 @@ form .btn{justify-self:start;padding:0 24px}
 .trap{display:none}
 @media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 11px;font-size:14px}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){[data-cap]{bottom:28px}[data-cap] h1{font-size:44px}[data-cap] h2{font-size:28px}}
+
+video.wall{object-fit:contain}
+#cards{position:absolute;inset:0;margin:auto;width:min(100vw,177.7778dvh,100%);aspect-ratio:16/9;pointer-events:none}
+#cards button{pointer-events:auto;position:absolute;width:14%;height:19.5%;cursor:zoom-in;background:transparent;border:0;border-radius:3px}
+#cards button:is(:hover,:focus-visible){outline:3px solid #145749;box-shadow:0 5px 20px #30160466}
+#cards::after{content:"Tap a certificate to view the PDF";position:absolute;bottom:3%;right:3%;font-size:clamp(12px,1.2vw,20px);text-shadow:0 1px 4px #190900}
+/* Match the film's fitted 16:9 picture, including letterboxing. */
+.stage{container-type:size}
+video.suit{object-fit:contain}
+.stage:has(.suit) .bar{top:auto;bottom:72px}
+#projects{position:absolute;inset:0;margin:auto;width:min(100cqw,177.77778cqh);aspect-ratio:16/9;container-type:inline-size;pointer-events:none}
+.monitor{position:absolute;left:48.75%;top:var(--top);width:var(--width);height:var(--height);
+ clip-path:polygon(0 8.2%,100% 0,100% 100%,0 99.5%);pointer-events:auto;
+ background:linear-gradient(135deg,#3c281f,#201611);padding:4.1cqw 4cqw 1.7cqw;
+ display:flex;flex-direction:column;color:#fff6e6}
+.monitor small{font-size:1.36cqw;letter-spacing:.15em;color:#ffcb91;text-transform:uppercase;font-weight:700}
+.monitor ul{display:grid;grid-template-rows:repeat(4,1fr);flex:1;list-style:none;margin:1cqw 0 0;padding:0}
+.monitor a{display:flex;height:100%;align-items:center;justify-content:space-between;border-top:1px solid #ffffff36;
+ color:inherit;text-decoration:none;font-size:2.65cqw;font-weight:650}
+.monitor a::after{content:"↗";font-size:.76em;color:#ffcb91}
+.monitor a:is(:hover,:focus-visible){color:#ffcb91;background:#ffffff0d}
+@container (max-aspect-ratio: 1/1){
+ .monitor{padding:4.5cqw 2cqw 1cqw}
+ .monitor small{font-size:2.1cqw}
+ .monitor ul{grid-template:1fr 1fr/1fr 1fr;column-gap:1cqw}
+ .monitor a{font-size:2.8cqw;justify-content:center}
+ .monitor a::after{display:none}
+}
+dialog{margin:auto;padding:0;border:0;border-radius:16px;background:#fff6e6;color:#28180e;width:min(960px,94vw)}
+dialog::backdrop{background:#150e09cc}
+dialog form{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+dialog a{color:inherit}
+dialog button{cursor:pointer;background:#321e12;color:white;border:none;padding:10px 18px;border-radius:30px}
+dialog iframe{display:block;width:100%;height:75dvh;border:0}
+@media(max-aspect-ratio:1/1){
+ #cards::after{bottom:-20%;right:0;width:100%;text-align:center}
+}
+
+#saved{position:fixed;right:clamp(12px,4vw,56px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;background:#291a12f7;border:1px solid #ffdbab70;border-radius:40px;box-shadow:0 4px 22px #10060040}
+#saved button{position:relative;cursor:pointer;padding:13px 20px;background:none;color:#fff6e6;border:0;font:600 16px system-ui;border-radius:32px}
+#saved button:hover,#saved button:focus-visible{color:#ffcf88}
+#saved button+button::before{content:"";position:absolute;left:0;top:26%;height:48%;width:1px;background:#ffe8ce90}
+.spark{position:fixed;z-index:4;pointer-events:none;color:#fff4ab;text-shadow:0 0 6px #ffb347,0 0 14px #ff8900;line-height:1}
+#collection{width:min(460px,92vw);max-height:85dvh;padding:8px}
+#collection strong{font-size:24px}
+#collection div button{display:block;width:100%;text-align:left;border-radius:0;background:none;color:inherit;border-top:1px solid #42200e30;padding:14px 20px;font:600 16px system-ui}
+#collection div button:hover,#collection div button:focus-visible{background:#f4dfc8}
+#collection div button::after{content:"↗";float:right}
+@media(max-height:540px){.stage:has(.suit) .bar{bottom:0;right:auto}.stage:has(.suit) .name{display:none}.stage:has(.suit) .bar nav{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -54,7 +103,7 @@ form .btn{justify-self:start;padding:0 24px}
 <main data-scroll tabindex="0" aria-label="Mariam's story. Scroll to move through it.">
 <div data-track>
 <div class="stage">
-<canvas role="img" aria-label="A film of Mariam's story: she waves hello from her school desk, walks out of the classroom, joins Vels University, becomes class representative and is selected by 2adpro"></canvas>
+<video muted playsinline preload="auto" src="main-1.mp4" aria-label="Mariam’s journey from school to design and freelancing"></video>
 <div class="shade" aria-hidden="true"></div>
 <div data-dim aria-hidden="true"></div>
 <div data-cap data-from="-1" data-to="1.35"><h1>Hi, I’m Mariam.</h1><p>Scroll to walk with me.</p></div>
@@ -62,15 +111,28 @@ form .btn{justify-self:start;padding:0 24px}
 <div data-cap data-from="4.35" data-to="5.95"><p>After my 12th,</p><h2>I followed that dream straight to Vels University.</h2></div>
 <div data-cap data-from="6.15" data-to="8.3"><h2>I enrolled in BSc Animation and Multimedia.</h2></div>
 <div data-cap data-from="13.55" data-to="15.3"><p>In my third year,</p><h2>Then came placements.</h2></div>
-<div data-cap data-from="15.6" data-to="18.1"><h2>I was the class representative.</h2></div>
-<div data-cap data-from="21.1" data-to="23.2"><p>At the placements,</p><h2>I met a company called 2adpro.</h2></div>
-<div data-cap data-from="23.95" data-to="25.6"><h2>I showed them my work.</h2></div>
-<div data-cap data-from="26.7" data-to="+0.075"><h2>And I got selected.</h2><p>I joined as an intern, then became a graphic designer.</p></div>
-<div data-cap data-from="+0.08" data-to="+0.27"><p>In 2019, on YouTube,</p><h2>I found UI/UX, HTML, CSS and a little JavaScript.</h2><p>After courses and hackathons, I became a UI/UX designer.</p></div>
-<div data-cap data-from="+0.275" data-to="+0.42"><p>In 2022,</p><h2>I became a senior UI/UX designer.</h2></div>
-<div data-cap data-from="+0.425" data-to="+0.57"><p>In 2025,</p><h2>I became a lead UI/UX designer.</h2></div>
-<div data-cap data-from="+0.575" data-to="+0.775"><p>In 2026, as the design world pivoted to AI,</p><h2>I set out to grasp every part of it, by building project after project.</h2></div>
-<div data-cap data-from="+0.78" data-to="+0.97"><p>Then I started networking,</p><h2>and freelancing for clients that include MNCs.</h2></div>
+<div data-cap data-from="15.6" data-to="17.8"><h2>I was the class representative.</h2></div>
+<div data-cap data-from="17.9" data-to="19.6"><p>At the placements,</p><h2>I met a company called 2adpro.</h2></div>
+<div data-cap data-from="19.7" data-to="21.8"><h2>I showed them my work.</h2></div>
+<div data-cap data-from="21.9" data-to="23.8"><h2>And I got selected.</h2><p>I joined as an intern, then became a graphic designer.</p></div>
+<div data-cap data-from="24" data-to="26.9"><p>In 2019, on YouTube,</p><h2>I found UI/UX, HTML, CSS and a little JavaScript.</h2><p>After courses and hackathons, I became a UI/UX designer.</p></div>
+<div data-cap data-from="36" data-to="39"><p>In 2022,</p><h2>I became a senior UI/UX designer.</h2></div>
+<div data-cap data-from="39.1" data-to="42"><p>In 2025,</p><h2>I became a lead UI/UX designer.</h2></div>
+<div data-cap data-from="42.2" data-to="62.9"><p>In 2026, as the design world pivoted to AI,</p><h2>I set out to grasp every part of it, by building project after project.</h2></div>
+<div data-cap data-from="70.14" data-to="87"><p>Then I started networking,</p><h2>and freelancing for clients that include MNCs.</h2></div>
+<div id="cards" hidden></div>
+<div id="projects" hidden>
+<nav class="monitor" aria-label="Selected projects">
+<small>Selected projects</small>
+<ul>
+<li><a href="https://muxion.in/" target="_blank" rel="noopener">MUXION</a></li>
+<li><a href="https://desniosense.com/" target="_blank" rel="noopener">Desnio Sense</a></li>
+<li><a href="https://mariamparvez.github.io/wayfinder-case-study/" target="_blank" rel="noopener">Wayfinder</a></li>
+<li><a href="https://mariamparvez.github.io/wayfinder-case-study/" target="_blank" rel="noopener">Faheen</a></li>
+</ul>
+</nav>
+</div>
+<dialog aria-label="Certificate"><form method="dialog"><a target="_blank" rel="noopener">Open PDF ↗</a><button>Close ×</button></form><iframe title="Certificate PDF"></iframe></dialog>
 <div data-wait role="status">Setting up the classroom…</div>
 <header class="bar"><div class="name">Mariam Parvez</div><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
 </div>
@@ -88,8 +150,15 @@ form .btn{justify-self:start;padding:0 24px}
 </div></section>
 </div>
 </main>
+<nav id="saved" aria-label="Story collections" hidden>
+<button hidden aria-haspopup="dialog">Courses</button><button hidden aria-haspopup="dialog">Projects</button>
+</nav>
+<dialog id="collection" aria-labelledby="collection-title">
+<form method="dialog"><strong id="collection-title"></strong><button>Close ×</button></form>
+<div></div>
+</dialog>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:48px 24px;background:#2a1a10">This film needs JavaScript. <a style="color:#fff6e6" href="for-bots.html">Read the story as text</a>.</p></noscript>
-<script src="js/film.js?v=4"></script>
-<script src="js/story.js?v=4"></script>
+<script src="js/film.js?v=7"></script>
+<script src="js/story.js?v=7"></script>
 </body>
 </html>

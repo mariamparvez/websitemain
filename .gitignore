@@ -57,3 +57,5 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+/public/my-story/main-1.mp4
