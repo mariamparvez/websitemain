@@ -33,7 +33,6 @@ video{object-fit:cover;will-change:transform;position:absolute;inset:0;width:100
 [data-cap] h2{font-size:44px;line-height:1.12;text-wrap:balance}
 [data-cap] p{margin:0 0 10px;font-size:18px;line-height:1.45}
 [data-cap] :is(h1,h2)+p{margin:12px 0 0}
-[data-wait]{position:absolute;inset:0;display:grid;place-items:center;background:#2a1a10;font-size:18px;transition:opacity .5s ease,visibility 0s .5s}
 .contact{position:relative;z-index:1;min-height:100dvh;display:grid;align-items:center;padding:96px 56px 72px;background:#3a2114;border-radius:36px 36px 0 0;box-shadow:0 -30px 80px rgba(12,5,2,.75);overflow:hidden}
 .contact>div{width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 72px}
 .contact h2{font-size:clamp(40px,6vw,72px);line-height:1.04}
@@ -101,8 +100,6 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 .name:hover{text-decoration:underline}
 .monitor a{padding-inline:1.2cqw}
 .monitor small{padding-inline:1.2cqw}
-[data-wait]{background:transparent;pointer-events:none}
-[data-wait] button{pointer-events:auto}
 @media(max-width:480px){.bar .line{display:none}}
 @media(max-aspect-ratio:3/2){
  .stage{--film-height:min(56.25cqw,calc(100dvh - 292px));--film-top:max(72px,calc((100dvh - var(--film-height) - 176px)/2));background:#281910}
@@ -129,6 +126,8 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
  .stage:has(.timeline) h2{font-size:min(3vw,5vh)}
  video.timeline{object-fit:contain}
 }
+#film-error{position:absolute;top:42%;left:50%;transform:translateX(-50%);background:#281910;padding:12px 18px}
+#film-error a{color:inherit}
 </style>
 </head>
 <body>
@@ -166,7 +165,7 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 </nav>
 </div>
 <dialog aria-label="Certificate"><form method="dialog"><a target="_blank" rel="noopener">Open PDF ↗</a><button>Close ×</button></form><iframe title="Certificate PDF"></iframe></dialog>
-<div data-wait role="status"><button class="btn" type="button">Tap to load My Story</button></div>
+<p id="film-error" role="alert" hidden>Video unavailable. <a href="for-bots.html">Read My Story</a></p>
 <header class="bar"><a class="name" href="/" aria-label="Mariam Parvez home">Mariam Parvez</a><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="#contact">Let’s Talk</a></nav></header>
 </div>
 <div class="road"></div>
@@ -192,6 +191,6 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 </dialog>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:48px 24px;background:#2a1a10">This film needs JavaScript. <a style="color:#fff6e6" href="for-bots.html">Read the story as text</a>.</p></noscript>
 <script src="js/film.js?v=8"></script>
-<script src="js/story.js?v=8"></script>
+<script src="js/story.js?v=9"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const root = document.querySelector('[data-scroll]');
 const contact = root.querySelector('.contact');
-const wait = root.querySelector('[data-wait]');
+const filmError = root.querySelector('#film-error');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const captions = [...root.querySelectorAll('[data-cap]')];
 const rise = [...root.querySelectorAll('[data-rise]')];
@@ -29,8 +29,7 @@ function scrollFilm() {
   if (!video.seeking && Math.abs(video.currentTime-target) > .015) video.currentTime = target;
 }
 function ready() {
-  wait.hidden = true;
-  wait.style.display = 'none';
+  filmError.hidden = true;
   updateCaptions();
   scrollFilm();
 }
@@ -38,18 +37,18 @@ video.addEventListener('loadeddata', ready);
 video.addEventListener('seeked', () => { updateCaptions(); scrollFilm(); });
 root.addEventListener('scroll', scrollFilm, {passive:true});
 new ResizeObserver(scrollFilm).observe(root);
-if (video.readyState >= 2) ready();
+// Show the first caption over the poster while the video buffers.
+ready();
+video.addEventListener('error', () => { filmError.hidden = false; });
+if (video.error) filmError.hidden = false;
 
-// Some mobile browsers defer loadeddata until the first user gesture.
-const start = wait.querySelector('button');
-start.onclick = () => {
-  if (video.error || video.networkState === video.NETWORK_NO_SOURCE) video.load();
+// Some phones defer loading until a gesture. Use the first swipe or keypress.
+function activateFilm() {
+  if (video.readyState >= 2) return;
   video.play().then(() => {
     video.pause();
-    ready();
-  }).catch(() => { start.textContent = 'Retry My Story'; });
-};
-video.addEventListener('error', () => {
-  wait.style.display = 'grid';
-  start.textContent = 'Retry My Story';
-});
+    scrollFilm();
+  }).catch(() => { /* Native loading and scroll seeking remain active. */ });
+}
+root.addEventListener('touchend', activateFilm, {once:true, passive:true});
+root.addEventListener('keydown', activateFilm, {once:true});
