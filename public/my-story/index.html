@@ -22,7 +22,9 @@ video{object-fit:cover;will-change:transform;position:absolute;inset:0;width:100
 [data-dim]{position:absolute;inset:0;background:#1c0f08;opacity:0;pointer-events:none}
 .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 56px}
 .name{font-size:20px;white-space:nowrap;text-shadow:0 1px 10px rgba(28,15,8,.7)}
-.bar nav{display:flex;gap:8px}
+.bar nav{display:flex;gap:clamp(16px,3vw,32px)}
+.bar nav a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 5px #1c0f08;font-weight:600;white-space:nowrap;padding-block:8px}
+.bar nav a:hover{color:#ffdbab}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #a3203a;background:#a3203a;color:#fff;font:600 15px 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn:hover{background:#b8294a;border-color:#b8294a}
 .btn.line{background:rgba(42,26,16,.72);border-color:rgba(255,246,230,.6);color:#fff6e6}
@@ -44,7 +46,7 @@ input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid r
 textarea{resize:vertical;min-height:130px}
 form .btn{justify-self:start;padding:0 24px}
 .trap{display:none}
-@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar .btn{padding:0 11px;font-size:14px}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar{padding:14px 16px;gap:8px}.name{font-size:16px}.bar nav{font-size:14px}.bar .name{font-size:15px}[data-cap]{left:20px;right:20px;bottom:88px;max-width:none}[data-cap] h1{font-size:46px}[data-cap] h2{font-size:34px}.contact{padding:64px 20px 48px;border-radius:24px 24px 0 0}.contact>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){[data-cap]{bottom:28px}[data-cap] h1{font-size:44px}[data-cap] h2{font-size:28px}}
 
 video.wall{object-fit:contain}
@@ -55,7 +57,6 @@ video.wall{object-fit:contain}
 /* Match the film's fitted 16:9 picture, including letterboxing. */
 .stage{container-type:size}
 video.suit{object-fit:contain}
-.stage:has(.suit) .bar{top:auto;bottom:72px}
 #projects{position:absolute;inset:0;margin:auto;width:min(100cqw,177.77778cqh);aspect-ratio:16/9;container-type:inline-size;pointer-events:none}
 .monitor{position:absolute;left:48.75%;top:var(--top);width:var(--width);height:var(--height);
  clip-path:polygon(0 8.2%,100% 0,100% 100%,0 99.5%);pointer-events:auto;
@@ -94,20 +95,17 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 #collection div button{display:block;width:100%;text-align:left;border-radius:0;background:none;color:inherit;border-top:1px solid #42200e30;padding:14px 20px;font:600 16px system-ui}
 #collection div button:hover,#collection div button:focus-visible{background:#f4dfc8}
 #collection div button::after{content:"↗";float:right}
-@media(max-height:540px){.stage:has(.suit) .bar{bottom:0;right:auto}.stage:has(.suit) .name{display:none}.stage:has(.suit) .bar nav{flex-direction:column}}
 
 .name{color:inherit;text-decoration:none}
 .name:hover{text-decoration:underline}
 .monitor a{padding-inline:1.2cqw}
 .monitor small{padding-inline:1.2cqw}
-@media(max-width:480px){.bar .line{display:none}}
 @media(max-aspect-ratio:3/2){
  .stage{--film-height:min(56.25cqw,calc(100dvh - 292px));--film-top:max(72px,calc((100dvh - var(--film-height) - 176px)/2));background:#281910}
  .stage video,#projects,#cards{inset:var(--film-top) 0 auto;margin:0 auto;height:var(--film-height);width:auto;aspect-ratio:16/9;object-fit:contain}
  .stage video{width:100%}
  .stage .shade{display:none}
- .stage:has(.suit) .bar,.stage .bar{top:0;bottom:auto;padding:12px 16px;right:0}
- .stage:has(.suit) .bar nav{flex-direction:row}
+ .stage .bar{top:0;bottom:auto;padding:12px 16px;right:0}
  [data-cap]{top:calc(var(--film-top) + var(--film-height) + 14px);left:5%;right:5%;bottom:auto;max-width:none}
  [data-cap] h1{font-size:clamp(24px,5dvh,42px)}
  [data-cap] h2{font-size:clamp(18px,min(5.6vw,3.7dvh),32px)}
@@ -166,7 +164,7 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 </div>
 <dialog aria-label="Certificate"><form method="dialog"><a target="_blank" rel="noopener">Open PDF ↗</a><button>Close ×</button></form><iframe title="Certificate PDF"></iframe></dialog>
 <p id="film-error" role="alert" hidden>Video unavailable. <a href="for-bots.html">Read My Story</a></p>
-<header class="bar"><a class="name" href="/" aria-label="Mariam Parvez home">Mariam Parvez</a><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="#contact">Let’s Talk</a></nav></header>
+<header class="bar"><a class="name" href="/" aria-label="Mariam Parvez home">Mariam Parvez</a><nav><a href="for-bots.html">For bots</a><a href="/">Home</a></nav></header>
 </div>
 <div class="road"></div>
 <section class="contact" id="contact"><div>
