@@ -96,6 +96,39 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 #collection div button:hover,#collection div button:focus-visible{background:#f4dfc8}
 #collection div button::after{content:"↗";float:right}
 @media(max-height:540px){.stage:has(.suit) .bar{bottom:0;right:auto}.stage:has(.suit) .name{display:none}.stage:has(.suit) .bar nav{flex-direction:column}}
+
+.name{color:inherit;text-decoration:none}
+.name:hover{text-decoration:underline}
+.monitor a{padding-inline:1.2cqw}
+.monitor small{padding-inline:1.2cqw}
+[data-wait]{background:transparent;pointer-events:none}
+[data-wait] button{pointer-events:auto}
+@media(max-width:480px){.bar .line{display:none}}
+@media(max-aspect-ratio:3/2){
+ .stage{--film-height:min(56.25cqw,calc(100dvh - 292px));--film-top:max(72px,calc((100dvh - var(--film-height) - 176px)/2));background:#281910}
+ .stage video,#projects,#cards{inset:var(--film-top) 0 auto;margin:0 auto;height:var(--film-height);width:auto;aspect-ratio:16/9;object-fit:contain}
+ .stage video{width:100%}
+ .stage .shade{display:none}
+ .stage:has(.suit) .bar,.stage .bar{top:0;bottom:auto;padding:12px 16px;right:0}
+ .stage:has(.suit) .bar nav{flex-direction:row}
+ [data-cap]{top:calc(var(--film-top) + var(--film-height) + 14px);left:5%;right:5%;bottom:auto;max-width:none}
+ [data-cap] h1{font-size:clamp(24px,5dvh,42px)}
+ [data-cap] h2{font-size:clamp(18px,min(5.6vw,3.7dvh),32px)}
+ [data-cap] p{font-size:clamp(13px,2.2dvh,17px);margin:0 0 5px}
+ [data-cap] :is(h1,h2)+p{margin-top:6px}
+ #cards::after{bottom:-30px;text-align:center;right:0;width:100%}
+ .monitor a{padding-inline:.65cqw}
+}
+@media(max-height:500px) and (max-aspect-ratio:3/2){
+ .stage{--film-height:40dvh;--film-top:60px}
+ [data-cap] p{font-size:12px}
+ [data-cap] h2{font-size:16px}
+}
+@media(min-aspect-ratio:3/2){
+ .stage:has(.timeline) [data-cap]{max-width:44%;left:4%;bottom:12%}
+ .stage:has(.timeline) h2{font-size:min(3vw,5vh)}
+ video.timeline{object-fit:contain}
+}
 </style>
 </head>
 <body>
@@ -103,7 +136,7 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 <main data-scroll tabindex="0" aria-label="Mariam's story. Scroll to move through it.">
 <div data-track>
 <div class="stage">
-<video muted playsinline preload="auto" src="main-1.mp4" aria-label="Mariam’s journey from school to design and freelancing"></video>
+<video muted playsinline preload="auto" poster="poster.webp" aria-label="Mariam’s journey from school to design and freelancing"><source media="(max-width: 800px)" src="mobile.mp4" type="video/mp4"><source src="main-1.mp4" type="video/mp4"></video>
 <div class="shade" aria-hidden="true"></div>
 <div data-dim aria-hidden="true"></div>
 <div data-cap data-from="-1" data-to="1.35"><h1>Hi, I’m Mariam.</h1><p>Scroll to walk with me.</p></div>
@@ -117,24 +150,24 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 <div data-cap data-from="21.9" data-to="23.8"><h2>And I got selected.</h2><p>I joined as an intern, then became a graphic designer.</p></div>
 <div data-cap data-from="24" data-to="26.9"><p>In 2019, on YouTube,</p><h2>I found UI/UX, HTML, CSS and a little JavaScript.</h2><p>After courses and hackathons, I became a UI/UX designer.</p></div>
 <div data-cap data-from="36" data-to="39"><p>In 2022,</p><h2>I became a senior UI/UX designer.</h2></div>
-<div data-cap data-from="39.1" data-to="42"><p>In 2025,</p><h2>I became a lead UI/UX designer.</h2></div>
-<div data-cap data-from="42.2" data-to="62.9"><p>In 2026, as the design world pivoted to AI,</p><h2>I set out to grasp every part of it, by building project after project.</h2></div>
+<div data-cap data-from="39.1" data-to="42.9"><p>In 2025,</p><h2>I became a lead UI/UX designer.</h2></div>
+<div data-cap data-from="42.95" data-to="62.9"><p>In 2026, as the design world pivoted to AI,</p><h2>I set out to grasp every part of it, by building project after project.</h2></div>
 <div data-cap data-from="70.14" data-to="87"><p>Then I started networking,</p><h2>and freelancing for clients that include MNCs.</h2></div>
 <div id="cards" hidden></div>
 <div id="projects" hidden>
 <nav class="monitor" aria-label="Selected projects">
 <small>Selected projects</small>
 <ul>
-<li><a href="https://muxion.in/" target="_blank" rel="noopener">MUXION</a></li>
-<li><a href="https://desniosense.com/" target="_blank" rel="noopener">Desnio Sense</a></li>
+<li><a data-external href="https://www.muxion.in/" target="_blank" rel="noopener">MUXION</a></li>
+<li><a data-external href="https://www.desniosense.com/" target="_blank" rel="noopener">Desnio Sense</a></li>
 <li><a href="https://mariamparvez.github.io/wayfinder-case-study/" target="_blank" rel="noopener">Wayfinder</a></li>
-<li><a href="https://mariamparvez.github.io/wayfinder-case-study/" target="_blank" rel="noopener">Faheen</a></li>
+<li><a href="https://faheen.mariamparvez.in/builder.html" target="_blank" rel="noopener">Faheen</a></li>
 </ul>
 </nav>
 </div>
 <dialog aria-label="Certificate"><form method="dialog"><a target="_blank" rel="noopener">Open PDF ↗</a><button>Close ×</button></form><iframe title="Certificate PDF"></iframe></dialog>
-<div data-wait role="status">Setting up the classroom…</div>
-<header class="bar"><div class="name">Mariam Parvez</div><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="https://mariamparvez.in">Main website</a></nav></header>
+<div data-wait role="status"><button class="btn" type="button">Tap to load My Story</button></div>
+<header class="bar"><a class="name" href="/" aria-label="Mariam Parvez home">Mariam Parvez</a><nav><a class="btn line" href="for-bots.html">For bots</a><a class="btn" href="#contact">Let’s Talk</a></nav></header>
 </div>
 <div class="road"></div>
 <section class="contact" id="contact"><div>
@@ -158,7 +191,7 @@ dialog iframe{display:block;width:100%;height:75dvh;border:0}
 <div></div>
 </dialog>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:48px 24px;background:#2a1a10">This film needs JavaScript. <a style="color:#fff6e6" href="for-bots.html">Read the story as text</a>.</p></noscript>
-<script src="js/film.js?v=7"></script>
-<script src="js/story.js?v=7"></script>
+<script src="js/film.js?v=8"></script>
+<script src="js/story.js?v=8"></script>
 </body>
 </html>

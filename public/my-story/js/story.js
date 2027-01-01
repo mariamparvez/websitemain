@@ -39,5 +39,17 @@ video.addEventListener('seeked', () => { updateCaptions(); scrollFilm(); });
 root.addEventListener('scroll', scrollFilm, {passive:true});
 new ResizeObserver(scrollFilm).observe(root);
 if (video.readyState >= 2) ready();
-video.onerror = () => { wait.textContent = 'The story didn’t load. Refresh the page to try again.'; };
-if (video.error) video.onerror();
+
+// Some mobile browsers defer loadeddata until the first user gesture.
+const start = wait.querySelector('button');
+start.onclick = () => {
+  if (video.error || video.networkState === video.NETWORK_NO_SOURCE) video.load();
+  video.play().then(() => {
+    video.pause();
+    ready();
+  }).catch(() => { start.textContent = 'Retry My Story'; });
+};
+video.addEventListener('error', () => {
+  wait.style.display = 'grid';
+  start.textContent = 'Retry My Story';
+});

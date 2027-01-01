@@ -38,6 +38,7 @@ popup.onclick = e => { if (e.target === popup) popup.close(); };
 function syncScene() {
   const t = video.currentTime;
   video.classList.toggle('wall', t >= 26.9 && t < 32.55);
+  video.classList.toggle('timeline', t >= 35 && t < 42.95);
   cards.hidden = t < 27.9 || t >= 32.55;
   buttons.forEach((button, i) => button.hidden = t < certificates[i][0]);
   // Track the slow push-in between the two cuts (30 fps, 1280 × 720).
@@ -59,6 +60,8 @@ const collection = document.querySelector('#collection');
 const projectLinks = [...projects.querySelectorAll('a')];
 
 for (const link of projectLinks) {
+  // These sites deny framing. Preserve their native target=_blank links.
+  if (link.hasAttribute('data-external')) continue;
   link.onclick = event => {
     event.preventDefault();
     popup.setAttribute('aria-label', link.textContent);
