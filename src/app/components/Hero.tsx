@@ -161,14 +161,6 @@ export function Hero() {
 
             <motion.div className="mt-[3svh] flex flex-wrap items-center gap-3 lg:mt-[4.5svh] lg:pl-[8%]" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
               <a href="/my-story/" className={`${BUTTON} font-bold! max-sm:px-3!`}>My Story</a>
-              <a
-                href="https://mariamparvez.github.io/Faheen/builder.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${BUTTON} font-bold! max-sm:px-3!`}
-              >
-                Recent project
-              </a>
               <a href="#contact" className={`${BUTTON} font-bold! max-sm:px-3!`}>Let’s Talk</a>
             </motion.div>
           </div>
